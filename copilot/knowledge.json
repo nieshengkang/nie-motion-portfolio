@@ -28,7 +28,7 @@
       "id": "workbench",
       "title": "开发工作台",
       "href": "/workbench",
-      "image": "/assets/cases/coding/home.webp"
+      "image": "/assets/thumbs/coding/home.webp"
     },
     {
       "id": "lab",
@@ -40,31 +40,31 @@
       "id": "notes",
       "title": "开发笔记",
       "href": "/notes",
-      "image": "/assets/cases/transfer.webp"
+      "image": "/assets/thumbs/transfer.webp"
     },
     {
       "id": "resources",
       "title": "开发资源",
       "href": "/notes?shelf=resources",
-      "image": "/assets/cases/coding/design.webp"
+      "image": "/assets/thumbs/coding/design.webp"
     },
     {
       "id": "linkflow",
       "title": "LINKFLOW · 三维物流",
       "href": "/cases/linkflow/",
-      "image": "/assets/cases/night.webp"
+      "image": "/assets/thumbs/night.webp"
     },
     {
       "id": "meeting",
       "title": "小聆 · AI 会议助手",
       "href": "/cases/meeting/",
-      "image": "/assets/cases/meeting.webp"
+      "image": "/assets/thumbs/meeting.webp"
     },
     {
       "id": "coding",
       "title": "AI Coding Starter · 协作开发",
       "href": "/cases/coding/",
-      "image": "/assets/cases/coding/home.webp"
+      "image": "/assets/thumbs/coding/home.webp"
     },
     {
       "id": "mochi",
@@ -76,127 +76,133 @@
       "id": "linkflow-park",
       "title": "LINKFLOW · 园区总览",
       "href": "/cases/linkflow/?view=park",
-      "image": "/assets/cases/campus.webp"
+      "image": "/assets/thumbs/campus.webp"
     },
     {
       "id": "linkflow-inbound",
       "title": "LINKFLOW · 补货入库",
       "href": "/cases/linkflow/?view=inbound",
-      "image": "/assets/cases/shelves.webp"
+      "image": "/assets/thumbs/shelves.webp"
     },
     {
       "id": "linkflow-racks",
       "title": "LINKFLOW · 仓储货架",
       "href": "/cases/linkflow/?view=racks",
-      "image": "/assets/cases/linkflow/rack-heavy.webp"
+      "image": "/assets/thumbs/linkflow/rack-heavy.webp"
     },
     {
       "id": "linkflow-outbound",
       "title": "LINKFLOW · 出库装车",
       "href": "/cases/linkflow/?view=outbound",
-      "image": "/assets/cases/linkflow/loading.webp"
+      "image": "/assets/thumbs/linkflow/loading.webp"
     },
     {
       "id": "linkflow-vehicles",
       "title": "LINKFLOW · 运输车辆",
       "href": "/cases/linkflow/?view=vehicles",
-      "image": "/assets/cases/linkflow/vehicle-manifest.webp"
+      "image": "/assets/thumbs/linkflow/vehicle-manifest.webp"
     },
     {
       "id": "linkflow-tracking",
       "title": "LINKFLOW · 调度与追踪",
       "href": "/cases/linkflow/?view=tracking",
-      "image": "/assets/cases/linkflow/tracking.webp"
+      "image": "/assets/thumbs/linkflow/tracking.webp"
     },
     {
       "id": "linkflow-operations",
       "title": "LINKFLOW · 园区运维",
       "href": "/cases/linkflow/?view=operations",
-      "image": "/assets/cases/linkflow/ops-solar.webp"
+      "image": "/assets/thumbs/linkflow/ops-solar.webp"
     },
     {
       "id": "lab-linkflow",
       "title": "实验室 · 货箱追踪",
       "href": "/lab?project=linkflow",
-      "image": "/assets/cases/linkflow/handoff.webp"
+      "image": "/assets/thumbs/linkflow/handoff.webp"
     },
     {
       "id": "meeting-prepare",
       "title": "小聆 · 会前准备",
       "href": "/cases/meeting/?view=prepare",
-      "image": "/assets/cases/library.webp"
+      "image": "/assets/thumbs/library.webp"
     },
     {
       "id": "meeting-live",
       "title": "小聆 · 实时会议",
       "href": "/cases/meeting/?view=live",
-      "image": "/assets/cases/meeting.webp"
+      "image": "/assets/thumbs/meeting.webp"
     },
     {
       "id": "meeting-recap",
       "title": "小聆 · 会后纪要",
       "href": "/cases/meeting/?view=recap",
-      "image": "/assets/cases/minutes.webp"
+      "image": "/assets/thumbs/minutes.webp"
     },
     {
       "id": "meeting-cloud",
       "title": "小聆 · 云端配置",
       "href": "/cases/meeting/?view=cloud",
-      "image": "/assets/cases/meeting/providers.webp"
+      "image": "/assets/thumbs/meeting/providers.webp"
     },
     {
       "id": "meeting-mcp",
       "title": "小聆 · MCP 接入",
       "href": "/cases/meeting/?view=mcp",
-      "image": "/assets/cases/meeting/mcp-tools.webp"
+      "image": "/assets/thumbs/meeting/mcp-tools.webp"
     },
     {
       "id": "meeting-costs",
       "title": "小聆 · 费用统计",
       "href": "/cases/meeting/?view=costs",
-      "image": "/assets/cases/meeting/usage.webp"
+      "image": "/assets/thumbs/meeting/usage.webp"
     },
     {
       "id": "meeting-review",
       "title": "小聆 · 评审助手预览",
       "href": "/cases/meeting/?view=review",
-      "image": "/assets/cases/meeting/audit.webp"
+      "image": "/assets/thumbs/meeting/audit.webp"
     },
     {
       "id": "meeting-tools",
       "title": "小聆 · 常用工具",
       "href": "/cases/meeting/?view=tools",
-      "image": "/assets/cases/meeting/terms.webp"
+      "image": "/assets/thumbs/meeting/terms.webp"
     },
     {
       "id": "lab-meeting",
       "title": "实验室 · 会议核查",
       "href": "/lab?project=meeting",
-      "image": "/assets/cases/meeting/audit.webp"
+      "image": "/assets/thumbs/meeting/audit.webp"
     },
     {
       "id": "coding-progress",
       "title": "协作开发 · 项目进度",
       "href": "/cases/coding/#title-0",
-      "image": "/assets/cases/coding/branches.webp"
+      "image": "/assets/thumbs/coding/branches.webp"
     },
     {
       "id": "coding-design",
       "title": "协作开发 · 设计验收",
       "href": "/cases/coding/#title-1",
-      "image": "/assets/cases/coding/design.webp"
+      "image": "/assets/thumbs/coding/design.webp"
     },
     {
       "id": "lab-coding",
       "title": "实验室 · 协作开发",
       "href": "/lab?project=coding",
-      "image": "/assets/cases/coding/ui.webp"
+      "image": "/assets/thumbs/coding/ui.webp"
     },
     {
       "id": "mochi-login",
-      "title": "煤球 · 登录与注册",
+      "title": "煤球 · iOS 登录与注册",
       "href": "/cases/mochi/?view=login&platform=ios",
       "image": "/assets/cases/mochi/app/ios-day-02.webp"
+    },
+    {
+      "id": "mochi-login-android",
+      "title": "煤球 · Android 登录与注册",
+      "href": "/cases/mochi/?view=login&platform=android",
+      "image": "/assets/cases/mochi/app/android-day-02.webp"
     },
     {
       "id": "mochi-band",

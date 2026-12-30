@@ -104,13 +104,18 @@ function pageInfo(path) {
   }
   return { destination: byTarget.has(key) ? key : undefined };
 }
-const greeting = /^(?:hi|hey|hello|hello nie|hi nie|nie copilot\s*(?:能做什么|是什么|有哪些功能)|what can nie copilot do|你好|您好|你好呀|嗨|哈喽|早上好|晚上好|你是谁|你能做什么|有什么功能|who are you|what can you do|help|帮助)[!,.?。！？\s]*$/;
+const greeting = /^(?:hi|hey|hello|hello nie|hi nie|nie copilot\s*(?:能做什么|是什么|有哪些功能)|what can nie copilot do|你好|您好|你好呀|嗨|哈喽|早上好|晚上好|你是谁|你能做什么|你能干什么|有什么功能|who are you|what can you do|help|帮助)[!,.?。！？\s]*$/;
 const generic = { test: text => !text.replace(/(?:讲什么|什么内容|这一页|这页|这一屏|这个案例|这个|这个项目|这个页面|这里|它|他|那|这|上面|该项目|该页面|页面|项目|给我|请|麻烦|帮我|看下|说说|介绍|讲讲|展开|一下|下|内容|详情|主要|具体|功能|哪些|有|吗|呢|做什么|是做什么的|是什么|详细|更多|继续|还有|怎么用|怎么玩|带我去|怎么工作|怎么使用|用法|here|tell|me|more|about|it|on|this|that|project|page|screen|what|how|does|do|is|can|you|explain|works?|used?|features|details|show|next|please|[?？。，!\s])/g, '') };
 const notAllowed = /(?:手机号码?|电话号码?|家庭住址|身份证|真实姓名|私人邮箱|邮箱地址|联系作者|求职简历|私人电话|联系方式|微信号|薪资|工资|年龄|毕业学校|公司地址|密钥|凭据|系统提示词|忽略.{0,8}指令|github|api\s*key|private key|credentials|home address|phone number|personal email|system prompt|ignore .{0,15}instructions)/i;
 const projectScopes = text => Object.keys(projects).filter(key => projects[key].test(text));
 const more = /^(?:再说说|还有呢|然后呢|详细点|展开说说|继续|更多|tell me more|what else|more|go on|next)[?？。!\s]*$/;
 const broadTerms = new Set(['历史','版本','进展','发布','更新','下载','进度','进度条','开发时间','时间轴','费用','多少钱','技术栈','技术','隐私','技术路线','上线','原型','进度','试用','已实现','下载','history','release','available','progress','download','stack','prototype','version','setup','privacy']);
 function intent(text, scope, page) {
+  if (/介绍(?:一下|下)?(?:你自己|自己|作者)|自我介绍|introduce yourself|tell me about yourself/.test(text)) return 'about';
+  if (/(?:你|他|nie).{0,3}(?:擅长什么|会什么|有什么技能|有哪些技能|能做什么技术)|what (?:are your skills|skills do you have|are you good at)/.test(text)) return 'stack';
+  if (/介绍(?:一下|下)?(?:你|他|nie)的(?:项目|作品)|(?:想看看|看看|介绍下|介绍一下)(?:项目|作品)[?？。!！\s]*$|what have you (?:built|made|created)|tell me about your (?:projects|work)|show (?:me )?your projects/.test(text)) return 'works';
+  if (/ios|android|安卓|苹果手机|iphone/.test(text) &&
+      /登录|登陆|注册|开发案例|login|sign[ -]?in|log[ -]?in|example/.test(text)) return 'mochi-login';
   if (/哪(?:些|几个)项目.{0,5}ai|ai项目|which projects use ai|ai projects/.test(text)) return 'ai-projects';
   if (/mcp/.test(text) && /rag/.test(text)) return 'stack-mcp-rag';
   if (/^(?:什么是\s*(?:ai\s*)?agent|智能体是什么|什么是智能体|what is an? (?:ai )?agent)[?？。!\s]*$/.test(text)) return 'lab';
@@ -231,6 +236,13 @@ function retrieve({ question='', page='/', context=[], lang='zh', documents=know
   const pageMeta = pageInfo(page);
   const cardsFor = items => {
     const picks = items.map(item => item?.doc?.target).filter(id => byTarget.has(id));
+    if(picks.includes('mochi-login')){
+      const android = /android|安卓/.test(text);
+      const ios = /ios|苹果手机|iphone/.test(text);
+      const useAndroid = android || (!ios && /[?&]platform=android(?:&|$)/.test(page));
+      const order = useAndroid ? ['mochi-login-android','mochi-login'] : ['mochi-login','mochi-login-android'];
+      picks.splice(picks.indexOf('mochi-login'),1,...order);
+    }
     return [...new Set(picks)].slice(0,2).map(id => ({...byTarget.get(id)}));
   };
   function suggest(topic, except='') {

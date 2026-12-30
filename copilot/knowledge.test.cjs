@@ -199,3 +199,18 @@ test('greetings offer directions, unrelated or private requests have no evidence
     assert.ok(!r.answer.includes(question));
   }
 });
+
+test('natural introductions and direct platform-specific sign-in destinations', () => {
+  check('介绍一下你的项目','works');
+  check('介绍下你自己','about');
+  check('你擅长什么？','stack');
+  check('What have you built?', 'works', {lang:'en'});
+  check('What are your skills?', 'stack', {lang:'en'});
+  for(const page of ['/','/cases/mochi/']){
+    for(const [q,os] of [['iOS 登录页面在哪？','ios'],['有 iOS 开发案例吗？','ios'],['想看 Android 登录页','android'],['安卓登陆','android'],['Where can I see Android sign-in?', 'android']]){
+      const r=check(q,'mochi-login',{page});
+      assert.equal(r.cards[0].href,'/cases/mochi/?view=login&platform='+os);
+      assert.ok(r.cards[0].image.includes(os+'-day-02'));
+    }
+  }
+});
