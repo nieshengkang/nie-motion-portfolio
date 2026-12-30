@@ -181,7 +181,10 @@ function render(id,index) {
   <script src="../../assets/mode.js?v=5"></script>
   <link rel="stylesheet" href="../../assets/story.css?v=5">
   <link rel="stylesheet" href="../../assets/mode.css?v=5">
+  <link rel="stylesheet" href="../../assets/chat.css?v=6">
   <script defer src="../../assets/story.js?v=3"></script>
+  <script defer src="../../assets/studio.js?v=6"></script>
+  <script defer src="../../assets/chat.js?v=6"></script>
 </head>
 <body class="${id}">
   <header>

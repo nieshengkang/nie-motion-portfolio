@@ -1,0 +1,1 @@
+{"name":"nie-copilot","private":true,"version":"1.0.0","engines":{"node":">=22.14.0"},"scripts":{"start":"node server.cjs","test":"node --test"},"dependencies":{"@nestjs/common":"11.2.16","@nestjs/core":"11.2.16","@nestjs/platform-express":"11.2.16","reflect-metadata":"0.2.2","rxjs":"7.8.2"}}

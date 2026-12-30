@@ -29,6 +29,22 @@ LINKFLOW 包含两段可点播的操作录屏。仓储货架展示补货上架�
 
 站点运行时不需要第三方脚本。工作台、实验室和笔记的内容分别在 `assets/bench.js`、`assets/lab.js` 和 `assets/journal.js` 中维护。主题与角色交互在 `assets/mode.js` 和 `assets/studio.js` 中。
 
+## NIE Copilot
+
+点击首页或案例页右下角的 NIE 可以提问、查看截图或打开对应章节。中英文问答会参考当前页面与最近 6 轮对话。访客主动点击后才跳转。聊天内容保留在当前标签页，可随时清空。访客请勿输入隐私或密钥。
+
+服务端使用 NestJS、SQLite 和同源流式接口。内置资料在 `copilot/knowledge.json`，检索结合关键词、文本相关性和所在章节。后台可以编辑或停用条目，重发站点仍会保留修改。只应录入可公开内容。没有百炼密钥、未核定价格、额度不足或模型服务暂时不可用时，访客仍可使用站内知识库和导航。
+
+后台入口为 `/admin/`。首次登录后先在「账户安全」改密，再进入「模型与预算」，选择与百炼密钥对应的地域与模型，核对人民币单价和限额，保存后测试连接。密钥仅写入服务端数据目录，后台只返回有无密钥。连接测试会发起一次短请求并计入估算费用。关闭云端回答会保留密钥，需作废密钥时请到百炼控制台撤销。
+
+### 运行服务
+
+- 使用 Node.js 22.14 或更高版本。在 `copilot/` 内运行 `npm ci --omit=dev --ignore-scripts` 和 `npm test`。测试不会调用百炼。
+- 设置 `NIE_DATA` 为仅服务用户可写的独立目录。首次运行 `node server.cjs --init` 时通过标准输入传入 14 到 128 位密码并结束输入。使用 `--reset-admin` 可在停止服务时重置。请不要把密码放进命令行参数。
+- 用 `NIE_ORIGIN` 指定准确的同源站点地址，末尾不带斜杠。启动 `node server.cjs`，仅监听本机 `NIE_PORT`，默认 18741。生产环境可参考 `copilot/nie-copilot.service` 与 `copilot/nginx.conf.example`。需启用 HTTPS，由反向代理覆盖访客地址头，禁止缓存和缓冲 SSE。
+- 本地联调时在站点根目录设置 `NIE_COPILOT_PORT` 为上述端口并启动根目录的 `node server.cjs`。将其输出的 127.0.0.1 地址配置为后端 `NIE_ORIGIN`。独立静态预览仍可使用快捷导航。
+- 生产环境只公开静态资源与 `admin/` 页面。务必将服务源码、依赖、数据库、密钥及备份放在站点根目录外。单进程服务通过 SQLite 预留调用预算，费率按每百万 Token 配置。上游用量丢失时按保守预留额估算，实付以百炼账单为准。按北京时间统计。助手用每月变化的网络地址摘要去重，不保存访客原始问题。用量和事件保留约 13 个月。
+
 ## 本地看效果
 
 用 Node.js 22 或更高版本运行 `node server.cjs`，在浏览器打开终端显示的地址。Windows 也可双击「预览网站.cmd」。服务仅监听 127.0.0.1。若默认端口已被占用，预览会自行选择空闲端口。需要停止时，在启动窗口按 Ctrl+C。
@@ -81,7 +97,7 @@ LINKFLOW 包含两段可点播的操作录屏。仓储货架展示补货上架�
 
 ## 静态部署
 
-运行 `node build-cases.cjs` 和 `node server.cjs --sync` 后，将 index.html、style.css、app.js、assets、videos 和 cases 发布到网站根目录。导航使用浏览器 History API。服务器需优先提供已有文件和目录，再将首页各章节的路径回退到 index.html。例如 Nginx 可配置为
+运行 `node build-cases.cjs` 和 `node server.cjs --sync` 后，将 index.html、style.css、app.js、assets、videos、cases 和 admin 发布到网站根目录。导航使用浏览器 History API。服务器需优先提供已有文件和目录，再将首页各章节的路径回退到 index.html。例如 Nginx 可配置为
 
 ```nginx
 index index.html;

@@ -63,7 +63,9 @@ function publicPath(url) {
   if (key === '/' || /^\/(about|works|stack|workbench|lab|notes|contact|linkflow|meeting|coding|mochi)\/?$/.test(key)) return 'index.html';
   if (/^\/cases\/(linkflow|meeting|coding|mochi)\/(index\.html)?$/.test(key))
     return key.slice(1).replace(/\/$/, '/index.html').split('/').join(path.sep);
-  if (/^\/assets\/(story|mode|studio|bench|lab|journal)\.(css|js)$/.test(key)) return key.slice(1);
+  if (/^\/assets\/(story|mode|studio|chat|bench|lab|journal)\.(css|js)$/.test(key)) return key.slice(1);
+  if (key === '/admin/') return 'admin/index.html';
+  if (/^\/admin\/(admin\.(js|css)|index\.html)$/.test(key)) return key.slice(1);
   if (['/index.html', '/style.css', '/app.js'].includes(key)) return key.slice(1);
   if (!/^\/(assets|videos)\//.test(key) || /[\\:\x00-\x1f<>?"*|]/.test(key)) return null;
   const pieces = key.slice(1).split('/');
@@ -80,6 +82,19 @@ async function serve(req, res) {
   const head = req.method === 'HEAD';
   const finish = (code, headers = {}) => res.writeHead(code, { 'Content-Length': 0, ...headers }).end();
   if (!/^(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(req.headers.host || '')) return finish(403);
+  if(req.url.startsWith('/nie-api/') && process.env.NIE_COPILOT_PORT) {
+    const upstream = http.request({
+      host, port: Number(process.env.NIE_COPILOT_PORT), method: req.method, path: req.url,
+      headers: { ...req.headers, 'x-real-ip': host }
+    }, response => {
+      res.writeHead(response.statusCode, response.headers);
+      response.pipe(res);
+    });
+    upstream.on('error', () => res.headersSent ? res.destroy() : finish(502));
+    res.on('close', () => upstream.destroy());
+    return req.pipe(upstream);
+  }
+  if (req.url === '/admin') return finish(301, { Location: '/admin/' });
   if (!head && req.method !== 'GET') return finish(405, { Allow: 'GET, HEAD' });
   if (req.url.split('?', 1)[0] === '/videos/manifest.js') {
     const script = await manifest();
@@ -124,7 +139,7 @@ function listen(server, endpoint) {
 
 // Only reuse preview servers that support this version of the route table.
 async function preview() {
-  const id = createHash('sha256').update(root).update(await fsp.readFile(__filename)).digest('hex').slice(0, 24);
+  const id = createHash('sha256').update(root).update(process.env.NIE_COPILOT_PORT || '').update(await fsp.readFile(__filename)).digest('hex').slice(0, 24);
   const pipe = process.platform === 'win32' ? '\\\\.\\pipe\\nie-' + id : '\0nie-' + id;
   const server = http.createServer((req, res) => {
     serve(req, res).catch(err => {

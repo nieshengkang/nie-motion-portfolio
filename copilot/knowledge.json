@@ -1,0 +1,834 @@
+{
+  "targets": [
+    {
+      "id": "home",
+      "title": "NIE · 首页",
+      "href": "/",
+      "image": "/assets/close.webp"
+    },
+    {
+      "id": "about",
+      "title": "关于 NIE",
+      "href": "/about",
+      "image": "/assets/face.webp"
+    },
+    {
+      "id": "works",
+      "title": "精选作品",
+      "href": "/works",
+      "image": "/assets/linkflow.webp"
+    },
+    {
+      "id": "stack",
+      "title": "技术栈",
+      "href": "/stack",
+      "image": "/assets/tools.webp"
+    },
+    {
+      "id": "workbench",
+      "title": "开发工作台",
+      "href": "/workbench",
+      "image": "/assets/cases/coding/home.webp"
+    },
+    {
+      "id": "lab",
+      "title": "AI 实验室",
+      "href": "/lab",
+      "image": "/assets/coding.webp"
+    },
+    {
+      "id": "notes",
+      "title": "开发笔记",
+      "href": "/notes",
+      "image": "/assets/cases/transfer.webp"
+    },
+    {
+      "id": "resources",
+      "title": "开发资源",
+      "href": "/notes?shelf=resources",
+      "image": "/assets/cases/coding/design.webp"
+    },
+    {
+      "id": "linkflow",
+      "title": "LINKFLOW · 三维物流",
+      "href": "/cases/linkflow/",
+      "image": "/assets/cases/night.webp"
+    },
+    {
+      "id": "meeting",
+      "title": "小聆 · AI 会议助手",
+      "href": "/cases/meeting/",
+      "image": "/assets/cases/meeting.webp"
+    },
+    {
+      "id": "coding",
+      "title": "AI Coding Starter · 协作开发",
+      "href": "/cases/coding/",
+      "image": "/assets/cases/coding/home.webp"
+    },
+    {
+      "id": "mochi",
+      "title": "煤球 · 运动与睡眠",
+      "href": "/cases/mochi/",
+      "image": "/assets/cases/mochi/app/android-day-01.webp"
+    },
+    {
+      "id": "linkflow-park",
+      "title": "LINKFLOW · 园区总览",
+      "href": "/cases/linkflow/?view=park",
+      "image": "/assets/cases/campus.webp"
+    },
+    {
+      "id": "linkflow-inbound",
+      "title": "LINKFLOW · 补货入库",
+      "href": "/cases/linkflow/?view=inbound",
+      "image": "/assets/cases/shelves.webp"
+    },
+    {
+      "id": "linkflow-racks",
+      "title": "LINKFLOW · 仓储货架",
+      "href": "/cases/linkflow/?view=racks",
+      "image": "/assets/cases/linkflow/rack-heavy.webp"
+    },
+    {
+      "id": "linkflow-outbound",
+      "title": "LINKFLOW · 出库装车",
+      "href": "/cases/linkflow/?view=outbound",
+      "image": "/assets/cases/linkflow/loading.webp"
+    },
+    {
+      "id": "linkflow-vehicles",
+      "title": "LINKFLOW · 运输车辆",
+      "href": "/cases/linkflow/?view=vehicles",
+      "image": "/assets/cases/linkflow/vehicle-manifest.webp"
+    },
+    {
+      "id": "linkflow-tracking",
+      "title": "LINKFLOW · 调度与追踪",
+      "href": "/cases/linkflow/?view=tracking",
+      "image": "/assets/cases/linkflow/tracking.webp"
+    },
+    {
+      "id": "linkflow-operations",
+      "title": "LINKFLOW · 园区运维",
+      "href": "/cases/linkflow/?view=operations",
+      "image": "/assets/cases/linkflow/ops-solar.webp"
+    },
+    {
+      "id": "lab-linkflow",
+      "title": "实验室 · 货箱追踪",
+      "href": "/lab?project=linkflow",
+      "image": "/assets/cases/linkflow/handoff.webp"
+    },
+    {
+      "id": "meeting-prepare",
+      "title": "小聆 · 会前准备",
+      "href": "/cases/meeting/?view=prepare",
+      "image": "/assets/cases/library.webp"
+    },
+    {
+      "id": "meeting-live",
+      "title": "小聆 · 实时会议",
+      "href": "/cases/meeting/?view=live",
+      "image": "/assets/cases/meeting.webp"
+    },
+    {
+      "id": "meeting-recap",
+      "title": "小聆 · 会后纪要",
+      "href": "/cases/meeting/?view=recap",
+      "image": "/assets/cases/minutes.webp"
+    },
+    {
+      "id": "meeting-cloud",
+      "title": "小聆 · 云端配置",
+      "href": "/cases/meeting/?view=cloud",
+      "image": "/assets/cases/meeting/providers.webp"
+    },
+    {
+      "id": "meeting-mcp",
+      "title": "小聆 · MCP 接入",
+      "href": "/cases/meeting/?view=mcp",
+      "image": "/assets/cases/meeting/mcp-tools.webp"
+    },
+    {
+      "id": "meeting-costs",
+      "title": "小聆 · 费用统计",
+      "href": "/cases/meeting/?view=costs",
+      "image": "/assets/cases/meeting/usage.webp"
+    },
+    {
+      "id": "meeting-review",
+      "title": "小聆 · 评审助手预览",
+      "href": "/cases/meeting/?view=review",
+      "image": "/assets/cases/meeting/audit.webp"
+    },
+    {
+      "id": "meeting-tools",
+      "title": "小聆 · 常用工具",
+      "href": "/cases/meeting/?view=tools",
+      "image": "/assets/cases/meeting/terms.webp"
+    },
+    {
+      "id": "lab-meeting",
+      "title": "实验室 · 会议核查",
+      "href": "/lab?project=meeting",
+      "image": "/assets/cases/meeting/audit.webp"
+    },
+    {
+      "id": "coding-progress",
+      "title": "协作开发 · 项目进度",
+      "href": "/cases/coding/#title-0",
+      "image": "/assets/cases/coding/branches.webp"
+    },
+    {
+      "id": "coding-design",
+      "title": "协作开发 · 设计验收",
+      "href": "/cases/coding/#title-1",
+      "image": "/assets/cases/coding/design.webp"
+    },
+    {
+      "id": "lab-coding",
+      "title": "实验室 · 协作开发",
+      "href": "/lab?project=coding",
+      "image": "/assets/cases/coding/ui.webp"
+    },
+    {
+      "id": "mochi-login",
+      "title": "煤球 · 登录与注册",
+      "href": "/cases/mochi/?view=login&platform=ios",
+      "image": "/assets/cases/mochi/app/ios-day-02.webp"
+    },
+    {
+      "id": "mochi-band",
+      "title": "煤球 · 手环连接",
+      "href": "/cases/mochi/?view=band",
+      "image": "/assets/cases/mochi/app/android-day-07.webp"
+    },
+    {
+      "id": "mochi-exercise",
+      "title": "煤球 · 运动监测",
+      "href": "/cases/mochi/?view=exercise",
+      "image": "/assets/cases/mochi/app/android-day-13.webp"
+    },
+    {
+      "id": "mochi-account",
+      "title": "煤球 · 账号与隐私",
+      "href": "/cases/mochi/?view=account",
+      "image": "/assets/cases/mochi/app/android-day-18.webp"
+    },
+    {
+      "id": "mochi-sleep",
+      "title": "煤球 · 睡眠晨记",
+      "href": "/cases/mochi/?view=sleep",
+      "image": "/assets/cases/mochi/app/ios-night-19.webp"
+    },
+    {
+      "id": "mochi-mini-1",
+      "title": "煤球 · 昼夜陪伴",
+      "href": "/cases/mochi/?view=mini-1&platform=mini",
+      "image": "/assets/cases/night-home.webp"
+    },
+    {
+      "id": "mochi-mini-2",
+      "title": "煤球 · 运动打卡",
+      "href": "/cases/mochi/?view=mini-2&platform=mini",
+      "image": "/assets/cases/weekly.webp"
+    },
+    {
+      "id": "mochi-mini-3",
+      "title": "煤球 · 助眠与晨记",
+      "href": "/cases/mochi/?view=mini-3&platform=mini",
+      "image": "/assets/cases/journal.webp"
+    },
+    {
+      "id": "mochi-mini-4",
+      "title": "煤球 · 煤球装扮",
+      "href": "/cases/mochi/?view=mini-4&platform=mini",
+      "image": "/assets/cases/outfit.webp"
+    },
+    {
+      "id": "lab-mochi",
+      "title": "实验室 · 睡眠回顾",
+      "href": "/lab?project=mochi",
+      "image": "/assets/cases/mochi/app/ios-night-20.webp"
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "about",
+      "title": "NIE 是谁",
+      "body": "NIE 是这个作品站的独立开发者。作品围绕日常遇到的具体问题展开，从追踪一箱货，到核对会上说过的需求。薄荷绿针织帽、像素笑脸和 N 键帽是数字形象的识别点，在“关于我”里能切换四个视角。\n\nNIE is the independent developer behind this portfolio. Projects start with practical questions, from tracking a shipment to verifying a meeting decision. The digital character wears a mint beanie, a pixel smile and an N keycap. Open About for four views.",
+      "keywords": "nie,作者,站长,关于我,个人介绍,自我介绍,个人简介,数字形象,虚拟形象,男生,薄荷故障,头像,角色,人设,who is nie,about you,creator,avatar,mascot,author,关于nie,开发方向,about the author,who made this site,what kind of software",
+      "target": "about",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "works",
+      "title": "四个项目怎么选",
+      "body": "这里有四个项目。看三维物流回放选 LINKFLOW，核对会议原话选小聆，研究多个 AI 如何分工选 AI Coding Starter，体验移动端交互设计选煤球。想先看动效，可以从 LINKFLOW 的货架和车辆录屏开始。\n\nExplore four projects. LINKFLOW follows shipments in 3D. Meeting Copilot checks decisions against a transcript. AI Coding Starter coordinates parallel work. Mochi explores exercise and sleep interfaces. For motion, start with the rack and truck recordings in LINKFLOW.",
+      "keywords": "作品集,有哪些项目,所有项目,项目概览,项目集合,代表作,作品,精选作品,项目推荐,推荐项目,先看,从哪开始,路线,portfolio,showcase,all projects,which project,projects,case studies,where to start,你做过什么,你做了什么,有什么项目,推荐一个项目,推荐作品,有什么作品,项目列表,你做了哪些项目,做过什么项目,几个项目,从哪里开始,where should i start,recommend a project,show me around",
+      "target": "works",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "site-media",
+      "title": "作品站的角色动效",
+      "body": "首页先显示静帧，进入当前章节才加载角色短片。切换章节会暂停并释放上一段视频，减少同时播放的开销。用顶部按钮暂停或重播。若浏览器限制自动播放，静帧仍能显示。案例里的物流录屏需要手动点播。\n\nThe home page shows a still first and loads a clip when its section becomes active. The previous clip is paused and released. The top control pauses or replays video. A still remains if autoplay is blocked. The logistics recordings in the case study start on demand.",
+      "keywords": "动态网站,动效,动画,角色视频,加载,自动播放,重播,视频,首帧,暂停,滚动,卡顿,静帧,减少动态,换个姿势,首页,animation,video,playback,autoplay,scroll,reduced motion,performance,home,视频动效",
+      "target": "home",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "stack",
+      "title": "技术栈按用途分组",
+      "body": "三维交互展示 React 和 Three.js，桌面应用展示 Electron 和 FastAPI，后端与部署展示 NestJS 和 Docker，移动开发展示 Flutter 与 Android 原生。智能体部分有 MCP 与 RAG，LangGraph 和 Dify 可以在实验室里比较。选型项不代表各项目都实际采用。\n\nThe stack groups React and Three.js for 3D, Electron and FastAPI for desktop, NestJS and Docker for backend delivery, and Flutter and native Android for mobile. MCP and RAG cover AI integration. LangGraph and Dify are design options in the lab. Each project uses its own subset.",
+      "keywords": "技术栈,技术选型,技术路线,技术标签,开发语言,技术展示,用什么技术,哪些技术,技术工具,技术框架,tech stack,technology,technologies,frameworks,programming languages,tools used,技术",
+      "target": "stack",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "workbench",
+      "title": "查看项目时间轴",
+      "body": "开发工作台按项目整理有日期的节点。切换顶部四个项目，可以对照界面和更新记录，点“查看案例”进入详情。紫色的作品站更新指展示内容的变化，产品开发、试用、发布和设计稿另有标注。\n\nThe workbench gives each project a dated timeline. Choose a tab for the interface and its history, then open the case study. Purple entries mark changes to the portfolio. Product work, releases, trial builds and designs are labeled separately.",
+      "keywords": "开发工作台,项目进展,里程碑,时间轴,项目进度,更新记录,开发记录,最新进展,更新日志,做了什么,开发历程,什么时候,workbench,timeline,milestones,progress,updates,changelog,release history,工作台,时间线,日志,development log",
+      "target": "workbench",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "notes",
+      "title": "八篇开发笔记",
+      "body": "八篇笔记按 AI 协作、三维物流、移动健康和交互体验分组。可以从一个具体问题读起，比如货箱交接时怎样保持位置不变、双路转写如何计费，或手环断连时怎样留出心率缺口。每篇都能跳到相关案例。\n\nEight notes cover AI collaboration, 3D logistics, mobile health and interaction design. Follow a handoff between machines, check two-channel speech costs or examine a gap in a heart-rate chart. Each article links to its case study.",
+      "keywords": "开发笔记,文章,博客,教程,阅读,心得,笔记,经验,文章推荐,blog,articles,notes,tutorials,reading",
+      "target": "notes",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "resources",
+      "title": "开发资源与资料入口",
+      "body": "打开笔记页的资源栏目，可以按主题找技术文档。三维部分有射线拾取与坐标转换，移动端有 Flutter 状态管理与 Health Connect，交互部分有视频延迟加载和媒体事件。\n\nThe resources shelf groups references by topic. It includes ray casting and coordinate transforms, Flutter state management and Health Connect, plus video loading and playback events.",
+      "keywords": "资源库,资源收藏,参考资料,学习资料,开发资源,官方文档,资源导航,学习资源,resources,documentation,learning resources,references",
+      "target": "resources",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "lab",
+      "title": "AI 实验室能做什么",
+      "body": "智能体能围绕任务选择工具、读取资料并核对结果。AI 实验室让你为货箱追踪、会议核查、协作开发或睡眠回顾搭配方案。可以改模型、编排、检索、工具、记忆、观测、校验和部署，再复制方案或导出 Markdown。操作只生成设计建议，不会启动智能体或读写业务系统。\n\nAn agent can choose tools, retrieve evidence and check its work toward a goal. The AI lab builds plans for shipment tracking, meeting checks, coding or sleep reviews. Choose a model, orchestration, retrieval, tools, memory, tracing, validation and deployment. Copy or export the plan as Markdown. These are design choices. No live agent or business operation runs.",
+      "keywords": "ai实验室,智能体实验室,实验室,选型器,搭建智能体,模型家族,复制方案,导出方案,生成方案,工作流,agent lab,ai lab,lab,design an agent,workflow,prototype,export plan,ai选型",
+      "target": "lab",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "lab-orchestration",
+      "title": "LangGraph 和 Dify 如何选",
+      "body": "需要按证据是否充分决定下一步、暂停后恢复，适合在实验室选 LangGraph。希望业务人员直接看懂检索和判断分支，可以试 Dify。多角色并行还可比较 CrewAI。这里比较的是方案，不能据此认定某个产品已启用该框架。\n\nChoose LangGraph in the lab for conditional evidence checks, bounded loops and resumable steps. Try Dify to make retrieval and branching visible to business users. CrewAI is another option for parallel roles. These are design comparisons, not statements about deployed frameworks.",
+      "keywords": "langgraph,dify,编排,流程编排,工作流编排,编排框架,langchain,crewai,coze,扣子,n8n,agents sdk,adk,llamaindex,orchestration,orchestrator",
+      "target": "lab",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "lab-models",
+      "title": "不同模型的选型依据",
+      "body": "选模型可以先看数据能否出本机、是否需要读图、回答要等多久。实验室里可用 Qwen 或 Llama 比较自托管，用 GPT 试结构化字段约束，用 Claude 对读长文档，用支持图文的 Gemini 读图表。最终仍要用自己的样本检查引用和数值。\n\nStart with data boundaries, image input and latency. Lab options include self-hosted Qwen or Llama, GPT for structured fields, Claude for comparing long documents and multimodal Gemini for charts. Validate citations and numbers against representative examples.",
+      "keywords": "模型选型,模型选择,大模型,通义千问,qwen,deepseek,gpt,openai,claude,gemini,豆包,doubao,llama,mistral,kimi,glm,minimax,模型对比,llm,model selection,models,which model",
+      "target": "lab",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "lab-rag",
+      "title": "RAG 与向量检索如何取舍",
+      "body": "RAG 先检索材料，再让模型依据片段回答。箱号这类精确标识适合按字段查询，需求改写适合把关键词和向量召回结合，再按出处去重。实验室可比较 pgvector、Qdrant 和 Milvus。小聆的本地 MCP 知识库工具只做 BM25 关键词检索。\n\nRAG retrieves evidence before generating a response. Use exact fields for a shipment ID and hybrid keyword plus vector search for paraphrased requirements. Deduplicate by source. The lab compares pgvector, Qdrant and Milvus. Meeting Copilot’s local MCP knowledge tool uses BM25 keyword search.",
+      "keywords": "rag,检索增强生成,向量库,向量数据库,语义检索,混合检索,pgvector,qdrant,milvus,sql,向量检索,vector database,vector search,hybrid search,retrieval augmented generation",
+      "target": "lab",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "lab-deploy",
+      "title": "服务部署与技术边界",
+      "body": "技术栈把 NestJS 和 Docker 放在后端与部署一组。前者组织服务模块和接口，后者打包运行环境。实验室可从物流的容器方案、会议的私有网络和协作开发的集群方案比较数据范围与维护成本。这里不承诺具体产品采用了某种部署方式。\n\nThe stack pairs NestJS for service modules and APIs with Docker for packaging. In the lab, compare containers for logistics, a private network for meetings and a cluster for coding against maintenance cost and data boundaries. These presets do not establish actual production deployments.",
+      "keywords": "部署,容器,docker,kubernetes,k8s,云服务,nestjs,后端,微服务,私有化,自托管,离线,backend,containers,deployment,deploy,self hosted,hosting",
+      "target": "lab",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow",
+      "title": "LINKFLOW 三维物流演示",
+      "body": "LINKFLOW 是三维物流仿真案例。选一个箱号，沿扫码入库、设备交接、货架、车厢和签收回单追踪。案例有 35 张界面图和两段可点播的操作录屏，展示仿真过程，不接管真实园区设备。\n\nLINKFLOW is a 3D logistics simulation. Follow one box through scanning, handoffs, rack storage, truck loading and receipt. The case includes 35 screens and two on-demand recordings. It illustrates simulated operations without controlling real equipment.",
+      "keywords": "linkflow,物流,物流园,供应链,数字孪生,仓库,仓储,物流园区,货物,物流中心,三维,3d,logistics,digital twin,warehouse,simulation",
+      "target": "linkflow",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-stack",
+      "title": "三维场景与技术实现",
+      "body": "LINKFLOW 用 Blender 制作仓库和设备模型，用 Three.js 展示三维场景、镜头和货物轨迹，React 与 TypeScript 组织看板和交互状态。切换俯视、剖面和货位特写时，可以继续按箱号核对同一次运输。\n\nLINKFLOW uses Blender assets for the warehouse and equipment, Three.js for scenes, cameras and routes, and React with TypeScript for dashboard state. A shipment ID ties the overview, cutaway and rack views to the same trip.",
+      "keywords": "three.js,threejs,react,typescript,blender,webgl,三维建模,三维交互,自由镜头,射线拾取,渲染,模型制作,3d engine,raycasting,rendering,3d replay,三维回放,物流技术",
+      "target": "linkflow-park",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-park",
+      "title": "从园区全景进入仓库",
+      "body": "先从园区上空定位仓库、补货区和月台，再打开全仓剖视，对照立体货架、分拣线和装车口。夜间视角用于查看园区照明和作业区分布。\n\nStart above the site to locate the warehouses, replenishment zone and docks. The cutaway reveals racks, sorting lines and loading bays. Switch to the night view to inspect lighting and work areas.",
+      "keywords": "园区总览,园区全景,俯视,全仓,仓库剖面,全仓剖视,夜景,夜间照明,仓库模型,park,panorama,warehouse overview,cutaway,lighting",
+      "target": "linkflow-park",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-inbound",
+      "title": "货箱入库和 AGV 交接",
+      "body": "示例中，RC-701 扫码称重后由 AGV-05 送到架前，升降台把它送入四层的 R-4-03，完成上架才记入 24 件。开发笔记还解释了如何在交接时保留世界坐标，避免货箱随小车离开。\n\nIn the example, AGV-05 takes scanned box RC-701 to the lift. The lift places it in R-4-03 on level four. Inventory increases by 24 units only after placement. The notes explain how preserving world coordinates prevents a jump during handoff.",
+      "keywords": "agv,agv-05,rc-701,r-4-03,扫码称重,补货入库,入库,上架,交接,升降台,小车,无人车,库存,入账,世界坐标,局部坐标,handoff,putaway,inbound,inventory,coordinates,onto a shelf,onto the shelf,box get,box onto,箱子上架",
+      "target": "linkflow-inbound",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-racks",
+      "title": "货架分区与货位回放",
+      "body": "仓储货架章节分成 A 区重型立体货架、B 区波次分拣和 C 区补货缓冲。选中货位能看箱号、数量和占用情况。点击“补货上架”录屏，可以看到堆垛机和货架如何配合。\n\nThe rack chapter covers heavy storage in A, wave picking in B and the replenishment buffer in C. Inspect slot IDs, counts and occupancy, then play the putaway recording to see the stacker in motion.",
+      "keywords": "仓储货架,货位,库位,货架,重型,波次分拣,补货缓冲,堆垛机,仓储录屏,高位,冷库,托盘,货架视频,rack,shelves,slots,storage,stacker,cold room,shelf positions,occupied,positions are occupied,库区",
+      "target": "linkflow-racks",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-outbound",
+      "title": "出库分拣和装车",
+      "body": "堆垛机从高位货架取箱，输送线把纸箱分到包装工位，再由操作员扫码复核。冷链装车画面展示整托货物从 2 号装卸口进入 TRK-02 的指定位置。\n\nThe stacker retrieves boxes and the conveyor routes them to packing for a scan check. The cold-chain loading view shows a full pallet moving from dock 2 into its assigned slot on TRK-02.",
+      "keywords": "出库装车,出库,分流,输送线,复核扫码,吊具,冷链装车,包装工位,装货,装卸口,outbound,packing,sorting,loading,出货,仓库出货,leaves the warehouse,shipment leaves the warehouse",
+      "target": "linkflow-outbound",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-vehicles",
+      "title": "运输车辆与冷链追踪",
+      "body": "在运输车辆章节点播“车辆出园与到站”，可看过磅、靠台、在途和卸货。静态界面里能按 18 个车厢货位核对配载，跟踪路线和温度。9.3°C 是案例里一次超温提醒的读数。\n\nPlay the transport recording to follow a truck from the gate and dock to unloading. The screens show an 18-slot load plan, route progress and a temperature trace. The 9.3°C reading belongs to an example alert.",
+      "keywords": "车辆,卡车,车厢,车辆录屏,运输视频,回放,车辆运输,重卡,运输,车队,配载,月台,过磅,路线,靠台,冷链,温控,超温,wp-2108,truck,fleet,vehicle,transport,route,cold chain,temperature,trucks,truck recording,车厢位置",
+      "target": "linkflow-vehicles",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-receipt",
+      "title": "卸货后如何追溯签收",
+      "body": "BX-0084 原来装在 TRK-03 的 C5 位。余杭站卸货签收后车内剩余 0 箱，实收 10 箱，回单仍能查到 C5。当前占用跟着卸货变化，装载历史跟着车次保留。\n\nBX-0084 occupied C5 on TRK-03. After delivery at Yuhang, the truck holds zero boxes and the receipt records ten. The original C5 assignment remains in the trip history after the slot is freed.",
+      "keywords": "签收,卸货,历史货位,电子回单,空车,余杭,车次,实收,原货位,bx-0084,trk-03,c5,delivery,receipt,unloading,empty truck",
+      "target": "linkflow-vehicles",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-tracking",
+      "title": "按箱号追踪与异常改派",
+      "body": "调度界面能按箱号回看从入库到签收的九个节点，也可在一条时间轴上对照五项作业。故障案例中，CH-01 被锁定后，AGV-02 的充电任务改派到 CH-02。\n\nTrace a box through nine milestones or compare five operations on one timeline. In the failure scenario, charger CH-01 is locked and AGV-02 is reassigned to CH-02.",
+      "keywords": "调度,追踪,箱号,改派,充电桩,故障,叉车,场内交接,全程追踪,追溯,dispatch,tracking,reroute,charger,fault,charging point,charging station,charger failure,改派车辆",
+      "target": "linkflow-tracking",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-operations",
+      "title": "园区能源和安全巡检",
+      "body": "园区运维包含屋顶光伏、储能柜充放电、路口人车避让、消火栓点检和降雪场景。可以对照设备状态和作业位置，查看同一园区的不同运行条件。\n\nOperations covers rooftop solar, battery charging, vehicles yielding at crossings, hydrant inspection and snow. Compare equipment status and locations under different site conditions.",
+      "keywords": "园区运维,运维,发电,光伏,储能,消防,巡检,路口,避让,天气,降雪,下雪,solar,energy,inspection,snow,weather,行人让路,让路,人车,避让行人,robots yield,yield to people,solar panels,仓库运维",
+      "target": "linkflow-operations",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "linkflow-progress",
+      "title": "LINKFLOW 进展",
+      "body": "2026 年 12 月 21 日完成仓库看板和三维回放，22 日加入货位定位，29 日串起车辆在途、卸货和回单。30 日新增两段录屏的是这个作品站。\n\nThe warehouse dashboard and 3D replay landed on December 21, 2026. Slot targeting followed on the 22nd and delivery tracking on the 29th. The portfolio added two recordings on the 30th.",
+      "keywords": "开发时间,进度,更新,完成了吗,时间轴,进展,progress,history,release",
+      "target": "workbench",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "lab-linkflow",
+      "title": "货箱追踪智能体方案",
+      "body": "在 AI 实验室选择货箱追踪，示例用 Qwen、LangGraph 和只读查询核对箱号、出库单及月台扫描。交接记录缺失时只给出最后一个有依据的位置。这个方案不会调车或修改库存。\n\nChoose shipment tracking in the AI lab to explore Qwen, LangGraph and read-only lookups. Compare box IDs, dispatch records and dock scans. If a handoff is missing, report the last verified position. The plan never dispatches vehicles or updates inventory.",
+      "keywords": "货箱追踪方案,物流智能体,货运智能体,自动调车,箱号查询方案,shipment agent,tracking agent",
+      "target": "lab-linkflow",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting",
+      "title": "小聆 AI 会议助手",
+      "body": "小聆是 Windows 桌面会议助手。开会前选文档和声音来源，会上对照实时转写、通俗解释与原文引用，散会后编辑纪要、整理行动项。案例有 34 个界面，单独标出的评审助手属于研发预览。\n\nMeeting Copilot, also called Xiaoling, is a Windows desktop assistant. Choose documents and audio sources, compare live text with explanations and citations, then edit minutes and collect actions. The case has 34 screens. Its review assistant is a development preview.",
+      "keywords": "小聆,小玲,小灵,会议,会议助手,ai会议,会议软件,开会,开会助手,会议记录,桌面应用,meeting copilot,meeting,meeting assistant,xiaoling",
+      "target": "meeting",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-stack",
+      "title": "小聆桌面技术栈",
+      "body": "小聆用 Electron 承载桌面窗口与悬浮窗，React 组织交互界面，FastAPI 提供本地服务，SQLite 保存会议记录。本地 MCP 服务只读查询数据库。选择云模型时，需另外核对数据发送范围。\n\nElectron hosts the main window and overlay, React builds the interface, FastAPI serves the local engine and SQLite stores meetings. MCP reads the local database. Review the data scope separately before choosing cloud models.",
+      "keywords": "electron,fastapi,sqlite,react,桌面端,桌面框架,技术架构,本地引擎,desktop stack,desktop app,architecture",
+      "target": "meeting",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-prepare",
+      "title": "开会前的音频和资料准备",
+      "body": "先征得参会人同意，再在“系统设置 → 音频与采集”核对系统声音和麦克风。知识库可导入需求文档和表格，按文件启用检索。开始转写前要确认本次使用的资料范围和数据去向。\n\nGet participant consent, then check system audio and the microphone in Audio & Capture. Import documents or spreadsheets into the knowledge base and enable retrieval per file. Check the meeting’s sources and where data goes before transcription.",
+      "keywords": "会前准备,第一次,首次启动,试音,系统声音,回采,麦克风,转写范围,录音,会议资料,导入文档,参会,音频,audio,microphone,consent,before a meeting,import documents",
+      "target": "meeting-prepare",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-live",
+      "title": "实时转写与原文核对",
+      "body": "会议工作台把分角色转写、发言解释和追问并排展示。点解释卡片的引用，可回到旧版需求文档核对条款。悬浮窗能在转写和解释之间切换，设置里还能调整解释详略与停顿分段。\n\nThe live workspace puts speaker transcripts beside explanations and follow-up questions. Open a citation to verify the original clause. The overlay switches between transcript and explanation. Settings control detail and pause-based segmentation.",
+      "keywords": "实时会议,语音转文字,实时转写,实时解释,转录,实时翻译,分段,发言,原文,追问,需求对照,解释卡片,悬浮窗,转写,transcript,transcription,live meeting,overlay,citation,explain,核对会议原话,核对发言,核实原话,original discussion,verify the original discussion,live transcription",
+      "target": "meeting-live",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-recap",
+      "title": "整理纪要和跨会待办",
+      "body": "在“历史纪要”回看结论、需求变更和未决问题，也可查转写与历史追问。进入“行动项”提取或手动添加待办。“跨会待办”支持按负责人和状态筛选，导出 Markdown 或 CSV。\n\nOpen History to review decisions, changes, open questions, transcripts and past Q&A. Extract or add action items. The cross-meeting task view filters by owner and status and exports Markdown or CSV.",
+      "keywords": "会后,历史纪要,纪要,待办,行动项,总结,复盘,历史追问,回看,导出纪要,会议摘要,会议结论,负责人,minutes,recap,summary,action items,tasks,follow up",
+      "target": "meeting-recap",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-cloud",
+      "title": "云端模型配置与本地选择",
+      "body": "在“系统设置 → 模型与服务商”分别配置语音识别、解释与纪要、知识库向量化，再逐项测试连接。案例展示豆包语音和阿里云百炼。Ollama 可用于本地解释和向量化，语音识别仍需单独选择。\n\nIn Settings → Models & Providers, configure speech recognition, explanations and summaries, and embeddings separately. Test each connection. The example uses Doubao speech and Alibaba Cloud Model Studio. Ollama can handle local text and embeddings. Speech recognition is a separate choice.",
+      "keywords": "云端配置,语音识别,主备模型,模型与服务商,云服务商,火山引擎,模型配置,百炼,ollama,豆包,通义千问,代理,asr,llm,服务商,云端,本地模型,离线模型,cloud,provider,voice recognition,speech recognition,local model,模型连接,配置云端模型,连接测试,本地离线,怎么配置,离线,哪些模型,模型选择,云模型,接入模型",
+      "target": "meeting-cloud",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-privacy",
+      "title": "会议数据会发到哪里",
+      "body": "会议记录保存在本机。使用云端识别、模型或向量服务时，音频、问题或文档片段可能发送给所选服务商。可在“系统诊断与安全 → 数据发送范围”核对。连接 MCP 时也要确认接入的客户端如何处理查询结果。\n\nMeeting records are stored locally. Cloud speech, language and embedding services may receive audio, questions or document excerpts. Check Data Scope under Diagnostics & Security. Also check how an external MCP client handles results.",
+      "keywords": "数据发送,发送范围,上传,隐私,录音保存,数据去向,隐私授权,数据安全,敏感,会议信息,本地保存,privacy,private,data scope,uploaded,security,数据会发送,发送到云端,data goes to cloud,使用数据,转写权限,会上传",
+      "target": "meeting-cloud",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-mcp",
+      "title": "MCP 的八项本地只读工具",
+      "body": "在“系统设置 → MCP / 智能体接入”可查 8 个只读工具，覆盖会议列表、详情、逐句转写、纪要、跨会搜索、知识库检索、术语和用量。客户端通过 stdio 启动本地服务。知识库查询使用 BM25，工具不能修改会议。\n\nSettings → MCP lists eight read-only tools for meeting lists, details, transcripts, summaries, cross-meeting search, knowledge search, terms and usage. A trusted client starts the local service over stdio. Knowledge search uses BM25. The tools cannot edit meetings.",
+      "keywords": "mcp,model context protocol,八个工具,8个工具,智能体接入,只读,stdio,有什么工具,bm25,查询会议,查纪要,会议原话,mcp tools,read only,local server,接入智能体,只读查询,查询会议纪要,只读工具,read meeting minutes,without editing,read only tools,meeting tools",
+      "target": "meeting-mcp",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-mcp-config",
+      "title": "接入 MCP 客户端",
+      "body": "打开小聆“系统设置 → MCP / 智能体接入”，选择可信客户端，按对应配置片段设置本机启动命令。在桌面端点“测试连接”检查服务和工具列表。站内截图是待自检状态，网页本身无法连接你的会议。\n\nIn the desktop app, open Settings → MCP, choose a trusted client and use its configuration snippet for the local command. Test the connection there to inspect the tool list. The case image shows a pending check. This site cannot read your meetings.",
+      "keywords": "如何接入,连接自检,客户端配置,自检,接入mcp,配置mcp,mcp配置,claude desktop,cursor,deepseek harness,mcp setup,configure mcp,connect mcp",
+      "target": "meeting-mcp",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-mcp-access",
+      "title": "MCP 客户端能读写什么",
+      "body": "小聆的 MCP 客户端需要能在本机启动服务。它可通过 8 个只读工具查询会议原话、纪要、知识库和用量等内容，不能通过这些工具修改会议。只接入可信的客户端，还要核对客户端会把查询结果发送到哪里。\n\nThe MCP client needs to be able to start the local service. Its eight read-only tools can retrieve transcripts, summaries, knowledge and usage data. They cannot edit meetings. Connect only trusted clients and check where they send the results.",
+      "keywords": "mcp权限,mcp授权,mcp安全,mcp读写,mcp写入,能修改会议,允许修改会议,mcp permissions,mcp access,mcp authorization,mcp security,edit meetings,write access",
+      "target": "meeting-mcp",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-mcp-query",
+      "title": "用 MCP 核对会议原话",
+      "body": "先用 search_meetings 搜关键词，再以同一场会议的编号读取 get_summary，最后用 get_transcript 核对发言前后的上下文。逐句转写每页最多 200 句。只有提议、没有明确决定时应保留待确认状态。\n\nUse search_meetings for keywords, then call get_summary and get_transcript for the same meeting ID. Read up to 200 utterances per page to check context. Keep proposals marked as unconfirmed unless the transcript records a decision.",
+      "keywords": "search_meetings,get_summary,get_transcript,查原话,怎么查,逐句,跨会搜索,200句,怎么用mcp,search meetings,verify a quote,find transcript",
+      "target": "meeting-mcp",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-costs",
+      "title": "用量和预估费用",
+      "body": "打开“用量统计”，按天或服务商查看语音时长、大模型和向量 Token。系统声与麦克风分别计时，模型输入、输出按各自参考价估算。可核对本场和近 30 天的费用占比，实际扣费以服务商账单为准。\n\nUsage shows speech duration, language model tokens and embedding tokens by day and provider. System audio and microphone time count separately. Input and output use their own reference rates. Compare the meeting with the 30-day breakdown. The provider’s bill determines the actual charge.",
+      "keywords": "费用,费用统计,成本,计费,消费,用量,价格,多少钱,收费,开销,单价,账单,统计,token,消耗,按天,用量趋势,cost,costs,price,pricing,usage,billing,tokens,how much,cost of a meeting,meeting cost,price estimate,charges,estimated cost",
+      "target": "meeting-costs",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-dual",
+      "title": "42 分钟为什么按 84 分钟计算",
+      "body": "系统声和麦克风各识别 42 分钟，合计就是 84 个音频分钟。按笔记里每小时 1 元的示例费率，语音识别估算为 84 ÷ 60 × 1 = 1.40 元。若麦克风只开了 10 分钟，则合计 52 分钟。模型用量另计。\n\nTwo 42-minute channels total 84 audio minutes. At the illustrative rate of ¥1 per hour, speech recognition costs 84 ÷ 60 × 1 = ¥1.40. If the microphone runs for only ten minutes, the total is 52. Model charges are separate.",
+      "keywords": "42分钟,84分钟,42,84,双路,两路声音,识别时长,双倍,时长翻倍,1.40,charged twice,channels,42 minutes,84 minutes",
+      "target": "meeting-costs",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-review",
+      "title": "评审助手的研发预览",
+      "body": "评审助手对照旧稿、会议原话和修订稿，追踪哪些条件被撤回或遗漏。案例用第 18 分钟仍未付款的订单检验“15 分钟关单”是否只适用于秒杀。原文定位、反例和验收用例属于研发预览，不能据此推断下载版已全部开放。\n\nThe review assistant compares an old draft, meeting quotes and a revision. An order unpaid at minute 18 tests whether a 15-minute closure rule applies only to flash sales. Evidence lookup, counterexamples and test cases appear as development previews. Availability varies by build.",
+      "keywords": "评审助手,需求评审,三方核查,关单,支付回调,反例,换稿,跨会追踪,复习,研发影响,验收用例,预览,研发预览,15分钟,18分钟,review assistant,requirements review,preview,audit,counterexample,需求变更,追溯需求,三方比对,trace a change,change in requirements,trace a change in requirements",
+      "target": "meeting-review",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-tools",
+      "title": "知识库和快捷操作",
+      "body": "知识库里可管理文档、维护业务术语、用检索测试核对命中片段。按 Ctrl + K 快速跳转页面或切换主题。帮助中心列出立即解释、暂停记录和呼出悬浮窗的按键组合。\n\nManage documents and terms in Knowledge Base, then test retrieval against the source passages. Ctrl + K opens navigation and theme commands. Help lists shortcuts for instant explanations, pausing and the floating window.",
+      "keywords": "快捷命令,快捷键,术语表,热词,知识库,检索测试,ctrl+k,检索,帮助中心,keyword,hotwords,glossary,keyboard,shortcuts,knowledge base,search test",
+      "target": "meeting-tools",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-progress",
+      "title": "小聆版本边界",
+      "body": "时间轴记录了 2026 年 12 月 19 日的 v1.12.2 只读 MCP 支持，以及 24 日的 Windows 版 v1.13.2 发布。28 日的 v1.15.3 是本地试用版。本站展示案例与预览，没有安装包下载入口。\n\nThe timeline records read-only MCP support in v1.12.2 on December 19, 2026, and the Windows v1.13.2 release on the 24th. The v1.15.3 entry on the 28th is a local trial. The portfolio offers case studies and previews without an installer.",
+      "keywords": "发布,版本,试用,已经上线,已实现,进展,更新时间,下载,安装包,正式版,windows,v1.13.2,v1.15.3,download,available,version,release,progress",
+      "target": "workbench",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "lab-meeting",
+      "title": "会议核查智能体方案",
+      "body": "会议核查方案先限定一场会议和两版需求，再逐项匹配适用对象、阈值和时间戳，列出遗漏与待确认的问题。实验室里的 GPT、Agents SDK 与混合检索是可替换的选型，方案不会自动改写纪要。\n\nThe meeting lab plan compares two drafts against timestamped statements from one meeting. It flags changes in scope, thresholds and omissions for review. GPT, Agents SDK and hybrid retrieval are selectable options. The plan never writes back to minutes.",
+      "keywords": "会议核查,会议智能体,核查方案,会议方案,会议工作流,meeting agent,meeting workflow",
+      "target": "lab-meeting",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "coding",
+      "title": "AI Coding Starter 多智能体协作模板",
+      "body": "AI Coding Starter 是多智能体协作开发模板。每个任务有独立工作区、修改范围与验收条件。四个案例界面用仓储盘点展示任务进度、分支交付和设计验收。模板组织协作，是否合并、发布仍由人判断。\n\nAI Coding Starter is a reusable template for parallel agent development. Each task has a workspace, edit scope and acceptance criteria. Four inventory-counting screens illustrate progress, branch delivery and design review. People decide when to merge or release.",
+      "keywords": "ai coding starter,coding starter,ai coding,开发模板,编程模板,多智能体,多agent,协作开发,模板,并行开发,协作模板,工作区,agents,agent collaboration,starter,development template,开发助手",
+      "target": "coding",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "coding-start",
+      "title": "启动模板和技术组织",
+      "body": "新项目先确定业务范围和共同接口，再选择轻量版或完整版。轻量版适合独立小项目，完整版增加分工、独立工作区和验收记录。模板依靠项目文件、启动脚本和持续集成检查，保留经典与桌面两种看板布局。\n\nDefine scope and shared interfaces first. Lite suits small projects. Full adds role ownership, isolated workspaces and acceptance records. The template uses project files, startup scripts and continuous integration checks, with classic and desktop dashboard layouts.",
+      "keywords": "怎么用,怎么开始,启动,创建项目,初始化,一条命令,脚手架,lite,full,轻量版,完整版,技术栈,技术路线,隔离,配置模板,bootstrap,setup,getting started,stack,scaffold,怎么用ai coding starter,怎么用模板,使用模板,模板起步",
+      "target": "coding",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "coding-parallel",
+      "title": "多个 Agent 如何避免冲突",
+      "body": "先约定盘点单号、商品编号和数量字段，再让两个 Agent 分别做扫码和复核。每个工作区只改任务卡规定的文件，共用字段由一处维护。合并后拿同一条盘点记录验收，避免两个页面各自通过却接不上。\n\nAgree on the inventory ID, product ID and quantity fields. Give scanning and review to separate agents with isolated workspaces and explicit file ownership. Keep one shared contract and verify the same record across both screens after integration.",
+      "keywords": "分工,并行,同时开发,冲突,独立工作区,任务编排,多智能体协作,多个ai,两个agent,多人,互相覆盖,分支隔离,agent并行,parallel,concurrency,multi agent,multiple agents,conflict,worktree,ownership,两个ai,分头,分头做,避免冲突,two agents,share a development task,agents share,多agent合作",
+      "target": "coding-design",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "coding-delivery",
+      "title": "分支交付和研发驾驶舱",
+      "body": "看板分别显示任务完成、代码合并和版本发布。打开分支交付页，可以按任务查工作区和合并状态。任务写完后，还要核对目标分支和发布记录，才能判断用户实际拿到哪个版本。\n\nThe dashboard separates task completion, merge status and release. Open branch delivery to check the workspace and target branch for a task. Verify the release record before claiming that users received the change.",
+      "keywords": "看板,驾驶舱,分支,进度,合并,已发布,发布流程,持续集成,ci,交付,任务状态,完成,分支交付,dashboard,branches,merge,delivery,progress,已经发布,是否已经发布,是否发布,验收进展,怎么看进度,shipped,change has shipped",
+      "target": "coding-progress",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "coding-design",
+      "title": "对照设计稿验收差异记录",
+      "body": "从设计交付清单打开仓库看板、扫码和差异复核界面，再对照实现和验收证据。笔记里的例子是账面 12 件、实扫 10 件，主管端应看到同一单号下少了 2 件，并能追溯处理结果。\n\nUse the design checklist to compare the dashboard, scanning and discrepancy screens against implementation and test evidence. For 12 expected and 10 scanned, the review screen should show two missing units on the same record.",
+      "keywords": "设计验收,交付清单,仓储盘点,扫码盘点,复核,接口契约,验收,验收证据,验收条件,用例,测试证据,设计稿,12件,10件,acceptance,design review,inventory count,testing,designs checked,designs checked against,designs,acceptance criteria,怎么验收",
+      "target": "coding-design",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "coding-progress",
+      "title": "协作模板开发节点",
+      "body": "2026 年 11 月 20 日整理出初版模板。12 月 29 日把设计稿关联到任务和验收记录，并加入可选桌面看板。12 月 30 日作品站加入盘点案例展示。\n\nThe initial template dates to November 20, 2026. Design evidence links and an optional desktop dashboard followed on December 29. The inventory case appeared on the portfolio on December 30.",
+      "keywords": "更新,进展,时间轴,开发时间,版本,里程碑,updates,history,milestones",
+      "target": "workbench",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "lab-coding",
+      "title": "协作开发智能体方案",
+      "body": "实验室的协作开发方案按拆任务、起草实现、设计用例、合并评审四步组织。Claude、CrewAI 和 pgvector 是可替换的预设。用例没有执行记录时保持未执行，合并和发布交给人确认。\n\nThe coding lab splits work, drafts changes, designs tests and reviews integration. Claude, CrewAI and pgvector are replaceable presets. Tests without evidence remain unexecuted. Merges and releases require human confirmation.",
+      "keywords": "开发智能体,协作开发方案,开发流程方案,协作工作流,编程智能体,coding agent,coding workflow",
+      "target": "lab-coding",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi",
+      "title": "煤球运动与睡眠助手",
+      "body": "煤球把白天运动、睡前放松和晨间记录串在一起。案例提供 20 个 App 页面，分别展示 Android、iOS 和昼夜两套主题，共 80 个版本，另有 16 个小程序界面。登录、手环和健康授权页展示交互设计。\n\nMochi connects exercise, bedtime relaxation and morning notes. Its 20 app screens appear in Android and iOS day and night variants, totaling 80 views, plus 16 mini-program screens. Sign-in, band pairing and health permissions are design previews.",
+      "keywords": "mochi fit sleep,mochi,煤球,运动睡眠,运动与睡眠,运动助手,睡眠助手,移动健康,移动端,运动,健康,运动打卡,exercise app,fitness,sleep app,mobile health,手机端,手机应用,mobile app",
+      "target": "mochi",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-stack",
+      "title": "煤球的技术和实现边界",
+      "body": "煤球的双端 App 工程采用 Flutter 和 Dart。案例可对照 Android 和 iOS 的导航、登录选项、健康平台以及昼夜设计。站点技术栈还列出 Android 原生开发，两端界面稿本身不代表原生功能已完成真机验证。\n\nThe app project uses Flutter and Dart. Compare Android and iOS navigation, login options, health platforms and themes in the case. Native Android also appears in the portfolio stack. Design screens do not establish device validation.",
+      "keywords": "flutter,dart,移动开发,android原生,双端,跨端,跨平台,移动技术,技术栈,原生开发,ios,android,mobile stack,native android,cross platform",
+      "target": "mochi",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-login",
+      "title": "访客、登录与账号找回",
+      "body": "交互稿允许先以访客进入。Android 展示微信小程序确认和账号密码，iOS 还提供 Apple 登录。用户可以查看协议、注册账号或通过已绑定邮箱找回密码。这里是流程设计，本站不接收账号或登录信息。\n\nThe design starts in guest mode. Android shows WeChat mini-program confirmation and password login. iOS adds Sign in with Apple. Users can review terms, register or recover access by email. This portfolio only presents the design.",
+      "keywords": "登录,登陆,注册,系统登录,微信登录,apple登录,账号密码,访客,找回密码,协议,授权登录,登录方式,login,log in,sign in,register,apple id,password,guest",
+      "target": "mochi-login",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-band",
+      "title": "手环配对与读取范围",
+      "body": "在手环设计页，先打开蓝牙并在设备端确认配对，再选择是否读取心率、活动消耗、步数与步频、距离。可以只保留计时。连接页展示电量和同步时间，案例没有公布经过真机验证的兼容型号。\n\nThe concept pairs a nearby band over Bluetooth and asks for confirmation on the device. Heart rate, activity energy, steps and cadence, and distance are separate choices. Timer-only use is possible. The gallery makes no verified device compatibility claims.",
+      "keywords": "手环,手表,配对,蓝牙,设备,连接,智能穿戴,传感器,ble,同步,band,wearable,watch,bluetooth,pairing,connect device,fitness band need,pair a band,health data permissions for the band",
+      "target": "mochi-band",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-exercise",
+      "title": "运动计时和手环断连",
+      "body": "手环断连时，运动交互稿让计时继续，最近读数保留同步时间，心率曲线在缺测区间留白。恢复后从新采样点接着画，避免补零制造虚假的心率骤降。报告页可对照平均心率、最高心率和配速。\n\nIn the design, the workout timer continues through a band disconnect. Keep the last sync time and leave a gap in the heart-rate curve. Resume with new samples instead of filling missing values with zero. The report compares average and peak heart rate with pace.",
+      "keywords": "断连,断开,失去信号,掉线,心率,心率曲线,配速,跑步,步频,运动监测,计时,七日趋势,跑步报告,运动报告,disconnect,disconnected,heart rate,running,pace,workout,timer,运行计时,disconnects,mid run,band disconnects,disconnection,gaps",
+      "target": "mochi-exercise",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-account",
+      "title": "账号隐私与健康权限",
+      "body": "个人记录保存与手环读取是两个独立选择。数据与隐私设计页可以逐项调整，Android 显示 Health Connect，iOS 显示 Apple 健康。登录本身不会自动同意读取健康数据。\n\nSaving personal records and reading band data are separate choices. The privacy design shows Health Connect on Android and Apple Health on iOS. Signing in does not automatically grant health access.",
+      "keywords": "权限,数据与隐私,账号安全,授权,健康数据,health connect,apple健康,healthkit,保存记录,个人记录,撤回,permissions,privacy,apple health,health data",
+      "target": "mochi-account",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-sleep",
+      "title": "睡前放松与晨记回顾",
+      "body": "睡前页面可以选雨声、猫呼噜或肩颈拉伸，晨起用表情记录感受，再回看近七天的卧床时长。卧床时间来自上床和起床记录，无法单凭这两个时刻判断实际睡眠时长或睡眠质量。\n\nChoose rain, purring or a stretch before bed. In the morning, log a mood and review a week of time in bed. Bedtime and wake time alone cannot establish actual sleep duration or quality.",
+      "keywords": "睡前,助眠,睡眠,晨记,雨声,听雨,猫呼噜,放松,卧床时长,七天,睡眠记录,sleep,relax,rain,bedtime,journal,morning,晨间记录,晨间,睡眠回顾,作息,时间记录,sleep check ins",
+      "target": "mochi-sleep",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-mini",
+      "title": "小程序的日间与夜间设计",
+      "body": "煤球小程序原型保留昼夜陪伴、运动打卡、助眠晨记和装扮四组界面。App 设计页可切 Android、iOS 和昼夜主题。睡前助眠与晨记本来就是夜景，这两页在昼夜图集中沿用同一画面。\n\nThe mini-program prototype has day and night scenes, exercise, sleep notes and outfits. The app gallery switches platform and theme. Bedtime and morning review already use night scenes, so those two screens remain identical across themes.",
+      "keywords": "微信小程序,小程序,主题切换,白天,夜间,日间,昼夜,夜晚,深色模式,mini program,wechat,day mode,dark mode,theme",
+      "target": "mochi-mini-1",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-workout",
+      "title": "运动打卡和拉伸",
+      "body": "小程序的运动打卡页按周回看完成情况。可以看力量训练、睡前拉伸和完成反馈的界面，手环连接与跑步中的实时指标则放在 App 设计部分。\n\nThe mini-program prototype shows weekly activity, strength training, stretching and completion feedback. Live metrics and band connections are in the app design gallery.",
+      "keywords": "运动打卡,力量训练,拉伸,每周运动,日历,打卡,训练,运动项目,stretch,training,weekly workout",
+      "target": "mochi-mini-2",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-midnight",
+      "title": "跨过午夜的睡眠归档",
+      "body": "晨记按起床日归档。周日 23:30 上床、周一 07:00 起床，记在周一，卧床时长为 7 小时 30 分钟。周二补写也按原起床日归档，修改日期时要同步检查日历和周报。\n\nUse the wake date. Sunday 23:30 to Monday 07:00 belongs to Monday and gives 7 hours 30 minutes in bed. A late entry still uses Monday. If the date changes, check both the calendar and weekly review.",
+      "keywords": "跨天,跨日,跨过午夜,跨午夜,日期,记哪天,补记,起床日,跨周,23:30,midnight,which day,wake date",
+      "target": "mochi-mini-3",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-outfit",
+      "title": "煤球的衣橱",
+      "body": "进入“煤球装扮”能看衣橱、云朵睡帽、猫耳耳机和星光奖杯。这里展示的是小程序试穿原型，切换图片不会修改真实账号的装扮。\n\nOpen the wardrobe to see the cloud cap, cat-ear headphones and star trophy. These are mini-program try-on previews. Changing the image does not change an account.",
+      "keywords": "装扮,衣橱,装饰,服装,换装,睡帽,耳机,奖杯,造型,outfit,wardrobe,customization",
+      "target": "mochi-mini-4",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "mochi-progress",
+      "title": "煤球设计和开发进展",
+      "body": "2026 年 12 月 17 日完成小程序原型精修，18 日归档双端 App 概念稿，21 日完成晨记回顾服务。30 日作品站补齐登录和手环图集。展示稿不代表 App 已上架或硬件已经适配。\n\nThe mini-program prototype was refined on December 17, 2026, followed by dual-platform concepts on the 18th and the journal review service on the 21st. The portfolio added the login and band gallery on the 30th. The screens make no store availability or hardware compatibility claims.",
+      "keywords": "进展,更新,时间轴,上线,已实现,正式版,下载,发布,原型,开发进度,上线了吗,release,available,progress,download,prototype",
+      "target": "workbench",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "lab-mochi",
+      "title": "睡眠回顾智能体方案",
+      "body": "实验室建议只汇总主动选择的周数据，分开显示有效佩戴、缺测和用户自评。Llama 与 Dify 是方案预设。缺测的两晚不能按失眠统计，周报也不作医疗诊断。\n\nThe lab proposes a weekly review of selected data, keeping wear time, missing records and self-reports separate. Llama and Dify are presets. Two missing nights cannot be treated as insomnia. The plan makes no medical diagnosis.",
+      "keywords": "睡眠回顾方案,健康智能体,睡眠智能体,睡眠周报,sleep agent,weekly report",
+      "target": "lab-mochi",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "ai-projects",
+      "title": "与 AI 有关的项目",
+      "body": "小聆用语音识别、模型和文档检索来辅助开会，AI Coding Starter 用独立任务和工作区组织多个智能体协作。物流追踪和睡眠回顾也能在 AI 实验室试配方案，实验室的预设不等于产品已经上线这些能力。\n\nMeeting Copilot uses speech recognition, models and document retrieval. AI Coding Starter organizes work across agents. The lab also has shipment and sleep plans. These plans explore ideas without claiming that the apps have shipped an agent.",
+      "keywords": "哪些项目用到了ai,ai项目,涉及ai,用了ai,哪些ai,人工智能项目,和ai有关,which projects use ai,projects using ai,ai projects,ai related projects",
+      "target": "works",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "stack-mcp-rag",
+      "title": "MCP 和 RAG 有什么区别",
+      "body": "MCP 约定客户端怎样调用工具，RAG 说明如何检索材料给模型做回答依据。比如先通过 MCP 在小聆里找到会议原话，再把片段交给模型归纳并标注来源。MCP 只读接入不意味着自动调用模型。\n\nMCP defines how clients use tools. RAG retrieves source material to ground an answer. A client could use Meeting Copilot’s MCP tool to find a transcript excerpt and then have a model summarize it with a citation. The local tool itself does not run a model.",
+      "keywords": "mcp和rag,mcp与rag,rag与mcp,rag和mcp,mcp rag,mcp vs rag,rag vs mcp,mcp and rag",
+      "target": "stack",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "meeting-formats",
+      "title": "知识库文档和表格格式",
+      "body": "小聆知识库的案例展示了 Word、Excel、PDF、Markdown 和 CSV 文件。导入需求资料后可逐个启用检索，在右边预览文档片段和表格行，再用“检索测试”核对返回的出处。\n\nThe knowledge base example shows Word, Excel, PDF, Markdown and CSV. Enable files individually for retrieval, preview text and spreadsheet rows, and run a search test to verify sources.",
+      "keywords": "文档格式,文件格式,支持格式,表格,导入文件,word,excel,pdf,csv,markdown,document formats,file types",
+      "target": "meeting-prepare",
+      "active": true,
+      "builtin": true
+    }
+  ]
+}

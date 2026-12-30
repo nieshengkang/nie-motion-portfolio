@@ -1,0 +1,26 @@
+[Unit]
+Description=NIE portfolio assistant
+After=network.target
+
+[Service]
+Type=simple
+User=nie-copilot
+Group=nie-copilot
+WorkingDirectory=/opt/nie-copilot/current
+ExecStart=/opt/nie-copilot/node22/node --max-old-space-size=128 server.cjs
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=40
+Environment=NODE_ENV=production
+Environment=NIE_ORIGIN=https://nieshengkang.cn
+Environment=NIE_DATA=/var/lib/nie-copilot
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nie-copilot
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

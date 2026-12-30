@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8f7">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>NIE. 运营后台</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <noscript>请启用浏览器脚本以使用运营后台。</noscript>
+  <div class="gate" id="gate">
+    <div class="signin">
+      <div class="brand"><img src="../assets/mark.svg" width="38" height="38" alt="">NIE<span>.</span></div>
+      <h1>登录运营后台</h1>
+      <p class="muted">管理作品集与智能助手</p>
+      <p id="checking" role="status">正在检查登录状态…</p>
+      <form id="login" method="post" hidden>
+        <label for="login-pass">管理员密码</label>
+        <input id="login-pass" type="password" name="password" required autocomplete="current-password">
+        <p id="login-error" class="error" role="alert"></p>
+        <button type="submit" class="primary">登录后台 <i data-icon="arrow"></i></button>
+      </form>
+      <a class="subtle" href="/"><i data-icon="back"></i>返回作品集</a>
+    </div>
+  </div>
+  <div id="console" hidden>
+    <a class="skip" href="#content">跳到主要内容</a>
+    <button class="shade" type="button" aria-label="收起菜单" hidden></button>
+    <aside id="menu" aria-label="侧边栏">
+      <div class="brand"><img src="../assets/mark.svg" width="33" height="33" alt="">NIE<span>.</span><b>运营后台</b></div>
+      <nav aria-label="后台导航">
+        <h2>数据洞察</h2>
+        <button data-page="home"><i data-icon="overview"></i>运营概况</button>
+        <button data-page="billing"><i data-icon="chart"></i>用量与费用</button>
+        <button data-page="insights"><i data-icon="pie"></i>问题与案例</button>
+        <h2>智能助手</h2>
+        <button data-page="library"><i data-icon="book"></i>知识库</button>
+        <button data-page="persona"><i data-icon="chat"></i>角色与欢迎语</button>
+        <button data-page="settings"><i data-icon="sliders"></i>模型与预算</button>
+        <h2>管理</h2>
+        <button data-page="account"><i data-icon="lock"></i>账户安全</button>
+      </nav>
+      <div class="menu-end">
+        <a class="external" href="/" target="_blank" rel="noopener noreferrer"><i data-icon="external"></i>访问作品集</a>
+        <button id="logout"><i data-icon="logout"></i>退出登录</button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="top">
+        <button type="button" id="open-menu" aria-controls="menu" aria-expanded="false" aria-label="打开导航"><i data-icon="menu"></i></button>
+        <span class="crumb">NIE. 运营后台</span>
+        <i class="crumb" data-icon="next"></i>
+        <span id="current"></span>
+        <div class="top-tools">
+          <span id="updated"></span>
+          <button type="button" class="ghost" id="refresh"><i data-icon="refresh"></i>刷新</button>
+        </div>
+      </header>
+      <main id="content" tabindex="-1">
+        <div class="title-line"><h1 id="page-title"></h1><div id="filters"></div></div>
+        <div id="notice" role="alert" hidden></div>
+        <div id="screen" aria-busy="false"></div>
+      </main>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <div class="modal-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" aria-label="关闭" data-act="dismiss"><i data-icon="close"></i></button>
+    </div>
+    <div id="dialog-view"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -2,6 +2,11 @@
   'use strict';
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const site = new URL('../', document.currentScript.src);
+  const landing = document.body.classList.contains('portfolio');
+  const logo = new URL('assets/mark.svg',site).href;
+  const canShowLook = Boolean(document.querySelector('#look') && document.querySelector('.look-link'));
+  let english = false;
   // All moving parts are vector paths. Both sizes share the same knitted hat and headset.
   const avatar = `<svg viewBox="0 0 148 148" class="nie-mini" aria-hidden="true" fill="none" stroke="#151725" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
     <g class="nie-body">
@@ -53,8 +58,9 @@
   function sayHello(){
     const h=new Date().getHours();
     const text=h<5?'Still up? I’m':h<12?'Morning, I’m':h<18?'Hello, I’m':'Evening, I’m';
-    document.querySelector('.hello').firstChild.nodeValue=text+' ';
-    document.querySelector('#mini-hi').textContent=greeting()+'，我是 NIE';
+    const hello=document.querySelector('.hello');
+    if (hello?.firstChild) hello.firstChild.nodeValue=text+' ';
+    document.querySelector('#mini-hi').textContent=english ? text+' NIE' : greeting()+'，我是 NIE';
   }
   const guide=document.createElement('aside');
   guide.id='guide';
@@ -62,26 +68,47 @@
   guide.innerHTML=`<div id="guide-panel" hidden>
       <div class="guide-head"><strong id="mini-hi"></strong><button type="button" id="mini-close" aria-label="关闭快捷助手">×</button></div>
       <p id="mini-hint" aria-live="polite">从哪里开始逛？</p>
-      <nav aria-label="NIE 快捷入口">
+      <button type="button" id="mini-chat" hidden>和 NIE 聊聊</button>
+      <div class="guide-jumps" role="navigation" aria-label="NIE 快捷入口">
         <button id="mini-look">认识 NIE</button>
         <a href="/works" data-section="works">精选作品</a>
         <a href="/workbench" data-section="workbench">开发工作台</a>
         <a href="/lab" data-section="lab">AI 实验室</a>
         <a href="/notes" data-section="notes" data-panel="notes">开发笔记</a>
         <a href="/notes" data-section="notes" data-panel="resources">资源收藏</a>
-      </nav>
+      </div>
       <div class="guide-bottom"><button id="mini-action">换个动作</button><button id="mini-hide">收起形象</button></div>
     </div>
-    <button id="mini-toggle" title="打开 NIE 快捷助手" aria-label="打开 NIE 快捷助手" aria-expanded="false" aria-controls="guide-panel">${avatar}<img src="assets/mark.svg" width="30" height="30" hidden alt=""></button>`;
+    <button id="mini-toggle" title="打开 NIE 快捷助手" aria-label="打开 NIE 快捷助手" aria-expanded="false" aria-controls="guide-panel">${avatar}<img width="30" height="30" hidden alt=""></button>`;
   document.body.append(guide);
   const panel = guide.querySelector('#guide-panel'), toggle=guide.querySelector('#mini-toggle');
   const hint=guide.querySelector('#mini-hint');
+  toggle.querySelector('img').src=logo;
+  const chat=guide.querySelector('#mini-chat');
+  const look=guide.querySelector('#mini-look');
+  if (!canShowLook) {
+    const link=document.createElement('a');
+    link.id='mini-look';
+    link.dataset.section='about';
+    link.textContent=look.textContent;
+    look.replaceWith(link);
+  }
+  if (!landing) {
+    guide.querySelectorAll('[data-section]').forEach(link=>{
+      const file=site.protocol==='file:';
+      const target=new URL(file ? 'index.html' : link.dataset.section,site);
+      if (file) target.searchParams.set('section',link.dataset.section);
+      if (link.dataset.panel==='resources') target.searchParams.set('shelf','resources');
+      link.href=target.href;
+    });
+  }
   const act = ['wave','think','sleep','blink'];
   let last=0;
   function pose(n) {
     last=n;
     guide.dataset.pose=act[n];
-    hint.textContent=['嗨，想逛哪个项目？','正在思考下一步要做的功能。','打个盹，点一下就醒。','眨眨眼，继续逛吧！'][n];
+    hint.textContent=english ? ['Where to next?','Thinking of what to build next.','Taking a quick nap.','Ready to explore!'][n]
+      : ['嗨，想逛哪个项目？','正在思考下一步要做的功能。','打个盹，点一下就醒。','眨眨眼，继续逛吧！'][n];
   }
   function minimize(value){
     guide.classList.toggle('tiny',value);
@@ -96,7 +123,8 @@
       if (document.querySelector('.topbar.open')) document.querySelector('.menu').click();
     } else delete guide.dataset.pose;
     toggle.setAttribute('aria-expanded',String(value));
-    toggle.title=value?'关闭 NIE 快捷助手':'打开 NIE 快捷助手';
+    toggle.title=value ? (english?'Close shortcuts':'关闭 NIE 快捷助手') :
+      chat.hidden ? '打开 NIE 快捷助手' : (english?'Chat with NIE':'和 NIE 聊聊');
     toggle.setAttribute('aria-label',toggle.title);
     panel.hidden=!value;
     if (focus) (value?guide.querySelector('#mini-look'):toggle).focus({preventScroll:true});
@@ -105,11 +133,30 @@
   sayHello();
   addEventListener('pageshow',sayHello);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sayHello()});
-  toggle.onclick=()=>open(panel.hidden,true);
+  function ask(){
+    open(false,true);
+    if (document.dispatchEvent(new Event('nie:chat',{cancelable:true}))) open(true,true);
+  }
+  toggle.onclick=()=>panel.hidden ? ask() : open(false,true);
+  chat.onclick=ask;
+  document.addEventListener('nie:shortcuts',()=>open(true,true));
+  document.addEventListener('nie:language',e=>{
+    english=e.detail==='en';
+    chat.hidden=false;
+    const texts = english
+      ? ['About NIE','Projects','Workbench','AI lab','Notes','Bookmarks','New pose','Minimize','Chat with NIE']
+      : ['认识 NIE','精选作品','开发工作台','AI 实验室','开发笔记','资源收藏','换个动作','收起形象','和 NIE 聊聊'];
+    [...guide.querySelectorAll('.guide-jumps > *, .guide-bottom button'),chat].forEach((el,i)=>el.textContent=texts[i]);
+    guide.setAttribute('aria-label',english?'NIE assistant':'NIE 快捷助手');
+    guide.querySelector('.guide-jumps').setAttribute('aria-label',english?'Shortcuts':'NIE 快捷入口');
+    guide.querySelector('#mini-close').setAttribute('aria-label',english?'Close shortcuts':'关闭快捷助手');
+    if (panel.hidden) toggle.setAttribute('aria-label',toggle.title=texts[8]);
+    sayHello();
+  });
   guide.querySelector('#mini-close').onclick=()=>open(false,true);
   guide.querySelector('#mini-hide').onclick=()=>{open(false,true);minimize(true);};
   guide.querySelector('#mini-action').onclick=()=>pose((last+1)%act.length);
-  guide.querySelector('#mini-look').onclick=()=>{
+  if (canShowLook) look.onclick=()=>{
     open(false,true);
     document.querySelector('.look-link').click();
   };
@@ -121,7 +168,7 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false,true)});
 
   // Show the short opening only on the first visit to the home scene.
-  if (!root.hasAttribute('data-arrival')) return;
+  if (!landing || !root.hasAttribute('data-arrival')) return;
   const curtain = document.createElement('div');
   curtain.className='opening';
   curtain.innerHTML=`<div class="arrival-stage">${avatar}<div class="arrival-laptop"><img src="assets/mark.svg" width="28" height="28" alt=""></div></div>
@@ -143,7 +190,7 @@
   document.addEventListener('keydown',skip);
   curtain.querySelector('button').onclick=finish;
   const poster = document.querySelector('.hero picture img');
-  const ready=poster.decode?.()||Promise.resolve();
+  const ready=poster?.decode?.()||Promise.resolve();
   ready.catch(()=>{}).then(()=>setTimeout(finish,reduced.matches?0:Math.max(0,1260-performance.now()+entered)));
   setTimeout(finish,2300);
 })();

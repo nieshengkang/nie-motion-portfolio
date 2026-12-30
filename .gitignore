@@ -8,3 +8,7 @@ desktop.ini
 node_modules/
 .vscode/
 .idea/
+*.sqlite*
+*.key
+*.dpapi
+copilot/data/

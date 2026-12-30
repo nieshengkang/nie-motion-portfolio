@@ -16,54 +16,6 @@
 @media(max-width:740px),(max-aspect-ratio:4/5){.stack-more{margin-top:20px}.stack-more p{min-height:3.7em}}
 .hello{font-size:clamp(33px,3.35vw,72px);margin-bottom:.55em}
 @media(max-width:740px),(max-aspect-ratio:4/5){.hello{font-size:clamp(24px,6.3vw,42px);margin-bottom:.4em}}
-/* The small companion stays clear of the scene controls and the footer. */
-#guide{position:fixed;z-index:15;bottom:max(17px,env(safe-area-inset-bottom));right:clamp(14px,1.6vw,40px);color:var(--hub-ink);font-size:14px;transition:bottom .35s var(--ease)}
-#mini-toggle{display:grid;position:relative;width:clamp(68px,5.3vw,98px);aspect-ratio:1;place-items:center;isolation:isolate;border-radius:50%;transition:transform .28s var(--ease)}
-#mini-toggle:before{content:"";position:absolute;inset:18% 3% 0;border-radius:50%;background:linear-gradient(145deg,#e7dcff,#94baff 60%,#cffaeb);border:2px solid #f4edff;z-index:-1;box-shadow:0 5px 25px #0707274d}
-#mini-toggle:hover{transform:translateY(-4px) rotate(4deg)}
-#mini-toggle:active{transform:scale(.95)}
-#guide.tiny #mini-toggle{width:42px}
-#guide.tiny #mini-toggle:before{display:none}
-#guide.tiny img{filter:drop-shadow(0 2px 6px #1418256b)}
-#mini-toggle .nie-mini{clip-path:ellipse(53% 49% at 50% 50%);filter:drop-shadow(0 1px 1px #210d275c)}
-#guide-panel{position:absolute;right:0;bottom:calc(100% + 12px);width:min(300px,calc(100vw - 32px));max-height:calc(100dvh - 180px);overflow:auto;padding:18px;border:1px solid var(--hub-line);border-radius:20px;background:var(--hub-panel);box-shadow:0 14px 72px #06081752;line-height:1.5;transform-origin:right bottom;animation:guide-in .26s var(--ease)}
-.guide-head,.guide-bottom{display:flex;align-items:center;justify-content:space-between}
-.guide-head strong{font-size:17px}
-#mini-close{font-size:22px;line-height:1.3;width:32px;color:var(--hub-muted)}
-#mini-hint{color:var(--hub-muted);font-size:13px}
-#guide nav{margin:14px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#guide nav>*{padding:12px 3px;text-align:center;border-radius:10px;background:var(--hub-rail);font-weight:600}
-#guide nav>:is(:hover,:focus-visible){background:var(--hub-accent);color:var(--hub-action-ink)}
-.guide-bottom button{color:var(--hub-muted);padding:7px 0 2px;font-size:13px}
-.guide-bottom button:first-child,#mini-close:hover,.guide-bottom button:hover{color:var(--hub-accent)}
-body:is([data-scene=home],[data-scene=contact]) #guide,body[data-scene=works] #guide{bottom:max(92px,11svh)}
-@media(max-width:850px),(max-aspect-ratio:4/5){
- #mini-toggle{width:54px}
- #guide{right:10px;bottom:max(9px,env(safe-area-inset-bottom))}
- body[data-scene=works] #guide{bottom:16px}
- body:is([data-scene=contact],[data-scene=home]) #guide{bottom:76px}
- #guide-panel{max-height:calc(100dvh - 156px)}
-}
-@media(max-height:500px){body.portfolio #guide{bottom:6px}#guide-panel{max-height:calc(100dvh - 94px)}}
-@keyframes guide-in{from{opacity:0;transform:translateY(10px) scale(.97)}}
-.nie-mini{width:100%;height:auto;overflow:visible}
-.nie-eyes,.nie-head,.nie-arm,.nie-spark{transform-box:fill-box;transform-origin:center}
-.nie-head{transform-origin:50% 95%;animation:nie-nod 5.8s infinite ease-in-out}
-.nie-eyes{animation:nie-blink 5.7s infinite}
-.nie-arm{transform-origin:25% 96%;transform:rotate(14deg)}
-.nie-spark{animation:nie-twinkle 3s infinite ease-in-out}
-#guide:is(:hover,[data-pose=wave]) .nie-arm{animation:nie-wave .66s ease-in-out 3}
-#guide[data-pose=think] .nie-head{animation:none;transform:rotate(-10deg)}
-#guide[data-pose=think] .nie-arm{animation:none;transform:rotate(-53deg)}
-#guide[data-pose=sleep] .nie-eyes{animation:none;transform:scaleY(.14)}
-#guide[data-pose=sleep] .nie-head{animation:none;transform:rotate(13deg) translateY(4px)}
-#guide[data-pose=sleep] .nie-arm{animation:none;transform:translateY(22px)}
-#guide[data-pose=blink] .nie-eyes{animation:nie-wink 1.3s infinite}
-@keyframes nie-nod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2px)}}
-@keyframes nie-blink{0%,42%,46%,51%,55%,100%{transform:scaleY(1)}44%,53%{transform:scaleY(.1)}}
-@keyframes nie-wink{0%,60%,100%{transform:scaleY(1)}25%{transform:scaleY(.1)}}
-@keyframes nie-wave{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
-@keyframes nie-twinkle{0%,100%{opacity:.2;transform:scale(.45)}50%{opacity:1;transform:scale(1)}}
 /* Keyboard and headphones on the first home visit only. */
 [data-arrival] .portfolio:before,.opening{position:fixed;inset:0;z-index:90;background:var(--hub-bg)}
 [data-arrival] .portfolio:before{content:"";pointer-events:none}
