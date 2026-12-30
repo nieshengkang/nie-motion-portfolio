@@ -13,13 +13,12 @@
   const projectNav = $('.project-nav');
   const shortcuts = all('.project-nav a');
   const album = $('#look');
-  const caseView = $('#case-view');
   const hero = $('.hero .art');
   const switcher = $('.switch-pose');
   const playback = $('.playback');
   const films = new Set(window.NIE_CLIPS || []);
   const clip = id => 'nie-' + id + '.mp4';
-  const playOnce = new Set(['01', '01m', '04x', '07', '08'].map(clip));
+  const playOnce = new Set(['01', '01m', '04x', '07'].map(clip));
   let activeArt, activePlayer, paused = reduced.matches, poseIndex = 0;
   let queued = false;
 
@@ -91,7 +90,7 @@
       menu.focus();
     }
     if (e.key.toLowerCase() === 'n' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
-        !album.open && !caseView.open && !header.classList.contains('open') && !switcher.hidden && activeArt === hero) {
+        !album.open && !header.classList.contains('open') && !switcher.hidden && activeArt === hero) {
       cyclePose();
     }
   });
@@ -134,7 +133,7 @@
     const player = activePlayer;
     if (!player || player.finished) return;
     const video = player.videos[player.index];
-    if (document.hidden || album.open || caseView.open || paused) {
+    if (document.hidden || album.open || paused) {
       video.pause();
       return;
     }
@@ -220,7 +219,7 @@
 
   function current(links,id) {
     for (const a of links) {
-      if (a.hash === '#' + id) {
+      if (a.dataset.section === id) {
         if (!a.hasAttribute('aria-current')) a.setAttribute('aria-current','location');
       } else a.removeAttribute('aria-current');
     }
@@ -252,19 +251,66 @@
   addEventListener('resize',schedule);
   addEventListener('pageshow',schedule);
   document.fonts.ready.then(schedule);
-  refresh();
 
   // Use each panel's normal-flow position, even while an earlier panel is sticky.
   function projectTop(n) {
     return $('#works').getBoundingClientRect().top + scrollY +
       projects.slice(0,n).reduce((offset,p) => offset + p.offsetHeight,0);
   }
-  shortcuts.forEach((a,i) => a.addEventListener('click',e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (location.hash !== a.hash) history.pushState(null,'',a.hash);
-    window.scrollTo({ top:projectTop(i), behavior:reduced.matches ? 'instant' : 'smooth' });
-  }));
+  const offline = location.protocol === 'file:';
+  const destinations = new Map([...sections,...projects].map(el => [el.id,el]));
+  function goTo(id, smooth = false) {
+    const target = destinations.get(id);
+    if (!target) return;
+    const i = projects.indexOf(target);
+    const top = i >= 0 ? projectTop(i) : target.getBoundingClientRect().top + scrollY;
+    window.scrollTo({top,behavior:smooth && !reduced.matches ? 'smooth' : 'instant'});
+  }
+  function route() {
+    const id = offline ? new URLSearchParams(location.search).get('section') : location.pathname.slice(1);
+    return destinations.has(id) ? id : 'home';
+  }
+  function pathFor(id) {
+    if (offline) return id === 'home' ? 'index.html' : 'index.html?section=' + id;
+    return id === 'home' ? '/' : '/' + id;
+  }
+  // Old bookmarks resolve once to the equivalent clean URL.
+  const legacy = location.hash.slice(1);
+  if (destinations.has(legacy)) history.replaceState(null,'',pathFor(legacy));
+  history.scrollRestoration = 'manual';
+  all('[data-section]').forEach(a => {
+    const id = a.dataset.section;
+    a.href = pathFor(id);
+    a.addEventListener('click',e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if (!offline && route() !== id) {
+        history.replaceState({top:scrollY},'');
+        history.pushState(null,'',pathFor(id));
+      } else if (!offline) history.replaceState(null,'',pathFor(id));
+      goTo(id,true);
+      if (a.classList.contains('skip')) {
+        const first = $('#works .cta');
+        first.focus({preventScroll:true});
+      }
+    });
+  });
+  all('[data-case]').forEach(a => {
+    if (offline) a.href += 'index.html';
+    a.addEventListener('click',() => {
+      if (!offline) history.replaceState({top:scrollY},'');
+    });
+  });
+  function restoreRoute() {
+    if (Number.isFinite(history.state?.top)) {
+      window.scrollTo({top:history.state.top,behavior:'instant'});
+    } else goTo(route());
+    refresh();
+  }
+  addEventListener('popstate', restoreRoute);
+  addEventListener('pageshow', e => { if (e.persisted) restoreRoute(); });
+  restoreRoute();
+
   projects.forEach((p,i) => p.addEventListener('focusin',e => {
     if (e.target.matches(':focus-visible') && Math.abs(projectTop(i) - scrollY) > innerHeight * .46)
       window.scrollTo({top:projectTop(i),behavior:'instant'});
@@ -282,90 +328,6 @@
     const img = $('.photo img');
     img.alt = 'NIE ' + b.textContent;
     img.src = 'assets/' + b.dataset.shot + '.webp';
-  });
-
-  // Each scene has a short caption and one desktop view or two complementary phone screens.
-  const cases = {
-    linkflow: [
-      ['园区全景', '从园区俯视图定位入库口、分拣中心和装卸区，左侧面板同步展示各区的作业进度。',
-        ['campus', '物流园区鸟瞰图与作业总览']],
-      ['小车转运', '跟随 AGV-05 进入仓库，沿地面箭头查看托盘从接驳点到货架的搬运路线。',
-        ['transfer', 'AGV-05 在货架前转运托盘']],
-      ['自动上架', '镜头转到货架正面，查看托盘在第 4 层的落位，右侧时间线记录每一步入库操作。',
-        ['shelves', '立体货架与自动上架流程']],
-      ['雨夜视角', '切换到夜间和降雨天气，观察车道、月台和仓库外墙的照明变化。',
-        ['night', '夜雨中的仓库与装卸区']]
-    ],
-    meeting: [
-      ['会前资料', '把订单风控需求、规则表和支付接口说明放进知识库，先确认这次评审要参考哪些版本。',
-        ['library', '小聆知识库及需求文档预览']],
-      ['实时转写', '评审进行时，左侧按发言人记录原话，中间提炼讨论重点，右侧可以直接向小聆提问。',
-        ['meeting', '风控引擎需求评审的实时会议界面']],
-      ['悬浮提示', '接口超过 200 毫秒该怎么办？小聆找出旧版需求的对应条款，提醒你追问超时后的处理方式。',
-        ['floating', '小聆悬浮窗中的历史依据和建议追问']],
-      ['会后纪要', '会后打开历史记录，核对核心结论和待办事项，再把纪要导出为 Markdown。',
-        ['minutes', '需求评审纪要与行动事项']]
-    ],
-    mochi: [
-      ['昼夜首页', '白天，煤球邀请你出门走走。到了晚上，首页换成深蓝色，提醒你放松一下，准备好眠。',
-        ['day-home', '煤球的白天首页'], ['night-home', '煤球的夜间首页']],
-      ['运动打卡', '从本周打卡页选一组肩颈拉伸，跟着煤球做十分钟。中途可以暂停，练完再看本周累计时长。',
-        ['weekly', '运动打卡和每周运动时长'], ['stretch', '肩颈拉伸倒计时']],
-      ['安心好眠', '在睡前页面选一段雨声与猫呼噜，设好播放时长，放下手机就可以休息了。',
-        ['sleep', '好眠计划与睡眠趋势'], ['sounds', '雨声与猫呼噜定时播放']],
-      ['晨间记录', '起床后给昨晚的睡眠打个分，回顾近七天的变化，再替煤球挑一顶喜欢的帽子。',
-        ['journal', '晨间感受与一周睡眠记录'], ['outfit', '煤球的猫咪装扮页']]
-    ]
-  };
-  const steps = $('.case-steps',caseView);
-  const images = $('.case-images',caseView);
-  let scenes, sceneIndex;
-  function showScene(index) {
-    sceneIndex = (index + scenes.length) % scenes.length;
-    const [label, caption, ...screens] = scenes[sceneIndex];
-    selectButton(steps.children[sceneIndex]);
-    $('#case-count').textContent = digits(sceneIndex+1) + ' / ' + digits(scenes.length);
-    $('#case-description').textContent = caption;
-    images.replaceChildren(...screens.map(([file,alt]) => {
-      const link = document.createElement('a');
-      const img = new Image();
-      img.src = 'assets/cases/' + file + '.webp';
-      img.alt = alt;
-      link.href = img.src;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.title = '查看大图';
-      link.setAttribute('aria-label', label + '，在新标签页查看' + alt + '原图');
-      link.append(img);
-      return link;
-    }));
-  }
-  all('[data-case]').forEach(button => button.onclick = () => {
-    const id = button.dataset.case;
-    scenes = cases[id];
-    $('#case-title').textContent = $('#' + id + ' h4').textContent;
-    $('.release',caseView).hidden = id !== 'meeting';
-    caseView.style.setProperty('--accent',getComputedStyle(button).getPropertyValue('--highlight'));
-    steps.replaceChildren(...scenes.map(([label], i) => {
-      const b = document.createElement('button');
-      b.textContent = label;
-      b.onclick = () => showScene(i);
-      return b;
-    }));
-    showScene(0);
-    caseView.showModal();
-    playCurrent();
-  });
-  $('.exit',caseView).onclick = () => caseView.close();
-  $('.previous',caseView).onclick = () => showScene(sceneIndex-1);
-  $('.next',caseView).onclick = () => showScene(sceneIndex+1);
-  caseView.onclick = e => { if (e.target === caseView) caseView.close(); };
-  caseView.addEventListener('close',playCurrent);
-  caseView.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowRight','ArrowLeft'].includes(e.key)) return;
-    e.preventDefault();
-    showScene(sceneIndex + (e.key === 'ArrowRight' ? 1 : -1));
-    if (steps.contains(e.target)) steps.children[sceneIndex].focus();
   });
 
   const icons = {

@@ -1,15 +1,15 @@
 # NIE. 个人作品站
 
-[访问网站](https://nieshengkang.cn/) · [精选作品](https://nieshengkang.cn/#works) · [技术栈](https://nieshengkang.cn/#stack)
+[访问网站](https://nieshengkang.cn/) · [精选作品](https://nieshengkang.cn/works) · [技术栈](https://nieshengkang.cn/stack)
 
-以数字角色 NIE 串联四个开发项目。页面在进入章节时加载对应短片，离开时释放播放器。点击「查看案例」可以浏览 12 个场景里的 16 张产品截图，按左右方向键切换，点击图片查看大图，按 Esc 返回。
+以数字角色 NIE 串联四个开发项目。页面在进入章节时加载对应短片，离开时释放播放器。点击「查看案例」进入独立的作品页，按章节浏览 43 张产品界面。桌面项目可点击缩略图、按左右方向键或在手机上横滑切换。煤球的界面按使用场景并排展示。点击图片可在新标签页查看原图。
 
 | 作品 | 看点 |
 | --- | --- |
-| [LINKFLOW](https://github.com/nieshengkang/linkflow-digital-twin) | 以三维视角跟踪园区内的货物转运和上架 |
-| [Meeting Copilot](https://github.com/nieshengkang/meeting-copilot) | 从需求知识库、实时转写到会后纪要 |
-| [AI Coding Starter](https://github.com/nieshengkang/ai-coding-starter) | 多智能体并行开发与任务编排 |
-| [Mochi Fit Sleep](https://github.com/nieshengkang/mochi-fit-sleep) | 煤球陪伴的运动打卡与睡眠记录小程序原型 |
+| [LINKFLOW](https://nieshengkang.cn/cases/linkflow/) · 14 张 · [源码](https://github.com/nieshengkang/linkflow-digital-twin) | 以三维视角跟踪园区内的货物转运和上架 |
+| [Meeting Copilot](https://nieshengkang.cn/cases/meeting/) · 9 张 · [源码](https://github.com/nieshengkang/meeting-copilot) | 从需求知识库、实时转写到会后纪要 |
+| [AI Coding Starter](https://nieshengkang.cn/cases/coding/) · 4 张 · [源码](https://github.com/nieshengkang/ai-coding-starter) | 多智能体并行开发与任务编排 |
+| [Mochi Fit Sleep](https://nieshengkang.cn/cases/mochi/) · 16 张 · [源码](https://github.com/nieshengkang/mochi-fit-sleep) | 煤球陪伴的运动打卡与睡眠记录小程序原型 |
 
 ## 本地看效果
 
@@ -41,7 +41,7 @@
 
 - 推荐静音 H.264 MP4、1080p、24 fps。首页竖版用 9∶16，其余用 16∶9。尽量保持原有的镜头构图与留白，网页会单独叠加文字。
 - 每个场景都按文件实际时长播放。表里的时长仅供参考，也可以全部使用 8 秒素材。
-- 首页整片、LINKFLOW、AI Coding Starter（nie-04x.mp4）和联系页进入章节时默认静音播放一次，结束后停留在最后一帧。点击顶栏的「重播视频」可从头再看。离开章节后再回来也会重新开始，手动暂停或系统减少动态效果的设置仍然有效。其余片段循环播放。
+- 首页整片、AI Coding Starter（nie-04x.mp4）和联系页进入章节时默认静音播放一次，结束后停留在最后一帧。点击顶栏的「重播视频」可从头再看。离开章节后再回来也会重新开始，手动暂停或系统减少动态效果的设置仍然有效。其余片段循环播放。LINKFLOW 保留整幅 16∶9 视频，宽屏的项目导航放在视频下方。
 - 首页横版优先播放 nie-01.mp4。没有这个文件时，已有一段就单独播放，两段都有就按 01-1、01-2 的顺序循环。竖屏没有 nie-01m.mp4 时使用竖版图片。
 - AI Coding Starter 优先用 nie-04x.mp4，机械键盘备选片可命名为 nie-04.mp4。
 - 当前可见章节有片源时，顶栏会出现暂停或播放键。首页有视频时，姿势切换入口会让位给视频。系统启用减少动态效果时，默认暂停，按播放键即可开始。
@@ -54,6 +54,18 @@
 - app.js 管理角色切换、滚动导航、相册、技术图标、视频选择和播放。
 - assets 包含 WebP 场景图、人物图、字标、Space Grotesk 和 Caveat 字体及其 OFL 许可。
 - videos 放置成片和静态片单，请保留 manifest.js。
-- server.cjs 和 Windows 启动文件用于本地预览。静态部署前运行 `node server.cjs --sync` 同步片单，再发布 index.html、style.css、app.js、assets 与 videos 即可。
+- server.cjs 和 Windows 启动文件用于本地预览。
+- stories.json 描述每个项目的章节和界面。修改文案或增删 assets/cases 中的图片后，运行 `node build-cases.cjs` 重新生成 cases 下的四个静态页面。章节标题和封面配置在 build-cases.cjs 中，布局和交互在 assets/story.css 和 assets/story.js 中。
+
+## 静态部署
+
+运行 `node build-cases.cjs` 和 `node server.cjs --sync` 后，将 index.html、style.css、app.js、assets、videos 和 cases 发布到网站根目录。导航使用浏览器 History API。服务器需优先提供已有文件和目录，再将首页各章节的路径回退到 index.html。例如 Nginx 可配置为
+
+```nginx
+index index.html;
+location / {
+    try_files $uri $uri/ /index.html;
+}
+```
 
 Flutter、Android、NestJS 和 Docker 图标来自 [Simple Icons](https://simpleicons.org/)，相关商标归各自所有者所有。

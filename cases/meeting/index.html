@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b13">
+  <title>Meeting Copilot · 小聆 · AI 会议助手 | NIE.</title>
+  <meta name="description" content="会议里有人问，接口超过 200 毫秒该怎么办？小聆一边记录发言，一边从旧版需求里找到依据，让你当场就能核对。">
+  <link rel="canonical" href="https://nieshengkang.cn/cases/meeting/">
+  <meta property="og:url" content="https://nieshengkang.cn/cases/meeting/">
+  <meta property="og:title" content="Meeting Copilot · 小聆 · AI 会议助手">
+  <meta property="og:description" content="会议里有人问，接口超过 200 毫秒该怎么办？小聆一边记录发言，一边从旧版需求里找到依据，让你当场就能核对。">
+  <meta property="og:image" content="https://nieshengkang.cn/assets/cases/meeting.webp">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/story.css">
+  <script defer src="../../assets/story.js"></script>
+</head>
+<body class="meeting">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../" aria-label="NIE 首页"><img src="../../assets/mark.svg" width="34" height="34" alt="">NIE<span>.</span></a>
+      <a class="return" href="../../meeting" data-section="meeting"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>返回作品</a>
+      <a class="repo" href="https://github.com/nieshengkang/meeting-copilot" target="_blank" rel="noopener">查看源码 <svg class="symbol out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap lead">
+        <div class="intro">
+          <div class="label"><b>02 / 04</b><i></i>桌面应用</div>
+          <h1>Meeting Copilot</h1>
+          <p class="subtitle">小聆 · AI 会议助手</p>
+          <p class="summary">会议里有人问，接口超过 200 毫秒该怎么办？小聆一边记录发言，一边从旧版需求里找到依据，让你当场就能核对。</p>
+          <div class="actions">
+            <button id="start">浏览 9 个界面<svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            <a href="https://github.com/nieshengkang/meeting-copilot/releases/latest" rel="noopener" target="_blank">Windows 版<svg class="symbol out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="cover"><a class="shot" href="../../assets/cases/meeting.webp" target="_blank" rel="noopener" aria-label="查看实时会议原图（新标签页）">
+    <img src="../../assets/cases/meeting.webp" alt="实时会议" fetchpriority="high"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a>
+<a class="shot" href="../../assets/cases/floating.webp" target="_blank" rel="noopener" aria-label="查看桌面悬浮窗原图（新标签页）">
+    <img src="../../assets/cases/floating.webp" alt="桌面悬浮窗" fetchpriority="high"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></div>
+      </div>
+    </div>
+    <nav aria-label="案例章节"><div class="wrap anchors">
+      <a class="mini" aria-label="返回作品" href="../../meeting" data-section="meeting"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>Meeting Copilot</span></a>
+      <button aria-controls="title-0" aria-current="location"><small>01</small>会前准备</button>
+<button aria-controls="title-1" ><small>02</small>会议与复盘</button>
+<button aria-controls="title-2" ><small>03</small>快捷操作</button>
+    </div><div class="progress"></div></nav>
+    <div class="wrap chapters">
+      <section aria-labelledby="title-0" class="chapter walkthrough"><div class="notes"><div class="label"><b>01</b><i></i>会前准备</div>
+    <h2 id="title-0">把这次评审的资料备好</h2>
+        <div class="choices" role="group" aria-label="会前准备界面">
+        <button aria-pressed="true" aria-controls="panel-0-0">
+          <img src="../../assets/cases/meeting/welcome.webp" alt="" loading="lazy">
+          <span><strong>首次启动</strong><span class="desc">欢迎页列出模型配置、项目文档导入和系统声音检查三个入口。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-0-1">
+          <img src="../../assets/cases/library.webp" alt="" loading="lazy">
+          <span><strong>项目知识库</strong><span class="desc">导入需求文档和表格后，可按文件启用检索，并在右侧预览原文。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-0-2">
+          <img src="../../assets/cases/meeting/privacy.webp" alt="" loading="lazy">
+          <span><strong>确认转写范围</strong><span class="desc">导览提醒用户先征得参会人同意，再核对系统声音、麦克风开关和数据去向。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="frames"><figure id="panel-0-0" ><a class="shot" href="../../assets/cases/meeting/welcome.webp" target="_blank" rel="noopener" aria-label="查看首次启动原图（新标签页）">
+    <img src="../../assets/cases/meeting/welcome.webp" alt="首次启动" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-0-1" hidden><a class="shot" href="../../assets/cases/library.webp" target="_blank" rel="noopener" aria-label="查看项目知识库原图（新标签页）">
+    <img src="../../assets/cases/library.webp" alt="项目知识库" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-0-2" hidden><a class="shot" href="../../assets/cases/meeting/privacy.webp" target="_blank" rel="noopener" aria-label="查看确认转写范围原图（新标签页）">
+    <img src="../../assets/cases/meeting/privacy.webp" alt="确认转写范围" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+        <div class="caption">
+          <span aria-live="polite"><b>01</b> / 03　<em>首次启动</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div></section>
+<section aria-labelledby="title-1" class="chapter walkthrough"><div class="notes"><div class="label"><b>02</b><i></i>会议与复盘</div>
+    <h2 id="title-1">从一句发言到一条待办</h2>
+        <div class="choices" role="group" aria-label="会议与复盘界面">
+        <button aria-pressed="true" aria-controls="panel-1-0">
+          <img src="../../assets/cases/meeting.webp" alt="" loading="lazy">
+          <span><strong>实时会议</strong><span class="desc">工作台把分角色转写、发言解释和随时追问并排放在同一屏。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-1-1">
+          <img src="../../assets/cases/meeting/source.webp" alt="" loading="lazy">
+          <span><strong>核对需求原文</strong><span class="desc">导览展示如何点开解释卡片中的引用，对照旧版文档里的超时处理条款。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-1-2">
+          <img src="../../assets/cases/floating.webp" alt="" loading="lazy">
+          <span><strong>桌面悬浮窗</strong><span class="desc">在小窗里切换发言解释和实时转写，也可以直接点选建议问题继续追问。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-1-3">
+          <img src="../../assets/cases/minutes.webp" alt="" loading="lazy">
+          <span><strong>会后纪要</strong><span class="desc">从历史会议中查看结论、需求变更和待办事项，再将纪要导出为 Markdown。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="frames"><figure id="panel-1-0" ><a class="shot" href="../../assets/cases/meeting.webp" target="_blank" rel="noopener" aria-label="查看实时会议原图（新标签页）">
+    <img src="../../assets/cases/meeting.webp" alt="实时会议" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-1-1" hidden><a class="shot" href="../../assets/cases/meeting/source.webp" target="_blank" rel="noopener" aria-label="查看核对需求原文原图（新标签页）">
+    <img src="../../assets/cases/meeting/source.webp" alt="核对需求原文" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-1-2" hidden><a class="shot" href="../../assets/cases/floating.webp" target="_blank" rel="noopener" aria-label="查看桌面悬浮窗原图（新标签页）">
+    <img src="../../assets/cases/floating.webp" alt="桌面悬浮窗" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-1-3" hidden><a class="shot" href="../../assets/cases/minutes.webp" target="_blank" rel="noopener" aria-label="查看会后纪要原图（新标签页）">
+    <img src="../../assets/cases/minutes.webp" alt="会后纪要" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+        <div class="caption">
+          <span aria-live="polite"><b>01</b> / 04　<em>实时会议</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div></section>
+<section aria-labelledby="title-2" class="chapter walkthrough"><div class="notes"><div class="label"><b>03</b><i></i>快捷操作</div>
+    <h2 id="title-2">双手留在键盘上</h2>
+        <div class="choices" role="group" aria-label="快捷操作界面">
+        <button aria-pressed="true" aria-controls="panel-2-0">
+          <img src="../../assets/cases/meeting/commands.webp" alt="" loading="lazy">
+          <span><strong>快捷命令</strong><span class="desc">按 Ctrl + K 搜索页面名称，快速跳到知识库或切换界面主题。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-2-1">
+          <img src="../../assets/cases/meeting/shortcuts.webp" alt="" loading="lazy">
+          <span><strong>键盘操作</strong><span class="desc">帮助中心列出暂停记录、立即解释和呼出悬浮窗等操作的按键组合。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="frames"><figure id="panel-2-0" ><a class="shot" href="../../assets/cases/meeting/commands.webp" target="_blank" rel="noopener" aria-label="查看快捷命令原图（新标签页）">
+    <img src="../../assets/cases/meeting/commands.webp" alt="快捷命令" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-1" hidden><a class="shot" href="../../assets/cases/meeting/shortcuts.webp" target="_blank" rel="noopener" aria-label="查看键盘操作原图（新标签页）">
+    <img src="../../assets/cases/meeting/shortcuts.webp" alt="键盘操作" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+        <div class="caption">
+          <span aria-live="polite"><b>01</b> / 02　<em>快捷命令</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div></section>
+    </div>
+    <a class="more" href="../coding/" data-next>
+      <div class="wrap"><div><span>下一个作品</span><strong>AI Coding Starter <svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div>
+        <img src="../../assets/coding.webp" alt="" loading="lazy"></div>
+    </a>
+  </main>
+  <footer class="wrap"><a href="../../meeting" data-section="meeting"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>返回作品</a><button id="top">回到顶部 <svg class="symbol up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></footer>
+</body>
+</html>

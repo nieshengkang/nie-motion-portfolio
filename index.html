@@ -13,6 +13,11 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nieshengkang.cn/assets/close.webp">
   <meta property="og:image:alt" content="NIE 向你递出薄荷绿色的 N 键帽">
+  <script>
+    // Normalize directory-style links before the browser resolves the relative assets.
+    if (/^\/(about|works|stack|contact|linkflow|meeting|coding|mochi)\/$/.test(location.pathname))
+      history.replaceState(null, '', location.pathname.slice(0,-1) + location.search);
+  </script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/caveat.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,15 +39,15 @@
       </g>
     </symbol>
   </svg>
-  <a class="skip" href="#works">跳到作品</a>
+  <a class="skip" href="/works" data-section="works">跳到作品</a>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="NIE 首页"><img src="assets/mark.svg" width="37" height="37" alt=""><svg aria-hidden="true"><use href="#word"/></svg></a>
+    <a class="brand" href="/" data-section="home" aria-label="NIE 首页"><img src="assets/mark.svg" width="37" height="37" alt=""><svg aria-hidden="true"><use href="#word"/></svg></a>
     <nav id="nav" aria-label="主导航">
-      <a href="#home" aria-current="location">首页</a>
-      <a href="#about">关于我</a>
-      <a href="#works">作品</a>
-      <a href="#stack">技术栈</a>
-      <a href="#contact">联系我</a>
+      <a href="/" data-section="home" aria-current="location">首页</a>
+      <a href="/about" data-section="about">关于我</a>
+      <a href="/works" data-section="works">作品</a>
+      <a href="/stack" data-section="stack">技术栈</a>
+      <a href="/contact" data-section="contact">联系我</a>
     </nav>
     <div class="right-tools">
       <button hidden class="playback" aria-label="暂停视频" title="暂停视频"><span></span></button>
@@ -69,12 +74,12 @@
         </h1>
         <p class="bio">独立开发者，喜欢把好奇心写成代码。</p>
         <div class="actions">
-          <a href="#works" class="cta">探索作品<svg class="icon diagonal"><use href="#arrow"/></svg></a>
+          <a href="/works" data-section="works" class="cta">探索作品<svg class="icon diagonal"><use href="#arrow"/></svg></a>
           <button class="switch-pose" aria-keyshortcuts="N" title="按 N 键切换姿势"><kbd>N</kbd><span>换个姿势</span></button>
         </div>
       </div>
       <div class="hero-foot">
-        <a class="scroll" href="#about"><svg viewBox="0 0 20 30" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="27" rx="8.5"/><path d="M10 8v5"/></svg>向下滚动</a>
+        <a class="scroll" href="/about" data-section="about"><svg viewBox="0 0 20 30" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="27" rx="8.5"/><path d="M10 8v5"/></svg>向下滚动</a>
         <div class="poses" role="group" aria-label="切换首页姿势">
           <span id="pose-count">01</span><div id="pose-track"></div><span id="pose-total">03</span>
         </div>
@@ -102,7 +107,7 @@
           <p>一箱货进了园区，会走哪条路？拉近镜头，跟着 AGV 看货物如何转运、上架，再到出库装车。</p>
           <ul><li>Three.js</li><li>React</li><li>TypeScript</li></ul>
           <div class="actions">
-            <button class="cta source" data-case="linkflow" aria-haspopup="dialog">查看案例<svg class="icon"><use href="#arrow"/></svg></button>
+            <a class="cta source" data-case="linkflow" href="cases/linkflow/">查看案例<svg class="icon"><use href="#arrow"/></svg></a>
             <a class="release" href="https://github.com/nieshengkang/linkflow-digital-twin" target="_blank" rel="noopener noreferrer">查看源码<svg class="icon"><use href="#out"/></svg></a>
           </div>
         </div>
@@ -116,7 +121,7 @@
           <p>一边听会，一边查证。实时转写会议发言，对照历史需求文档，标出依据，也提醒你哪些问题值得追问。</p>
           <ul><li>Electron</li><li>React</li><li>FastAPI</li></ul>
           <div class="actions">
-            <button class="cta source" data-case="meeting" aria-haspopup="dialog">查看案例<svg class="icon"><use href="#arrow"/></svg></button>
+            <a class="cta source" data-case="meeting" href="cases/meeting/">查看案例<svg class="icon"><use href="#arrow"/></svg></a>
             <a class="release" href="https://github.com/nieshengkang/meeting-copilot" target="_blank" rel="noopener noreferrer">查看源码<svg class="icon"><use href="#out"/></svg></a>
           </div>
         </div>
@@ -129,7 +134,10 @@
           <h4>多智能体协作开发模板</h4>
           <p>用一条命令搭好项目。多个 AI 在各自的工作区并行开发，共享任务进度和验收记录，最后把成果合到一起。</p>
           <ul><li>任务编排</li><li>并行开发</li><li>持续集成</li></ul>
-          <a class="cta source" href="https://github.com/nieshengkang/ai-coding-starter" target="_blank" rel="noopener noreferrer">查看源码<svg class="icon"><use href="#out"/></svg></a>
+          <div class="actions">
+            <a class="cta source" data-case="coding" href="cases/coding/">查看案例<svg class="icon"><use href="#arrow"/></svg></a>
+            <a class="release" href="https://github.com/nieshengkang/ai-coding-starter" target="_blank" rel="noopener noreferrer">查看源码<svg class="icon"><use href="#out"/></svg></a>
+          </div>
         </div>
       </article>
       <article class="project chapter" id="mochi" aria-labelledby="ms">
@@ -141,16 +149,16 @@
           <p>白天，跟煤球一起拉伸十分钟。晚上，听着雨声和猫咪的呼噜声入睡。第二天醒来，顺手记下昨晚睡得怎么样。</p>
           <ul><li>小程序原型</li><li>运动计时</li><li>昼夜双主题</li></ul>
           <div class="actions">
-            <button class="cta source" data-case="mochi" aria-haspopup="dialog">查看案例<svg class="icon"><use href="#arrow"/></svg></button>
+            <a class="cta source" data-case="mochi" href="cases/mochi/">查看案例<svg class="icon"><use href="#arrow"/></svg></a>
             <a class="release" href="https://github.com/nieshengkang/mochi-fit-sleep" target="_blank" rel="noopener noreferrer">查看源码<svg class="icon"><use href="#out"/></svg></a>
           </div>
         </div>
       </article>
       <nav class="project-nav" aria-label="项目直达">
-        <a href="#linkflow" aria-current="location"><span>01</span> LINKFLOW</a>
-        <a href="#meeting"><span>02</span> Meeting Copilot</a>
-        <a href="#coding"><span>03</span> AI Coding Starter</a>
-        <a href="#mochi"><span>04</span> Mochi Fit Sleep</a>
+        <a href="/linkflow" data-section="linkflow" aria-current="location"><span>01</span> LINKFLOW</a>
+        <a href="/meeting" data-section="meeting"><span>02</span> Meeting Copilot</a>
+        <a href="/coding" data-section="coding"><span>03</span> AI Coding Starter</a>
+        <a href="/mochi" data-section="mochi"><span>04</span> Mochi Fit Sleep</a>
       </nav>
     </section>
     <section class="stack chapter" id="stack" aria-labelledby="stack-title">
@@ -179,28 +187,9 @@
           <button id="copy" aria-live="polite">复制主页链接</button>
         </div>
       </div>
-      <footer><span>© NIE. &nbsp; / &nbsp; nieshengkang</span><a href="#home">回到顶部<svg class="icon"><use href="#arrow"/></svg></a></footer>
+      <footer><span>© NIE. &nbsp; / &nbsp; nieshengkang</span><a href="/" data-section="home">回到顶部<svg class="icon"><use href="#arrow"/></svg></a></footer>
     </section>
   </main>
-  <dialog id="case-view" aria-labelledby="case-title" aria-describedby="case-description">
-    <div class="gallery">
-      <div class="case-head">
-        <h2 id="case-title"></h2>
-        <a hidden class="release" href="https://github.com/nieshengkang/meeting-copilot/releases/latest" target="_blank" rel="noopener noreferrer">Windows 版<svg class="icon"><use href="#out"/></svg></a>
-        <button class="exit" aria-label="关闭案例" autofocus><svg class="icon"><use href="#cross"/></svg></button>
-      </div>
-      <div class="case-images"></div>
-      <div class="case-nav">
-        <button class="previous" aria-label="上一幕"><svg class="icon"><use href="#arrow"/></svg></button>
-        <div class="case-steps" role="group" aria-label="案例场景"></div>
-        <button class="next" aria-label="下一幕"><svg class="icon"><use href="#arrow"/></svg></button>
-      </div>
-      <div class="case-caption" aria-live="polite" aria-atomic="true">
-        <span id="case-count"></span>
-        <p id="case-description"></p>
-      </div>
-    </div>
-  </dialog>
   <dialog id="look" aria-labelledby="look-title">
     <div class="sheet">
       <button class="exit" aria-label="关闭角色相册"><svg class="icon"><use href="#cross"/></svg></button>

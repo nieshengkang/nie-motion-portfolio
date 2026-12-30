@@ -60,7 +60,10 @@ function byteRange(header, size) {
 function publicPath(url) {
   let key;
   try { key = decodeURIComponent(url.split(/[?#]/, 1)[0]); } catch { return null; }
-  if (key === '/') key = '/index.html';
+  if (key === '/' || /^\/(about|works|stack|contact|linkflow|meeting|coding|mochi)\/?$/.test(key)) return 'index.html';
+  if (/^\/cases\/(linkflow|meeting|coding|mochi)\/(index\.html)?$/.test(key))
+    return key.slice(1).replace(/\/$/, '/index.html').split('/').join(path.sep);
+  if (key === '/assets/story.css' || key === '/assets/story.js') return key.slice(1);
   if (['/index.html', '/style.css', '/app.js'].includes(key)) return key.slice(1);
   if (!/^\/(assets|videos)\//.test(key) || /[\\:\x00-\x1f<>?"*|]/.test(key)) return null;
   const pieces = key.slice(1).split('/');
@@ -83,6 +86,11 @@ async function serve(req, res) {
     res.writeHead(200, { 'Content-Type': types['.js'], 'Content-Length': Buffer.byteLength(script) });
     return res.end(head ? undefined : script);
   }
+  const pathname = req.url.split('?',1)[0];
+  if (/^\/(about|works|stack|contact|linkflow|meeting|coding|mochi)\/$/.test(pathname))
+    return finish(301, { Location: pathname.slice(0,-1) + req.url.slice(pathname.length) });
+  if (/^\/cases\/(linkflow|meeting|coding|mochi)$/.test(pathname))
+    return finish(301, { Location: pathname + '/' + req.url.slice(pathname.length) });
   const key = publicPath(req.url);
   if (!key) return finish(404);
   const file = path.join(root, key);
@@ -114,9 +122,9 @@ function listen(server, endpoint) {
   return once(server, 'listening');
 }
 
-// One instance per site folder. A second launch reuses its port without locking files.
+// Only reuse preview servers that support this version of the route table.
 async function preview() {
-  const id = createHash('sha256').update(root).digest('hex').slice(0, 24);
+  const id = createHash('sha256').update(root).update(await fsp.readFile(__filename)).digest('hex').slice(0, 24);
   const pipe = process.platform === 'win32' ? '\\\\.\\pipe\\nie-' + id : '\0nie-' + id;
   const server = http.createServer((req, res) => {
     serve(req, res).catch(err => {
