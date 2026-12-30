@@ -43,6 +43,48 @@
       "group": "补货入库"
     },
     {
+      "file": "linkflow/rack-occupancy",
+      "title": "三区库位分布",
+      "text": "用三种颜色标出在库、出库中和空闲位置，便于对照 A、B、C 区的占用情况。",
+      "group": "仓储货架"
+    },
+    {
+      "file": "linkflow/rack-heavy",
+      "title": "A 区重型立体货架",
+      "text": "悬停在 A-3-01 库位，即可查看箱号、商品编码、数量和重量。",
+      "group": "仓储货架"
+    },
+    {
+      "file": "linkflow/rack-picking",
+      "title": "B 区波次分拣货架",
+      "text": "B 区有 3 个空库位，选中 B-3-03 可查看该位置能否承接待入库任务。",
+      "group": "仓储货架"
+    },
+    {
+      "file": "linkflow/rack-buffer",
+      "title": "C 区补货缓冲货架",
+      "text": "区分空库位和空托盘位，选中 C-2-04 可查看待补货提醒。",
+      "group": "仓储货架"
+    },
+    {
+      "file": "linkflow/rack-aisles",
+      "title": "高位立体库",
+      "text": "俯瞰七排高位货架与两台堆垛机，查看各巷道和库前作业区的布局。",
+      "group": "仓储货架"
+    },
+    {
+      "file": "linkflow/rack-stacker",
+      "title": "堆垛机伸叉取货",
+      "text": "堆垛机伸叉取出 RS-01 托盘，侧栏显示货底高度和通往 OUT-01 的出库路径。",
+      "group": "仓储货架"
+    },
+    {
+      "file": "linkflow/rack-cold",
+      "title": "冷库取托与测温",
+      "text": "跟踪冷链货物从货架移出的过程，对照批次、温度曲线和复核状态。",
+      "group": "仓储货架"
+    },
+    {
       "file": "linkflow/outbound",
       "title": "立库出库",
       "text": "堆垛机从高位货架取出 RS-01 纸箱，送到 OUT-01 出库辊道。",
@@ -67,6 +109,60 @@
       "group": "出库装车"
     },
     {
+      "file": "linkflow/vehicle-exterior",
+      "title": "车辆状态",
+      "text": "切换三辆重卡，查看整车外观、当前车速、靠台进度和装载率。",
+      "group": "运输车辆"
+    },
+    {
+      "file": "linkflow/vehicle-gate",
+      "title": "东门过磅",
+      "text": "TRK-03 驶上东门地磅，门岗核对车牌、预约月台和整车重量。",
+      "group": "运输车辆"
+    },
+    {
+      "file": "linkflow/vehicle-reverse",
+      "title": "倒车靠台",
+      "text": "跟随 TRK-03 倒入 3 号装卸口，查看转向轨迹、挡位和车速。",
+      "group": "运输车辆"
+    },
+    {
+      "file": "linkflow/vehicle-fleet",
+      "title": "车队靠泊",
+      "text": "三辆重卡并排停靠月台，剖开的车厢展示了货箱与返空器具的位置。",
+      "group": "运输车辆"
+    },
+    {
+      "file": "linkflow/vehicle-manifest",
+      "title": "车厢配载",
+      "text": "在 18 个车厢货位中定位冷链托盘 WP-2108，核对预留位置与整车载重。",
+      "group": "运输车辆"
+    },
+    {
+      "file": "linkflow/vehicle-temperature",
+      "title": "在途温控",
+      "text": "苏州方向的冷链托盘升至 9.3°C，地图旁同步显示超温提醒和温度曲线。",
+      "group": "运输车辆"
+    },
+    {
+      "file": "linkflow/vehicle-route",
+      "title": "干线追踪",
+      "text": "TRK-03 沿申嘉湖高速驶向杭州余杭，地图用实线和虚线区分已行驶路段与剩余路线。",
+      "group": "运输车辆"
+    },
+    {
+      "file": "linkflow/vehicle-arrival",
+      "title": "到站卸货",
+      "text": "在杭州余杭枢纽站，跟随最后一箱 BX-0084 从车厢转入卸货线。",
+      "group": "运输车辆"
+    },
+    {
+      "file": "linkflow/vehicle-receipt",
+      "title": "签收回单",
+      "text": "余杭站签收 10 箱货物后，可对照电子回单查看每箱货物原来的车厢位置。",
+      "group": "运输车辆"
+    },
+    {
       "file": "linkflow/dispatch",
       "title": "充电改派",
       "text": "CH-01 充电桩故障锁定后，系统将 AGV-02 的充电任务改派到 CH-02。",
@@ -83,6 +179,36 @@
       "title": "全程追踪",
       "text": "按箱号回看从入库到签收的九个节点，核对到站卸货时间和电子回单。",
       "group": "调度与追踪"
+    },
+    {
+      "file": "linkflow/ops-solar",
+      "title": "屋顶光伏",
+      "text": "拉近仓库屋顶，查看光伏板铺设范围和当前发电功率。",
+      "group": "园区运维"
+    },
+    {
+      "file": "linkflow/ops-battery",
+      "title": "储能调度",
+      "text": "在园区能源站查看储能柜的运行状态、剩余电量和充放电策略。",
+      "group": "园区运维"
+    },
+    {
+      "file": "linkflow/ops-crossing",
+      "title": "路口避让",
+      "text": "巡检员进入交叉口时，观察搬运车如何在警戒线前停车让行。",
+      "group": "园区运维"
+    },
+    {
+      "file": "linkflow/ops-hydrant",
+      "title": "消防点检",
+      "text": "跟随巡检员到达北侧消火栓，核对点检位置和任务进度。",
+      "group": "园区运维"
+    },
+    {
+      "file": "linkflow/ops-snow",
+      "title": "雪天园区",
+      "text": "切换到降雪天气，查看厂房、光伏组件和道路上的积雪覆盖。",
+      "group": "园区运维"
     }
   ],
   "meeting": [

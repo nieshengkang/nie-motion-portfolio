@@ -171,3 +171,116 @@ footer{min-height:100px;justify-content:space-between;color:var(--muted);font-si
 @media(prefers-reduced-motion:reduce){
  *,*:after,*:before{animation:none!important;transition:none!important}
 }
+
+/* Side-by-side mobile variants, with one shared chapter position. */
+.mochi .cover img{aspect-ratio:390/844}
+.mochi nav{--tools:64px}
+.mochi .chapter{scroll-margin-top:calc(var(--rail) + 66px)}
+.devices,.systems,.themes,.devices button,.jump-links,.jump-links button,.play-demo{display:flex;align-items:center}
+.devices{height:var(--tools);justify-content:space-between;padding-top:8px}
+.systems,.themes{gap:3px;background:#ffffff07;border:1px solid #ffffff20;border-radius:32px;padding:3px}
+.devices button{gap:7px;min-height:36px;border-radius:24px;padding:4px 21px;color:#c2c3d0;font-weight:600;font-size:15px}
+.devices button:hover{color:var(--accent)}
+.systems [aria-pressed=true]{color:#1b120b;background:var(--accent)}
+.themes [aria-pressed=true]{color:var(--accent);background:#ffffff14}
+.themes .symbol{width:17px;height:17px}
+.app-pages .phone-grid{row-gap:46px;align-items:start}
+.app-pages .phone-grid img{aspect-ratio:390/844}
+.count-2{max-width:690px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8%}
+.count-3,.count-6{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6%;max-width:1100px}
+.count-5{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:2.4%}
+.app-pages .phone-grid figcaption strong:before{content:counter(screen,decimal-leading-zero);color:var(--accent);margin-right:10px;font-size:.84em}
+.app-pages .phone-grid{counter-reset:screen}
+.app-pages figure{counter-increment:screen}
+@media(min-width:851px){
+ .mochi .chapter{padding-block:clamp(36px,5svh,82px)}
+ .mochi .phone-grid{margin:clamp(24px,3.4svh,56px) auto 0;max-width:126svh}
+ .mochi .count-3,.mochi .count-6{max-width:92svh}
+ .mochi .count-5{max-width:153svh}
+ .mochi .count-2{max-width:60svh}
+ .mochi h2{font-size:clamp(26px,3.7svh,46px)}
+}
+@media(min-width:1350px){
+ .mochi .count-6{max-width:172svh;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:2.2%}
+}
+@media(max-width:850px){
+ .mochi nav{--tools:54px}
+ .mochi .chapter{scroll-margin-top:calc(var(--rail) + 56px)}
+ .devices{padding-top:5px}
+ .devices button{padding:5px 12px;font-size:14px}
+ .app-pages .phone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 5%}
+ .app-pages .phone-grid figure:last-child:nth-child(odd){grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;align-items:center}
+}
+@media(max-width:580px){
+ .devices{width:92%}
+ .devices button{padding:3px clamp(6px,2.1vw,12px);min-height:32px;gap:4px;font-size:clamp(12px,3.3vw,14px)}
+ .systems,.themes{padding:2px;gap:1px}
+ .mochi .anchors button{font-size:clamp(12px,3.26vw,15px)}
+ .app-pages .phone-grid figcaption strong:before{margin-right:6px}
+}
+@media(max-width:365px){
+ .mochi h2{font-size:21px}
+ .themes .symbol{display:none}
+ .devices button{padding-inline:7px}
+ .mochi .mini{min-width:20px}
+}
+/* Dedicated vehicle and rack views with optional screen recordings. */
+.linkflow .anchors{gap:clamp(14px,2.2vw,46px)}
+.linkflow .cover img{aspect-ratio:1.6}
+.jump-links{gap:1.55em}
+.jump-links button{gap:6px}
+.jump-links .symbol{width:1em;height:1em;color:var(--accent)}
+.linkflow .actions{gap:1.35em}
+.exhibit-head{display:flex;align-items:end;justify-content:space-between;gap:1em;margin-bottom:2.4em}
+.play-demo{border:1px solid #a8f6cd62;color:var(--accent);font-size:clamp(14px,1.02vw,18px);gap:.6em;padding:10px 20px;border-radius:50px;white-space:nowrap}
+.play-demo:hover,.play-demo[aria-pressed=true]{background:var(--accent);color:#0b0b13}
+.play-demo[aria-pressed=true] .symbol{transform:rotate(180deg)}
+.showcase{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(0,1fr);gap:3.6%;align-items:start}
+.showcase .display{position:sticky;top:calc(var(--rail) + 30px)}
+.showcase .frames video{width:100%;height:100%;object-fit:contain;border-radius:12px;background:#090910}
+.showcase .frames:has(video:not([hidden])){touch-action:auto}
+.showcase .caption{justify-content:flex-end}
+.explain{font-size:clamp(14px,1.02vw,19px);color:#c6c7d4;margin-top:.45em;line-height:1.75}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,32px) clamp(10px,1.1vw,24px)}
+.tiles button{text-align:left;color:var(--muted);display:flex;flex-direction:column;align-items:stretch;gap:10px;line-height:1.45;font-size:clamp(12px,.95vw,17px)}
+.tiles button img{width:100%;aspect-ratio:1.6;object-fit:cover;object-position:center;border-radius:6px;opacity:.68;transition:opacity .25s}
+.tiles button:hover,.tiles [aria-pressed=true]{color:var(--accent)}
+.tiles button:hover img,.tiles [aria-pressed=true] img{opacity:1}
+.tiles [aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:3px}
+@media(min-width:851px){
+ .exhibit{padding-block:clamp(32px,4svh,72px)}
+ .exhibit-head{margin-bottom:clamp(18px,2.65svh,40px)}
+ .exhibit h2{font-size:clamp(26px,3.9svh,46px)}
+ .showcase{grid-template-columns:clamp(55%,calc((100svh - var(--rail) - 255px) * 1.6),66%) minmax(0,1fr)}
+ .showcase .caption{margin-top:12px}
+ .showcase .explain{margin-top:.2em}
+}
+@media(max-width:1220px){
+ .linkflow .anchors{gap:1.7vw}
+ .linkflow .anchors small{display:none}
+ .showcase{grid-template-columns:minmax(0,1.88fr) minmax(0,1fr)}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ .linkflow .anchors{gap:1vw}
+ .linkflow .anchors button{font-size:clamp(12px,1.9vw,15px)}
+ .showcase{display:block}
+ .showcase .display{position:static}
+ .tiles{margin-top:24px;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}
+ .exhibit-head{align-items:start;flex-direction:column;margin-bottom:22px}
+ .play-demo{padding:8px 16px}
+}
+@media(max-width:590px){
+ .linkflow{--rail:86px}
+ .linkflow .anchors{display:grid;grid-template-columns:22px repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:0 3px}
+ .linkflow .anchors button{font-size:clamp(12px,3.35vw,15px);justify-content:center;white-space:nowrap}
+ .linkflow .mini{grid-row:span 2;min-width:0}
+ .linkflow .anchors [aria-current]:after{bottom:2px;left:14%;right:14%}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 11px}
+ .tiles button{font-size:clamp(11px,3.08vw,14px)}
+ .tiles button img{border-radius:4px}
+ .linkflow .actions{gap:16px}
+ .jump-links{gap:14px}
+ .jump-links button{gap:4px}
+ .showcase .frames a,.showcase .frames video{border-radius:6px}
+}

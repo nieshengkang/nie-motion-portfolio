@@ -2,14 +2,18 @@
 
 [访问网站](https://nieshengkang.cn/) · [精选作品](https://nieshengkang.cn/works) · [技术栈](https://nieshengkang.cn/stack)
 
-以数字角色 NIE 串联四个开发项目。页面在进入章节时加载对应短片，离开时释放播放器。点击「查看案例」进入独立的作品页，按章节浏览 43 张产品界面。桌面项目可点击缩略图、按左右方向键或在手机上横滑切换。煤球的界面按使用场景并排展示。点击图片可在新标签页查看原图。
+以数字角色 NIE 串联四个开发项目。页面在进入章节时加载对应短片，离开时释放播放器。点击「查看案例」进入独立的作品页，按章节浏览 144 个界面版本。桌面项目可点击缩略图、按左右方向键或在手机上横滑切换。煤球可以在同一使用场景切换 Android、iOS 和昼夜主题。点击图片可在新标签页查看原图。
 
 | 作品 | 看点 |
 | --- | --- |
-| [LINKFLOW](https://nieshengkang.cn/cases/linkflow/) · 14 张 · [源码](https://github.com/nieshengkang/linkflow-digital-twin) | 以三维视角跟踪园区内的货物转运和上架 |
+| [LINKFLOW](https://nieshengkang.cn/cases/linkflow/) · 35 张 · [源码](https://github.com/nieshengkang/linkflow-digital-twin) | [仓储货架](https://nieshengkang.cn/cases/linkflow/?view=racks)、[运输车辆](https://nieshengkang.cn/cases/linkflow/?view=vehicles)、入库、调度与园区运维 |
 | [Meeting Copilot](https://nieshengkang.cn/cases/meeting/) · 9 张 · [源码](https://github.com/nieshengkang/meeting-copilot) | 从需求知识库、实时转写到会后纪要 |
 | [AI Coding Starter](https://nieshengkang.cn/cases/coding/) · 4 张 · [源码](https://github.com/nieshengkang/ai-coding-starter) | 多智能体并行开发与任务编排 |
-| [Mochi Fit Sleep](https://nieshengkang.cn/cases/mochi/) · 16 张 · [源码](https://github.com/nieshengkang/mochi-fit-sleep) | 煤球陪伴的运动打卡与睡眠记录小程序原型 |
+| [Mochi Fit Sleep](https://nieshengkang.cn/cases/mochi/) · 96 个版本 · [源码](https://github.com/nieshengkang/mochi-fit-sleep) | [Android 登录](https://nieshengkang.cn/cases/mochi/?view=login&platform=android)、[iOS 登录](https://nieshengkang.cn/cases/mochi/?view=login&platform=ios)、[手环连接](https://nieshengkang.cn/cases/mochi/?view=band)、[微信小程序](https://nieshengkang.cn/cases/mochi/?view=mini-1) |
+
+煤球 App 设计稿有 20 个页面，每页保留 Android 与 iOS 各自的日间、夜间两版，总计 80 个版本。睡前助眠和晨记回顾沿用相同夜景，仍可从日间和夜间两套图集进入。另有 16 个微信小程序界面。登录、手环和健康数据页面用于展示交互设计。
+
+LINKFLOW 包含两段可点播的操作录屏。仓储货架展示补货上架，运输车辆展示出园、在途跟踪和到站卸货。切回缩略图或离开当前区域时，录屏暂停。
 
 ## 本地看效果
 
@@ -55,7 +59,7 @@
 - assets 包含 WebP 场景图、人物图、字标、Space Grotesk 和 Caveat 字体及其 OFL 许可。
 - videos 放置成片和静态片单，请保留 manifest.js。
 - server.cjs 和 Windows 启动文件用于本地预览。
-- stories.json 描述每个项目的章节和界面。修改文案或增删 assets/cases 中的图片后，运行 `node build-cases.cjs` 重新生成 cases 下的四个静态页面。章节标题和封面配置在 build-cases.cjs 中，布局和交互在 assets/story.css 和 assets/story.js 中。
+- stories.json 描述每个项目的章节和界面。mochi-app.json 维护双端 App 页面顺序和各平台的说明。修改文案或增删 assets/cases 中的图片后，运行 `node build-cases.cjs` 重新生成 cases 下的四个静态页面。章节标题和封面配置在 build-cases.cjs 中，布局和交互在 assets/story.css 和 assets/story.js 中。
 
 ## 静态部署
 

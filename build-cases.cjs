@@ -3,12 +3,22 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const gallery = require('./stories.json');
+const app = require('./mochi-app.json');
+const siteViews = {
+  '园区总览':['park','先看清整座园区'],
+  '补货入库':['inbound','货物如何找到自己的货位？'],
+  '仓储货架':['racks','从一排货架，找到一个货位','stocking','补货上架'],
+  '出库装车':['outbound','从货架到冷链车'],
+  '运输车辆':['vehicles','从车厢配载到卸货签收','transport','车辆出园与到站'],
+  '调度与追踪':['tracking','交接出了问题，去哪里查？'],
+  '园区运维':['operations','巡检、用电和天气变化']
+};
 const meta = {
   linkflow: {
     brand:'LINKFLOW', title:'智慧物流中心数字孪生', kind:'三维可视化',
     cover:['night'],
-    description:'一箱货要经过几次交接才能离开仓库？从园区上空进入立体仓库，跟着托盘、小车和输送线，找到货物停留的每一个位置。',
-    repo:'linkflow-digital-twin', chapters:['先看清整座园区','货物如何找到自己的货位？','从货架到冷链车','交接出了问题，去哪里查？']
+    description:'一箱货从园区到收货站，要经过几次交接？在立体仓库里定位货架和层位，打开车厢剖面核对配载，再沿运输路线追到签收。',
+    repo:'linkflow-digital-twin', chapters:Object.values(siteViews).map(view=>view[1])
   },
   meeting: {
     brand:'Meeting Copilot', title:'小聆 · AI 会议助手', kind:'桌面应用',
@@ -23,9 +33,9 @@ const meta = {
     repo:'ai-coding-starter',chapters:['写完、合并、发布，差在哪一步？','让设计稿和实现对得上']
   },
   mochi: {
-    brand:'Mochi Fit Sleep',title:'煤球 · 运动与睡眠助手',kind:'微信小程序原型',
-    cover:['day-home','night-home'],
-    description:'从早上醒来的第一声问候，到关灯前的雨声，煤球陪你过一天。点开一次轻运动，或在第二天记下醒来的感受。',
+    brand:'Mochi Fit Sleep',title:'煤球 · 运动与睡眠助手',kind:'Android · iOS · 微信小程序',
+    cover:['mochi/app/ios-day-02','mochi/app/android-night-07'],
+    description:'从登录、配对手环，到跑步时的心率曲线和睡前的雨声。切换 Android 和 iOS，对照同一页的日间与夜间设计，也可以看煤球的小程序原型。',
     repo:'mochi-fit-sleep',chapters:['同一个家，两种光线','忙里偷闲，练上十分钟','睡前听雨，醒来记一笔','今天，给煤球戴点什么？']
   }
 };
@@ -34,6 +44,64 @@ const num = n => String(n).padStart(2, '0');
 const esc = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icon = (type='out') => `<svg class="symbol ${type}" viewBox="0 0 24 24" aria-hidden="true"><path d="${type==='expand'?'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6':'M3 12h17m-7-7 7 7-7 7'}"/></svg>`;
 const img = file => `../../assets/cases/${file}.webp`;
+function ensure(file) {
+  if (!fs.existsSync(path.join(__dirname,'assets/cases',file))) throw new Error('Missing media: '+file);
+}
+function mobileSection(group,i) {
+  const pictures = group.screens.map(s=>{
+    const base = 'mochi/app/';
+    for (const platform of ['android','ios']) for (const theme of ['day','night'])
+      ensure(`${base}${platform}-${theme}-${num(s.id)}.webp`);
+    const screen = {file:base+'android-day-'+num(s.id),title:s.title};
+    return `<figure data-screen="${num(s.id)}">${shot(screen)}
+      <figcaption><strong>${esc(s.title)}</strong>
+      <p${s.ios?` data-ios="${esc(s.ios)}" data-android="${esc(s.text)}"`:''}>${esc(s.text)}</p></figcaption></figure>`;
+  });
+  return `<section class="chapter phones app-pages" data-view="${group.key}" aria-labelledby="app-${i}">
+    <div class="label"><b>${num(i+1)}</b><i></i>${esc(group.label)}</div>
+    <h2 id="app-${i}">${esc(group.heading)}</h2>
+    <div class="phone-grid count-${pictures.length}">${pictures.join('\n')}</div>
+  </section>`;
+}
+function deviceBar(){
+  return `<div class="wrap devices">
+    <div class="systems" role="group" aria-label="切换平台">
+      <button data-platform="android" aria-pressed="true">Android</button>
+      <button data-platform="ios" aria-pressed="false">iOS</button>
+      <button data-platform="mini" aria-pressed="false">微信小程序</button>
+    </div>
+    <div class="themes" role="group" aria-label="切换界面主题">
+      <button data-theme="day" aria-pressed="true"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4m0-14.8L18 6M6 18l-1.4 1.4"/></svg>日间</button>
+      <button data-theme="night" aria-pressed="false"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg>夜间</button>
+    </div>
+  </div>`;
+}
+function exhibit(label,i,slides,header) {
+  const [key,,clip,caption]=siteViews[label];
+  ensure('linkflow/'+clip+'.mp4');
+  return `<section class="chapter exhibit" data-view="${key}" aria-labelledby="title-${i}">
+    <div class="exhibit-head"><div>${header}</div>
+      <button class="play-demo" aria-pressed="false"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg>${caption}实录</button>
+    </div>
+    <div class="showcase">
+      <div class="display">
+        <div class="frames">
+          ${slides.map((s,n)=>`<figure id="panel-${i}-${n}" ${n?'hidden':''}>${shot(s)}</figure>`).join('\n')}
+          <video controls playsinline muted preload="none" hidden aria-label="${caption}实录" src="../../assets/cases/linkflow/${clip}.mp4"></video>
+        </div>
+        <div class="caption" aria-live="polite">
+          <span><b>01</b> / ${num(slides.length)}　<em>${esc(slides[0].title)}</em></span>
+          <button aria-label="上一张">${icon('back')}</button><button aria-label="下一张">${icon('right')}</button>
+        </div>
+        <p class="explain">${esc(slides[0].text)}</p>
+      </div>
+      <div class="tiles" role="group" aria-label="${label}界面">
+        ${slides.map((s,n)=>`<button aria-pressed="${n===0}" data-text="${esc(s.text)}" aria-controls="panel-${i}-${n}">
+          <img src="${img(s.file)}" loading="lazy" alt=""><strong>${esc(s.title)}</strong></button>`).join('\n')}
+      </div>
+    </div>
+  </section>`;
+}
 function shot(s, priority=false) {
   return `<a class="shot" href="${img(s.file)}" target="_blank" rel="noopener" aria-label="查看${esc(s.title)}原图（新标签页）">
     <img src="${img(s.file)}" alt="${esc(s.title)}" ${priority?'fetchpriority="high"':'loading="lazy"'}>${icon('expand')}</a>`;
@@ -42,6 +110,9 @@ function groupView(id, label, i, slides) {
   const phones = id==='mochi';
   const header = `<div class="label"><b>${num(i+1)}</b><i></i>${esc(label)}</div>
     <h2 id="title-${i}">${esc(meta[id].chapters[i])}</h2>`;
+  if (id==='linkflow' && siteViews[label][2]) return exhibit(label,i,slides,header);
+  const attrs = id==='linkflow' ? ` data-view="${siteViews[label][0]}"` :
+    phones ? ` data-mini data-view="mini-${i+1}" hidden` : '';
   const contents = phones
     ? `${header}<div class="phone-grid">${slides.map(s=>`<figure>${shot(s)}<figcaption><strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></figcaption></figure>`).join('\n')}</div>`
     : `<div class="notes">${header}
@@ -58,7 +129,7 @@ function groupView(id, label, i, slides) {
           <button aria-label="上一张">${icon('back')}</button><button aria-label="下一张">${icon('right')}</button>
         </div>
       </div>`;
-  return `<section aria-labelledby="title-${i}" class="chapter ${phones?'phones':'walkthrough'}">${contents}</section>`;
+  return `<section aria-labelledby="title-${i}" class="chapter ${phones?'phones':'walkthrough'}"${attrs}>${contents}</section>`;
 }
 function render(id,index) {
   const m=meta[id], screens=gallery[id];
@@ -68,6 +139,10 @@ function render(id,index) {
   }
   const groups=[...new Set(screens.map(s=>s.group))];
   if(groups.length!==m.chapters.length) throw new Error('Check chapter titles for '+id);
+  const mobile = id==='mochi';
+  if (mobile && (screens.length < 16 || app.flatMap(group=>group.screens.map(s=>num(s.id))).join('') !==
+      Array.from({length:20},(_,i)=>num(i+1)).join(''))) throw new Error('Incomplete Mochi gallery');
+  if (id==='linkflow' && groups.join('|')!==Object.keys(siteViews).join('|')) throw new Error('Check LINKFLOW section order');
   const next=ids[(index+1)%ids.length];
   const repo='https://github.com/nieshengkang/'+m.repo;
   const url='https://nieshengkang.cn/cases/'+id+'/';
@@ -105,18 +180,22 @@ function render(id,index) {
           <p class="subtitle">${m.title}</p>
           <p class="summary">${m.description}</p>
           <div class="actions">
-            <button id="start">浏览 ${screens.length} 个界面${icon('down')}</button>
+            <button id="start">${mobile?'浏览 App 设计':'浏览 '+screens.length+' 个界面'}${icon('down')}</button>
+            ${mobile?`<button data-jump="mini-1">小程序 ${screens.length} 屏 ${icon('right')}</button>`:''}
+            ${id==='linkflow'?`<div class="jump-links"><button data-jump="racks">仓储货架 ${icon('down')}</button><button data-jump="vehicles">运输车辆 ${icon('down')}</button></div>`:''}
             ${id==='meeting'?`<a href="${repo}/releases/latest" rel="noopener" target="_blank">Windows 版${icon()}</a>`:''}
           </div>
         </div>
-        <div class="cover">${m.cover.map(file=>shot(screens.find(s=>s.file===file),true)).join('\n')}</div>
+        <div class="cover">${m.cover.map((file,i)=>shot(mobile?{file,title:i?'Android 夜间添加手环':'iOS 日间选择登录方式'}:screens.find(s=>s.file===file),true)).join('\n')}</div>
       </div>
     </div>
-    <nav aria-label="案例章节"><div class="wrap anchors">
+    <nav aria-label="案例章节">${mobile?deviceBar():''}<div class="wrap anchors">
       <a class="mini" aria-label="返回作品" href="../../${id}" data-section="${id}">${icon('back')}<span>${m.brand}</span></a>
-      ${groups.map((label,i)=>`<button aria-controls="title-${i}" ${i?'':'aria-current="location"'}><small>${num(i+1)}</small>${esc(label)}</button>`).join('\n')}
+      ${mobile?app.map((g,i)=>`<button aria-controls="app-${i}"><small>${num(i+1)}</small>${esc(g.label)}</button>`).join('\n'):''}
+      ${groups.map((label,i)=>`<button aria-controls="title-${i}" ${mobile?'hidden':i?'':'aria-current="location"'}><small>${num(i+1)}</small>${esc(label)}</button>`).join('\n')}
     </div><div class="progress"></div></nav>
     <div class="wrap chapters">
+      ${mobile?app.map(mobileSection).join('\n'):''}
       ${groups.map((label,i)=>groupView(id,label,i,screens.filter(s=>s.group===label))).join('\n')}
     </div>
     <a class="more" href="../${next}/" data-next>
@@ -132,6 +211,6 @@ function render(id,index) {
 ids.forEach((id,i)=>{
   const dir=path.join(__dirname,'cases',id);
   fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,'index.html'),render(id,i).replace(/ +$/gm,''));
-  console.log(id,gallery[id].length);
+  fs.writeFileSync(path.join(dir,'index.html'),render(id,i).replace(/ +$/gm,'').replace(/\n{2,}/g,'\n'));
+  console.log(id,gallery[id].length + (id==='mochi' ? 4 * app.flatMap(group=>group.screens).length : 0));
 });

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b0b13">
   <title>LINKFLOW · 智慧物流中心数字孪生 | NIE.</title>
-  <meta name="description" content="一箱货要经过几次交接才能离开仓库？从园区上空进入立体仓库，跟着托盘、小车和输送线，找到货物停留的每一个位置。">
+  <meta name="description" content="一箱货从园区到收货站，要经过几次交接？在立体仓库里定位货架和层位，打开车厢剖面核对配载，再沿运输路线追到签收。">
   <link rel="canonical" href="https://nieshengkang.cn/cases/linkflow/">
   <meta property="og:url" content="https://nieshengkang.cn/cases/linkflow/">
   <meta property="og:title" content="LINKFLOW · 智慧物流中心数字孪生">
-  <meta property="og:description" content="一箱货要经过几次交接才能离开仓库？从园区上空进入立体仓库，跟着托盘、小车和输送线，找到货物停留的每一个位置。">
+  <meta property="og:description" content="一箱货从园区到收货站，要经过几次交接？在立体仓库里定位货架和层位，打开车厢剖面核对配载，再沿运输路线追到签收。">
   <meta property="og:image" content="https://nieshengkang.cn/assets/cases/night.webp">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/story.css">
@@ -30,10 +30,10 @@
           <div class="label"><b>01 / 04</b><i></i>三维可视化</div>
           <h1>LINKFLOW</h1>
           <p class="subtitle">智慧物流中心数字孪生</p>
-          <p class="summary">一箱货要经过几次交接才能离开仓库？从园区上空进入立体仓库，跟着托盘、小车和输送线，找到货物停留的每一个位置。</p>
+          <p class="summary">一箱货从园区到收货站，要经过几次交接？在立体仓库里定位货架和层位，打开车厢剖面核对配载，再沿运输路线追到签收。</p>
           <div class="actions">
-            <button id="start">浏览 14 个界面<svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-
+            <button id="start">浏览 35 个界面<svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            <div class="jump-links"><button data-jump="racks">仓储货架 <svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button data-jump="vehicles">运输车辆 <svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
           </div>
         </div>
         <div class="cover"><a class="shot" href="../../assets/cases/night.webp" target="_blank" rel="noopener" aria-label="查看夜间照明原图（新标签页）">
@@ -44,11 +44,14 @@
       <a class="mini" aria-label="返回作品" href="../../linkflow" data-section="linkflow"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>LINKFLOW</span></a>
       <button aria-controls="title-0" aria-current="location"><small>01</small>园区总览</button>
 <button aria-controls="title-1" ><small>02</small>补货入库</button>
-<button aria-controls="title-2" ><small>03</small>出库装车</button>
-<button aria-controls="title-3" ><small>04</small>调度与追踪</button>
+<button aria-controls="title-2" ><small>03</small>仓储货架</button>
+<button aria-controls="title-3" ><small>04</small>出库装车</button>
+<button aria-controls="title-4" ><small>05</small>运输车辆</button>
+<button aria-controls="title-5" ><small>06</small>调度与追踪</button>
+<button aria-controls="title-6" ><small>07</small>园区运维</button>
     </div><div class="progress"></div></nav>
     <div class="wrap chapters">
-      <section aria-labelledby="title-0" class="chapter walkthrough"><div class="notes"><div class="label"><b>01</b><i></i>园区总览</div>
+      <section aria-labelledby="title-0" class="chapter walkthrough" data-view="park"><div class="notes"><div class="label"><b>01</b><i></i>园区总览</div>
     <h2 id="title-0">先看清整座园区</h2>
         <div class="choices" role="group" aria-label="园区总览界面">
         <button aria-pressed="true" aria-controls="panel-0-0">
@@ -74,7 +77,7 @@
           <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div></section>
-<section aria-labelledby="title-1" class="chapter walkthrough"><div class="notes"><div class="label"><b>02</b><i></i>补货入库</div>
+<section aria-labelledby="title-1" class="chapter walkthrough" data-view="inbound"><div class="notes"><div class="label"><b>02</b><i></i>补货入库</div>
     <h2 id="title-1">货物如何找到自己的货位？</h2>
         <div class="choices" role="group" aria-label="补货入库界面">
         <button aria-pressed="true" aria-controls="panel-1-0">
@@ -105,60 +108,200 @@
           <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div></section>
-<section aria-labelledby="title-2" class="chapter walkthrough"><div class="notes"><div class="label"><b>03</b><i></i>出库装车</div>
-    <h2 id="title-2">从货架到冷链车</h2>
+<section class="chapter exhibit" data-view="racks" aria-labelledby="title-2">
+    <div class="exhibit-head"><div><div class="label"><b>03</b><i></i>仓储货架</div>
+    <h2 id="title-2">从一排货架，找到一个货位</h2></div>
+      <button class="play-demo" aria-pressed="false"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg>补货上架实录</button>
+    </div>
+    <div class="showcase">
+      <div class="display">
+        <div class="frames">
+          <figure id="panel-2-0" ><a class="shot" href="../../assets/cases/linkflow/rack-occupancy.webp" target="_blank" rel="noopener" aria-label="查看三区库位分布原图（新标签页）">
+    <img src="../../assets/cases/linkflow/rack-occupancy.webp" alt="三区库位分布" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-1" hidden><a class="shot" href="../../assets/cases/linkflow/rack-heavy.webp" target="_blank" rel="noopener" aria-label="查看A 区重型立体货架原图（新标签页）">
+    <img src="../../assets/cases/linkflow/rack-heavy.webp" alt="A 区重型立体货架" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-2" hidden><a class="shot" href="../../assets/cases/linkflow/rack-picking.webp" target="_blank" rel="noopener" aria-label="查看B 区波次分拣货架原图（新标签页）">
+    <img src="../../assets/cases/linkflow/rack-picking.webp" alt="B 区波次分拣货架" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-3" hidden><a class="shot" href="../../assets/cases/linkflow/rack-buffer.webp" target="_blank" rel="noopener" aria-label="查看C 区补货缓冲货架原图（新标签页）">
+    <img src="../../assets/cases/linkflow/rack-buffer.webp" alt="C 区补货缓冲货架" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-4" hidden><a class="shot" href="../../assets/cases/linkflow/rack-aisles.webp" target="_blank" rel="noopener" aria-label="查看高位立体库原图（新标签页）">
+    <img src="../../assets/cases/linkflow/rack-aisles.webp" alt="高位立体库" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-5" hidden><a class="shot" href="../../assets/cases/linkflow/rack-stacker.webp" target="_blank" rel="noopener" aria-label="查看堆垛机伸叉取货原图（新标签页）">
+    <img src="../../assets/cases/linkflow/rack-stacker.webp" alt="堆垛机伸叉取货" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-6" hidden><a class="shot" href="../../assets/cases/linkflow/rack-cold.webp" target="_blank" rel="noopener" aria-label="查看冷库取托与测温原图（新标签页）">
+    <img src="../../assets/cases/linkflow/rack-cold.webp" alt="冷库取托与测温" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+          <video controls playsinline muted preload="none" hidden aria-label="补货上架实录" src="../../assets/cases/linkflow/stocking.mp4"></video>
+        </div>
+        <div class="caption" aria-live="polite">
+          <span><b>01</b> / 07　<em>三区库位分布</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <p class="explain">用三种颜色标出在库、出库中和空闲位置，便于对照 A、B、C 区的占用情况。</p>
+      </div>
+      <div class="tiles" role="group" aria-label="仓储货架界面">
+        <button aria-pressed="true" data-text="用三种颜色标出在库、出库中和空闲位置，便于对照 A、B、C 区的占用情况。" aria-controls="panel-2-0">
+          <img src="../../assets/cases/linkflow/rack-occupancy.webp" loading="lazy" alt=""><strong>三区库位分布</strong></button>
+<button aria-pressed="false" data-text="悬停在 A-3-01 库位，即可查看箱号、商品编码、数量和重量。" aria-controls="panel-2-1">
+          <img src="../../assets/cases/linkflow/rack-heavy.webp" loading="lazy" alt=""><strong>A 区重型立体货架</strong></button>
+<button aria-pressed="false" data-text="B 区有 3 个空库位，选中 B-3-03 可查看该位置能否承接待入库任务。" aria-controls="panel-2-2">
+          <img src="../../assets/cases/linkflow/rack-picking.webp" loading="lazy" alt=""><strong>B 区波次分拣货架</strong></button>
+<button aria-pressed="false" data-text="区分空库位和空托盘位，选中 C-2-04 可查看待补货提醒。" aria-controls="panel-2-3">
+          <img src="../../assets/cases/linkflow/rack-buffer.webp" loading="lazy" alt=""><strong>C 区补货缓冲货架</strong></button>
+<button aria-pressed="false" data-text="俯瞰七排高位货架与两台堆垛机，查看各巷道和库前作业区的布局。" aria-controls="panel-2-4">
+          <img src="../../assets/cases/linkflow/rack-aisles.webp" loading="lazy" alt=""><strong>高位立体库</strong></button>
+<button aria-pressed="false" data-text="堆垛机伸叉取出 RS-01 托盘，侧栏显示货底高度和通往 OUT-01 的出库路径。" aria-controls="panel-2-5">
+          <img src="../../assets/cases/linkflow/rack-stacker.webp" loading="lazy" alt=""><strong>堆垛机伸叉取货</strong></button>
+<button aria-pressed="false" data-text="跟踪冷链货物从货架移出的过程，对照批次、温度曲线和复核状态。" aria-controls="panel-2-6">
+          <img src="../../assets/cases/linkflow/rack-cold.webp" loading="lazy" alt=""><strong>冷库取托与测温</strong></button>
+      </div>
+    </div>
+  </section>
+<section aria-labelledby="title-3" class="chapter walkthrough" data-view="outbound"><div class="notes"><div class="label"><b>04</b><i></i>出库装车</div>
+    <h2 id="title-3">从货架到冷链车</h2>
         <div class="choices" role="group" aria-label="出库装车界面">
-        <button aria-pressed="true" aria-controls="panel-2-0">
+        <button aria-pressed="true" aria-controls="panel-3-0">
           <img src="../../assets/cases/linkflow/outbound.webp" alt="" loading="lazy">
           <span><strong>立库出库</strong><span class="desc">堆垛机从高位货架取出 RS-01 纸箱，送到 OUT-01 出库辊道。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-<button aria-pressed="false" aria-controls="panel-2-1">
+<button aria-pressed="false" aria-controls="panel-3-1">
           <img src="../../assets/cases/linkflow/sorting.webp" alt="" loading="lazy">
           <span><strong>输送线分流</strong><span class="desc">跟随 IN-06 经过输送线的分流点，查看纸箱如何转向包装工位。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-<button aria-pressed="false" aria-controls="panel-2-2">
+<button aria-pressed="false" aria-controls="panel-3-2">
           <img src="../../assets/cases/linkflow/scan.webp" alt="" loading="lazy">
           <span><strong>人工复核</strong><span class="desc">纸箱到达 P-01 包装工位，操作员用手持扫码器核对箱码。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-<button aria-pressed="false" aria-controls="panel-2-3">
+<button aria-pressed="false" aria-controls="panel-3-3">
           <img src="../../assets/cases/linkflow/loading.webp" alt="" loading="lazy">
           <span><strong>冷链装车</strong><span class="desc">2 号装卸口的吊具将整托冷链货物送往 TRK-02 车厢内的指定货位。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
       <div class="display">
-        <div class="frames"><figure id="panel-2-0" ><a class="shot" href="../../assets/cases/linkflow/outbound.webp" target="_blank" rel="noopener" aria-label="查看立库出库原图（新标签页）">
+        <div class="frames"><figure id="panel-3-0" ><a class="shot" href="../../assets/cases/linkflow/outbound.webp" target="_blank" rel="noopener" aria-label="查看立库出库原图（新标签页）">
     <img src="../../assets/cases/linkflow/outbound.webp" alt="立库出库" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
-<figure id="panel-2-1" hidden><a class="shot" href="../../assets/cases/linkflow/sorting.webp" target="_blank" rel="noopener" aria-label="查看输送线分流原图（新标签页）">
+<figure id="panel-3-1" hidden><a class="shot" href="../../assets/cases/linkflow/sorting.webp" target="_blank" rel="noopener" aria-label="查看输送线分流原图（新标签页）">
     <img src="../../assets/cases/linkflow/sorting.webp" alt="输送线分流" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
-<figure id="panel-2-2" hidden><a class="shot" href="../../assets/cases/linkflow/scan.webp" target="_blank" rel="noopener" aria-label="查看人工复核原图（新标签页）">
+<figure id="panel-3-2" hidden><a class="shot" href="../../assets/cases/linkflow/scan.webp" target="_blank" rel="noopener" aria-label="查看人工复核原图（新标签页）">
     <img src="../../assets/cases/linkflow/scan.webp" alt="人工复核" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
-<figure id="panel-2-3" hidden><a class="shot" href="../../assets/cases/linkflow/loading.webp" target="_blank" rel="noopener" aria-label="查看冷链装车原图（新标签页）">
+<figure id="panel-3-3" hidden><a class="shot" href="../../assets/cases/linkflow/loading.webp" target="_blank" rel="noopener" aria-label="查看冷链装车原图（新标签页）">
     <img src="../../assets/cases/linkflow/loading.webp" alt="冷链装车" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
         <div class="caption">
           <span aria-live="polite"><b>01</b> / 04　<em>立库出库</em></span>
           <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div></section>
-<section aria-labelledby="title-3" class="chapter walkthrough"><div class="notes"><div class="label"><b>04</b><i></i>调度与追踪</div>
-    <h2 id="title-3">交接出了问题，去哪里查？</h2>
+<section class="chapter exhibit" data-view="vehicles" aria-labelledby="title-4">
+    <div class="exhibit-head"><div><div class="label"><b>05</b><i></i>运输车辆</div>
+    <h2 id="title-4">从车厢配载到卸货签收</h2></div>
+      <button class="play-demo" aria-pressed="false"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg>车辆出园与到站实录</button>
+    </div>
+    <div class="showcase">
+      <div class="display">
+        <div class="frames">
+          <figure id="panel-4-0" ><a class="shot" href="../../assets/cases/linkflow/vehicle-exterior.webp" target="_blank" rel="noopener" aria-label="查看车辆状态原图（新标签页）">
+    <img src="../../assets/cases/linkflow/vehicle-exterior.webp" alt="车辆状态" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-1" hidden><a class="shot" href="../../assets/cases/linkflow/vehicle-gate.webp" target="_blank" rel="noopener" aria-label="查看东门过磅原图（新标签页）">
+    <img src="../../assets/cases/linkflow/vehicle-gate.webp" alt="东门过磅" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-2" hidden><a class="shot" href="../../assets/cases/linkflow/vehicle-reverse.webp" target="_blank" rel="noopener" aria-label="查看倒车靠台原图（新标签页）">
+    <img src="../../assets/cases/linkflow/vehicle-reverse.webp" alt="倒车靠台" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-3" hidden><a class="shot" href="../../assets/cases/linkflow/vehicle-fleet.webp" target="_blank" rel="noopener" aria-label="查看车队靠泊原图（新标签页）">
+    <img src="../../assets/cases/linkflow/vehicle-fleet.webp" alt="车队靠泊" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-4" hidden><a class="shot" href="../../assets/cases/linkflow/vehicle-manifest.webp" target="_blank" rel="noopener" aria-label="查看车厢配载原图（新标签页）">
+    <img src="../../assets/cases/linkflow/vehicle-manifest.webp" alt="车厢配载" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-5" hidden><a class="shot" href="../../assets/cases/linkflow/vehicle-temperature.webp" target="_blank" rel="noopener" aria-label="查看在途温控原图（新标签页）">
+    <img src="../../assets/cases/linkflow/vehicle-temperature.webp" alt="在途温控" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-6" hidden><a class="shot" href="../../assets/cases/linkflow/vehicle-route.webp" target="_blank" rel="noopener" aria-label="查看干线追踪原图（新标签页）">
+    <img src="../../assets/cases/linkflow/vehicle-route.webp" alt="干线追踪" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-7" hidden><a class="shot" href="../../assets/cases/linkflow/vehicle-arrival.webp" target="_blank" rel="noopener" aria-label="查看到站卸货原图（新标签页）">
+    <img src="../../assets/cases/linkflow/vehicle-arrival.webp" alt="到站卸货" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-8" hidden><a class="shot" href="../../assets/cases/linkflow/vehicle-receipt.webp" target="_blank" rel="noopener" aria-label="查看签收回单原图（新标签页）">
+    <img src="../../assets/cases/linkflow/vehicle-receipt.webp" alt="签收回单" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+          <video controls playsinline muted preload="none" hidden aria-label="车辆出园与到站实录" src="../../assets/cases/linkflow/transport.mp4"></video>
+        </div>
+        <div class="caption" aria-live="polite">
+          <span><b>01</b> / 09　<em>车辆状态</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <p class="explain">切换三辆重卡，查看整车外观、当前车速、靠台进度和装载率。</p>
+      </div>
+      <div class="tiles" role="group" aria-label="运输车辆界面">
+        <button aria-pressed="true" data-text="切换三辆重卡，查看整车外观、当前车速、靠台进度和装载率。" aria-controls="panel-4-0">
+          <img src="../../assets/cases/linkflow/vehicle-exterior.webp" loading="lazy" alt=""><strong>车辆状态</strong></button>
+<button aria-pressed="false" data-text="TRK-03 驶上东门地磅，门岗核对车牌、预约月台和整车重量。" aria-controls="panel-4-1">
+          <img src="../../assets/cases/linkflow/vehicle-gate.webp" loading="lazy" alt=""><strong>东门过磅</strong></button>
+<button aria-pressed="false" data-text="跟随 TRK-03 倒入 3 号装卸口，查看转向轨迹、挡位和车速。" aria-controls="panel-4-2">
+          <img src="../../assets/cases/linkflow/vehicle-reverse.webp" loading="lazy" alt=""><strong>倒车靠台</strong></button>
+<button aria-pressed="false" data-text="三辆重卡并排停靠月台，剖开的车厢展示了货箱与返空器具的位置。" aria-controls="panel-4-3">
+          <img src="../../assets/cases/linkflow/vehicle-fleet.webp" loading="lazy" alt=""><strong>车队靠泊</strong></button>
+<button aria-pressed="false" data-text="在 18 个车厢货位中定位冷链托盘 WP-2108，核对预留位置与整车载重。" aria-controls="panel-4-4">
+          <img src="../../assets/cases/linkflow/vehicle-manifest.webp" loading="lazy" alt=""><strong>车厢配载</strong></button>
+<button aria-pressed="false" data-text="苏州方向的冷链托盘升至 9.3°C，地图旁同步显示超温提醒和温度曲线。" aria-controls="panel-4-5">
+          <img src="../../assets/cases/linkflow/vehicle-temperature.webp" loading="lazy" alt=""><strong>在途温控</strong></button>
+<button aria-pressed="false" data-text="TRK-03 沿申嘉湖高速驶向杭州余杭，地图用实线和虚线区分已行驶路段与剩余路线。" aria-controls="panel-4-6">
+          <img src="../../assets/cases/linkflow/vehicle-route.webp" loading="lazy" alt=""><strong>干线追踪</strong></button>
+<button aria-pressed="false" data-text="在杭州余杭枢纽站，跟随最后一箱 BX-0084 从车厢转入卸货线。" aria-controls="panel-4-7">
+          <img src="../../assets/cases/linkflow/vehicle-arrival.webp" loading="lazy" alt=""><strong>到站卸货</strong></button>
+<button aria-pressed="false" data-text="余杭站签收 10 箱货物后，可对照电子回单查看每箱货物原来的车厢位置。" aria-controls="panel-4-8">
+          <img src="../../assets/cases/linkflow/vehicle-receipt.webp" loading="lazy" alt=""><strong>签收回单</strong></button>
+      </div>
+    </div>
+  </section>
+<section aria-labelledby="title-5" class="chapter walkthrough" data-view="tracking"><div class="notes"><div class="label"><b>06</b><i></i>调度与追踪</div>
+    <h2 id="title-5">交接出了问题，去哪里查？</h2>
         <div class="choices" role="group" aria-label="调度与追踪界面">
-        <button aria-pressed="true" aria-controls="panel-3-0">
+        <button aria-pressed="true" aria-controls="panel-5-0">
           <img src="../../assets/cases/linkflow/dispatch.webp" alt="" loading="lazy">
           <span><strong>充电改派</strong><span class="desc">CH-01 充电桩故障锁定后，系统将 AGV-02 的充电任务改派到 CH-02。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-<button aria-pressed="false" aria-controls="panel-3-1">
+<button aria-pressed="false" aria-controls="panel-5-1">
           <img src="../../assets/cases/linkflow/handoff.webp" alt="" loading="lazy">
           <span><strong>场内交接</strong><span class="desc">在同一条时间轴上对照五项作业，查看叉车接托的时刻和下一处交接点。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-<button aria-pressed="false" aria-controls="panel-3-2">
+<button aria-pressed="false" aria-controls="panel-5-2">
           <img src="../../assets/cases/linkflow/tracking.webp" alt="" loading="lazy">
           <span><strong>全程追踪</strong><span class="desc">按箱号回看从入库到签收的九个节点，核对到站卸货时间和电子回单。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
       <div class="display">
-        <div class="frames"><figure id="panel-3-0" ><a class="shot" href="../../assets/cases/linkflow/dispatch.webp" target="_blank" rel="noopener" aria-label="查看充电改派原图（新标签页）">
+        <div class="frames"><figure id="panel-5-0" ><a class="shot" href="../../assets/cases/linkflow/dispatch.webp" target="_blank" rel="noopener" aria-label="查看充电改派原图（新标签页）">
     <img src="../../assets/cases/linkflow/dispatch.webp" alt="充电改派" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
-<figure id="panel-3-1" hidden><a class="shot" href="../../assets/cases/linkflow/handoff.webp" target="_blank" rel="noopener" aria-label="查看场内交接原图（新标签页）">
+<figure id="panel-5-1" hidden><a class="shot" href="../../assets/cases/linkflow/handoff.webp" target="_blank" rel="noopener" aria-label="查看场内交接原图（新标签页）">
     <img src="../../assets/cases/linkflow/handoff.webp" alt="场内交接" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
-<figure id="panel-3-2" hidden><a class="shot" href="../../assets/cases/linkflow/tracking.webp" target="_blank" rel="noopener" aria-label="查看全程追踪原图（新标签页）">
+<figure id="panel-5-2" hidden><a class="shot" href="../../assets/cases/linkflow/tracking.webp" target="_blank" rel="noopener" aria-label="查看全程追踪原图（新标签页）">
     <img src="../../assets/cases/linkflow/tracking.webp" alt="全程追踪" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
         <div class="caption">
           <span aria-live="polite"><b>01</b> / 03　<em>充电改派</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div></section>
+<section aria-labelledby="title-6" class="chapter walkthrough" data-view="operations"><div class="notes"><div class="label"><b>07</b><i></i>园区运维</div>
+    <h2 id="title-6">巡检、用电和天气变化</h2>
+        <div class="choices" role="group" aria-label="园区运维界面">
+        <button aria-pressed="true" aria-controls="panel-6-0">
+          <img src="../../assets/cases/linkflow/ops-solar.webp" alt="" loading="lazy">
+          <span><strong>屋顶光伏</strong><span class="desc">拉近仓库屋顶，查看光伏板铺设范围和当前发电功率。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-6-1">
+          <img src="../../assets/cases/linkflow/ops-battery.webp" alt="" loading="lazy">
+          <span><strong>储能调度</strong><span class="desc">在园区能源站查看储能柜的运行状态、剩余电量和充放电策略。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-6-2">
+          <img src="../../assets/cases/linkflow/ops-crossing.webp" alt="" loading="lazy">
+          <span><strong>路口避让</strong><span class="desc">巡检员进入交叉口时，观察搬运车如何在警戒线前停车让行。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-6-3">
+          <img src="../../assets/cases/linkflow/ops-hydrant.webp" alt="" loading="lazy">
+          <span><strong>消防点检</strong><span class="desc">跟随巡检员到达北侧消火栓，核对点检位置和任务进度。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-6-4">
+          <img src="../../assets/cases/linkflow/ops-snow.webp" alt="" loading="lazy">
+          <span><strong>雪天园区</strong><span class="desc">切换到降雪天气，查看厂房、光伏组件和道路上的积雪覆盖。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="frames"><figure id="panel-6-0" ><a class="shot" href="../../assets/cases/linkflow/ops-solar.webp" target="_blank" rel="noopener" aria-label="查看屋顶光伏原图（新标签页）">
+    <img src="../../assets/cases/linkflow/ops-solar.webp" alt="屋顶光伏" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-1" hidden><a class="shot" href="../../assets/cases/linkflow/ops-battery.webp" target="_blank" rel="noopener" aria-label="查看储能调度原图（新标签页）">
+    <img src="../../assets/cases/linkflow/ops-battery.webp" alt="储能调度" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-2" hidden><a class="shot" href="../../assets/cases/linkflow/ops-crossing.webp" target="_blank" rel="noopener" aria-label="查看路口避让原图（新标签页）">
+    <img src="../../assets/cases/linkflow/ops-crossing.webp" alt="路口避让" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-3" hidden><a class="shot" href="../../assets/cases/linkflow/ops-hydrant.webp" target="_blank" rel="noopener" aria-label="查看消防点检原图（新标签页）">
+    <img src="../../assets/cases/linkflow/ops-hydrant.webp" alt="消防点检" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-4" hidden><a class="shot" href="../../assets/cases/linkflow/ops-snow.webp" target="_blank" rel="noopener" aria-label="查看雪天园区原图（新标签页）">
+    <img src="../../assets/cases/linkflow/ops-snow.webp" alt="雪天园区" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+        <div class="caption">
+          <span aria-live="polite"><b>01</b> / 05　<em>屋顶光伏</em></span>
           <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div></section>
