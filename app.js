@@ -351,28 +351,4 @@
     });
     $('#tech-info').textContent = pair.join(' 和 ');
   });
-
-  const copy = $('#copy');
-  let timer;
-  copy.onclick = async () => {
-    const url = 'https://github.com/nieshengkang';
-    try {
-      await navigator.clipboard.writeText(url);
-      copy.textContent = '已复制链接';
-    } catch {
-      const box = document.createElement('textarea');
-      box.value = url;
-      box.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-      document.body.append(box);
-      box.select();
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch {}
-      box.remove();
-      copy.focus({preventScroll:true});
-      if (!ok) window.prompt('复制 GitHub 主页链接',url);
-      copy.textContent = ok ? '已复制链接' : '复制主页链接';
-    }
-    clearTimeout(timer);
-    timer = setTimeout(() => copy.textContent = '复制主页链接',2000);
-  };
 })();

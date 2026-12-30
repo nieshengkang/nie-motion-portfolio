@@ -6,10 +6,10 @@
 
 | 作品 | 看点 |
 | --- | --- |
-| [LINKFLOW](https://nieshengkang.cn/cases/linkflow/) · 35 张 · [源码](https://github.com/nieshengkang/linkflow-digital-twin) | [仓储货架](https://nieshengkang.cn/cases/linkflow/?view=racks)、[运输车辆](https://nieshengkang.cn/cases/linkflow/?view=vehicles)、入库、调度与园区运维 |
-| [Meeting Copilot](https://nieshengkang.cn/cases/meeting/) · 34 张 · [源码](https://github.com/nieshengkang/meeting-copilot) | [云端配置](https://nieshengkang.cn/cases/meeting/?view=cloud)、[MCP 接入](https://nieshengkang.cn/cases/meeting/?view=mcp)、[费用统计](https://nieshengkang.cn/cases/meeting/?view=costs)、[评审助手预览](https://nieshengkang.cn/cases/meeting/?view=review) |
-| [AI Coding Starter](https://nieshengkang.cn/cases/coding/) · 4 张 · [源码](https://github.com/nieshengkang/ai-coding-starter) | 多智能体并行开发与任务编排 |
-| [Mochi Fit Sleep](https://nieshengkang.cn/cases/mochi/) · 96 个版本 · [源码](https://github.com/nieshengkang/mochi-fit-sleep) | [Android 登录](https://nieshengkang.cn/cases/mochi/?view=login&platform=android)、[iOS 登录](https://nieshengkang.cn/cases/mochi/?view=login&platform=ios)、[手环连接](https://nieshengkang.cn/cases/mochi/?view=band)、[微信小程序](https://nieshengkang.cn/cases/mochi/?view=mini-1) |
+| [LINKFLOW](https://nieshengkang.cn/cases/linkflow/) · 35 张 | [仓储货架](https://nieshengkang.cn/cases/linkflow/?view=racks)、[运输车辆](https://nieshengkang.cn/cases/linkflow/?view=vehicles)、入库、调度与园区运维 |
+| [Meeting Copilot](https://nieshengkang.cn/cases/meeting/) · 34 张 | [云端配置](https://nieshengkang.cn/cases/meeting/?view=cloud)、[MCP 接入](https://nieshengkang.cn/cases/meeting/?view=mcp)、[费用统计](https://nieshengkang.cn/cases/meeting/?view=costs)、[评审助手预览](https://nieshengkang.cn/cases/meeting/?view=review) |
+| [AI Coding Starter](https://nieshengkang.cn/cases/coding/) · 4 张 | 多智能体并行开发与任务编排 |
+| [Mochi Fit Sleep](https://nieshengkang.cn/cases/mochi/) · 96 个版本 | [Android 登录](https://nieshengkang.cn/cases/mochi/?view=login&platform=android)、[iOS 登录](https://nieshengkang.cn/cases/mochi/?view=login&platform=ios)、[手环连接](https://nieshengkang.cn/cases/mochi/?view=band)、[微信小程序](https://nieshengkang.cn/cases/mochi/?view=mini-1) |
 
 煤球 App 设计稿有 20 个页面，每页保留 Android 与 iOS 各自的日间、夜间两版，总计 80 个版本。睡前助眠和晨记回顾沿用相同夜景，仍可从日间和夜间两套图集进入。另有 16 个微信小程序界面。登录、手环和健康数据页面用于展示交互设计。
 
@@ -23,7 +23,7 @@ LINKFLOW 包含两段可点播的操作录屏。仓储货架展示补货上架�
 
 用 Node.js 22 或更高版本运行 `node server.cjs`，在浏览器打开终端显示的地址。Windows 也可双击「预览网站.cmd」。服务仅监听 127.0.0.1。若默认端口已被占用，预览会自行选择空闲端口。需要停止时，在启动窗口按 Ctrl+C。
 
-直接双击 index.html 也能离线查看图片和交互。页面使用本地图片和字体，访问 GitHub 链接需要联网。
+直接双击 index.html 也能离线查看图片和交互。页面使用本地图片和字体。
 
 - 首页没有对应视频时可点「换个姿势」或按 N。宽屏有三个姿势，竖屏有两个。
 - 「关于我」中可查看正面、侧面、背面和特写。
@@ -45,11 +45,11 @@ LINKFLOW 包含两段可点播的操作录屏。仓储货架展示补货上架�
 | AI Coding Starter | nie-04x.mp4 | 8 秒 |
 | Mochi Fit Sleep | nie-05.mp4 | 8 秒 |
 | 技术栈 | nie-06.mp4 | 8 秒 |
-| 联系我 | nie-07.mp4 | 8 秒 |
+| 收尾画面 | nie-07.mp4 | 8 秒 |
 
 - 推荐静音 H.264 MP4、1080p、24 fps。首页竖版用 9∶16，其余用 16∶9。尽量保持原有的镜头构图与留白，网页会单独叠加文字。
 - 每个场景都按文件实际时长播放。表里的时长仅供参考，也可以全部使用 8 秒素材。
-- 首页整片、AI Coding Starter（nie-04x.mp4）和联系页进入章节时默认静音播放一次，结束后停留在最后一帧。点击顶栏的「重播视频」可从头再看。离开章节后再回来也会重新开始，手动暂停或系统减少动态效果的设置仍然有效。其余片段循环播放。LINKFLOW 保留整幅 16∶9 视频，宽屏的项目导航放在视频下方。
+- 首页整片、AI Coding Starter（nie-04x.mp4）和收尾画面进入章节时默认静音播放一次，结束后停留在最后一帧。点击顶栏的「重播视频」可从头再看。离开章节后再回来也会重新开始，手动暂停或系统减少动态效果的设置仍然有效。其余片段循环播放。LINKFLOW 保留整幅 16∶9 视频，宽屏的项目导航放在视频下方。
 - 首页横版优先播放 nie-01.mp4。没有这个文件时，已有一段就单独播放，两段都有就按 01-1、01-2 的顺序循环。竖屏没有 nie-01m.mp4 时使用竖版图片。
 - AI Coding Starter 优先用 nie-04x.mp4，机械键盘备选片可命名为 nie-04.mp4。
 - 当前可见章节有片源时，顶栏会出现暂停或播放键。首页有视频时，姿势切换入口会让位给视频。系统启用减少动态效果时，默认暂停，按播放键即可开始。

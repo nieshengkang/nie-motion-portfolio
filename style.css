@@ -18,24 +18,22 @@ h1,h2,h3,h4,p,ul{margin:0;padding:0}
 .sr,.symbols,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip:focus{position:fixed;z-index:80;top:16px;left:16px;background:var(--night);padding:10px 16px}
 .icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
-.topbar,.right-tools,.brand,.github,#nav,.cta,.actions,.switch-pose,.scroll,.poses,.hero-foot,.project-no,.look-link,.release,.project-nav,footer,footer a,.toolsets,.shots{display:flex;align-items:center}
+.topbar,.right-tools,.brand,#nav,.cta,.actions,.switch-pose,.scroll,.poses,.hero-foot,.project-no,.look-link,.project-nav,footer,footer a,.toolsets,.shots{display:flex;align-items:center}
 .topbar{position:fixed;inset:0 0 auto;height:var(--bar);padding-inline:var(--gutter);z-index:20;justify-content:space-between;transition:background-color .35s,backdrop-filter .35s,height .35s}
 .topbar.down{background:#0b0b14ba;backdrop-filter:blur(18px);height:min(var(--bar),72px)}
 .brand{gap:11px}
 .brand img{width:clamp(31px,2.55vw,48px);height:auto;transform:rotate(-9deg);transition:transform .4s var(--ease);box-shadow:0 3px 0 #569c7b;border-radius:26%}
 .brand:hover img{transform:rotate(6deg)}
 .brand svg{width:clamp(55px,4.35vw,82px);aspect-ratio:544/191}
-#nav{gap:clamp(22px,3vw,64px);position:absolute;left:46%;transform:translateX(-50%);white-space:nowrap}
+#nav{gap:clamp(22px,3vw,64px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 #nav a{font-size:clamp(14px,1.01vw,19px);letter-spacing:.045em;color:#e1e0e7;position:relative;padding:12px 2px;text-shadow:0 1px 6px #13141c99;transition:color .22s}
-#nav a[aria-current],#nav a:hover,.scroll:hover,.switch-pose:hover,.look-link:hover,.release:hover,#copy:hover,footer a:hover{color:var(--mint)}
+#nav a[aria-current],#nav a:hover,.scroll:hover,.switch-pose:hover,.look-link:hover,footer a:hover{color:var(--mint)}
 #nav a:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;bottom:3px;left:calc(50% - 2px);background:var(--mint);transform:scale(0);transition:transform .25s var(--ease)}
 #nav a[aria-current]:after{transform:scale(1)}
 .right-tools{gap:16px}
-.github,.playback,.exit{border:1px solid #ffffff47;border-radius:60px;background:#10111b66;backdrop-filter:blur(14px);transition:border-color .25s,color .25s,background .25s}
-.github{height:clamp(42px,3.2vw,56px);padding:0 18px;gap:9px;font-size:clamp(15px,1.05vw,21px);font-weight:650}
-.github .icon:last-child{width:15px;height:15px;margin-left:3px;stroke-width:2.2}
-.github:hover,.playback:hover,.exit:hover{border-color:var(--mint);color:var(--mint);background:#152721b3}
-.github:hover .icon:last-child,.release:hover .icon,.look-link:hover .icon{transform:translate(2px,-2px)}
+.playback,.exit{border:1px solid #ffffff47;border-radius:60px;background:#10111b66;backdrop-filter:blur(14px);transition:border-color .25s,color .25s,background .25s}
+.playback:hover,.exit:hover{border-color:var(--mint);color:var(--mint);background:#152721b3}
+.look-link:hover .icon{transform:translate(2px,-2px)}
 .playback,.exit{display:grid;place-items:center;width:42px;aspect-ratio:1}
 .playback span{width:10px;height:13px;border-inline:3px solid}
 .playback.paused span{border:7px solid transparent;border-right:0;border-left:11px solid currentColor;width:10px;height:14px;margin-left:3px}
@@ -104,11 +102,9 @@ h2{font-size:clamp(48px,5.1vw,118px);line-height:1.17;letter-spacing:-.045em}
 h2 span{color:var(--mint)}
 .copy p,.details p{font-size:clamp(16px,1.19vw,26px);color:#cbccd9;line-height:2;max-width:25em;margin-top:1em;text-wrap:pretty}
 .copy h2+p{margin-top:1.6em}
-.inline-link{color:var(--mint)}
-.inline-link:hover{text-decoration:underline;text-underline-offset:4px}
 .look-link{margin-top:2em;gap:13px;font-size:clamp(15px,1.1vw,21px)}
 .look-link img{border-radius:50%;border:1px solid #b9bdc8}
-.look-link .icon,.release .icon,.source .icon{width:1.1em;height:1.1em}
+.look-link .icon,.source .icon{width:1.1em;height:1.1em}
 #works{position:relative;isolation:isolate;--dock:max(92px,11svh);display:flow-root}
 .project{--highlight:var(--mint);--focus:63% 50%;background:#0c0c15}
 .project:after{background:linear-gradient(90deg,#0b0b15b8,transparent 58%),linear-gradient(180deg,var(--night),transparent 18%,transparent 76%,#0a0a12e6 94%,var(--night))}
@@ -127,7 +123,6 @@ h4{font-size:clamp(19px,1.65vw,32px);font-weight:600;color:var(--highlight)}
 #mochi{--highlight:#ffd6ad}
 .source{background:var(--highlight);gap:1.25em;font-size:clamp(15px,1.04vw,20px);height:clamp(48px,3.6vw,68px)}
 .source:hover{background:#fff}
-.release{gap:8px;font-size:clamp(15px,1.08vw,22px)}
 .project-nav{position:sticky;bottom:0;z-index:3;height:var(--dock);margin-top:calc(-1 * var(--dock));padding-inline:var(--edge);align-items:flex-start;gap:2.5vw;background:linear-gradient(transparent,var(--night) 92%);transition:opacity .25s,visibility .25s}
 .project-nav:not(.within){visibility:hidden;opacity:0}
 .project-nav a{position:relative;flex:1;border-top:2px solid #ffffff38;padding:14px 0 8px;color:#aaa9b9;font-size:clamp(14px,1.15vw,22px);font-weight:600;white-space:nowrap}
@@ -161,8 +156,7 @@ h4{font-size:clamp(19px,1.65vw,32px);font-weight:600;color:var(--highlight)}
 .contact{min-height:max(640px,100svh);--focus:33% 56%}
 .contact .actions{margin-top:2.35em;gap:1.7em}
 .contact .cta{gap:.7em}
-.contact .cta .icon:last-child{width:1em;height:1em;margin-left:.2em}
-#copy{font-size:clamp(14px,1vw,20px);padding:10px 0}
+.contact .cta .icon{width:1em;height:1em;transform:rotate(180deg)}
 footer{font-size:clamp(14px,1vw,21px);color:var(--dim)}
 footer a{gap:12px;padding:10px 0}
 footer .icon{transform:rotate(-90deg)}
@@ -190,7 +184,6 @@ dialog[open]{animation:appear .35s var(--ease)}
 }
 @media(max-width:1100px){
  :root{--edge:7vw;--gutter:4.8vw}
- .github{padding:0 14px}
  .project .copy{width:41vw}
  .project .actions{gap:1.1em}
  .reverse .copy{margin-left:56%}
@@ -222,9 +215,6 @@ dialog[open]{animation:appear .35s var(--ease)}
  .brand{gap:9px}
  .brand img{width:29px}
  .brand svg{width:50px}
- .github{width:38px;height:38px;justify-content:center;padding:0}
- .github .icon:first-child{width:19px;height:19px}
- .github span,.github .icon:last-child{display:none}
  .menu{height:42px;width:38px;display:grid;justify-content:center;align-content:center;gap:6px}
  .menu i{width:24px;height:2px;background:currentColor;transition:transform .3s var(--ease)}
  .menu[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}
@@ -295,7 +285,6 @@ dialog[open]{animation:appear .35s var(--ease)}
  .contact .art{aspect-ratio:1.38;--focus:9% 40%}
  .contact .actions{margin-top:24px;gap:14px}
  .contact .cta{padding-inline:16px;font-size:14px}
- #copy{font-size:13px}
  footer{font-size:12px;bottom:calc(20px + env(safe-area-inset-bottom))}
  footer a{gap:7px}
  footer .icon{width:16px}
@@ -330,7 +319,6 @@ dialog[open]{animation:appear .35s var(--ease)}
  .bio{font-size:13px}
  .toolsets button{padding:9px 15px}
  .project .actions{gap:14px}
- .release{font-size:13px}
  .contact .actions{gap:10px}
  .contact .cta{font-size:13px}
 }
@@ -345,7 +333,6 @@ dialog[open]{animation:appear .35s var(--ease)}
 }
 @media (min-width:741px) and (max-aspect-ratio:3/2){
  .hero{--focus:55% 12%}
- #nav{left:44%}
  .project p{max-width:33vw}
  .project .copy{margin-left:6vw}
  .project:after{background:linear-gradient(90deg,#0b0b15ed,transparent 70%),linear-gradient(var(--night),transparent 18%,transparent 75%,var(--night))}

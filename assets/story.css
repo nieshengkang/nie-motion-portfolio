@@ -23,9 +23,8 @@ img,svg{display:block}
 .bar .brand{font:italic 1000 30px/1 Space,sans-serif;letter-spacing:-.07em;gap:0}
 .brand img{transform:rotate(-9deg);margin-right:12px;border-radius:9px;box-shadow:0 3px #539a7a}
 .brand span{color:var(--mint)}
-.return{margin-left:27px;border-left:1px solid #ffffff47;padding-left:26px;color:#e0dfeb}
-.repo{margin-left:auto;padding:9px 17px;border:1px solid #ffffff42;border-radius:40px}
-.repo:hover{border-color:var(--accent)}
+.return{margin-left:auto;padding:9px 17px;border:1px solid #ffffff42;border-radius:40px;color:#e0dfeb}
+.return:hover{border-color:var(--accent)}
 a:hover,button:hover{color:var(--accent)}
 .hero{position:relative;overflow:clip;isolation:isolate}
 .hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -162,9 +161,8 @@ footer{min-height:100px;justify-content:space-between;color:var(--muted);font-si
  .bar{min-height:64px;font-size:13px}
  .bar .brand{font-size:22px}
  .brand img{width:25px;height:25px;margin-right:8px}
- .return{margin-left:14px;padding-left:14px}
+ .return{padding:7px 10px}
  .bar a:not(.brand){gap:4px}
- .repo{padding:7px 10px}
  .lead{gap:32px;padding-top:26px}
  .label{font-size:13px}
  h1{font-size:clamp(38px,10.4vw,58px)}

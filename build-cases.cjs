@@ -28,25 +28,25 @@ const meta = {
     brand:'LINKFLOW', title:'智慧物流中心数字孪生', kind:'三维可视化',
     cover:['night'],
     description:'一箱货从园区到收货站，要经过几次交接？在立体仓库里定位货架和层位，打开车厢剖面核对配载，再沿运输路线追到签收。',
-    repo:'linkflow-digital-twin', chapters:Object.values(siteViews).map(view=>view[1])
+    chapters:Object.values(siteViews).map(view=>view[1])
   },
   meeting: {
     brand:'Meeting Copilot', title:'小聆 · AI 会议助手', kind:'桌面应用',
     cover:['meeting','floating'],
     description:'开会时，小聆把发言和相关文档放在一起，方便当场核对。散会后，可以通过 MCP 查阅纪要，也能按模型核算这场会的预估费用。',
-    repo:'meeting-copilot', chapters:Object.values(meetingViews).map(view=>view[1])
+    chapters:Object.values(meetingViews).map(view=>view[1])
   },
   coding: {
     brand:'AI Coding Starter',title:'多智能体协作开发模板',kind:'开发工具',
     cover:['coding/design'],
     description:'用仓储盘点项目走一遍并行开发。不同 AI 分头处理扫码和复核，负责人能看到代码合到了哪里、设计稿有没有对应的实现。',
-    repo:'ai-coding-starter',chapters:['写完、合并、发布，差在哪一步？','让设计稿和实现对得上']
+    chapters:['写完、合并、发布，差在哪一步？','让设计稿和实现对得上']
   },
   mochi: {
     brand:'Mochi Fit Sleep',title:'煤球 · 运动与睡眠助手',kind:'Android · iOS · 微信小程序',
     cover:['mochi/app/ios-day-02','mochi/app/android-night-07'],
     description:'从登录、配对手环，到跑步时的心率曲线和睡前的雨声。切换 Android 和 iOS，对照同一页的日间与夜间设计，也可以看煤球的小程序原型。',
-    repo:'mochi-fit-sleep',chapters:['同一个家，两种光线','忙里偷闲，练上十分钟','睡前听雨，醒来记一笔','今天，给煤球戴点什么？']
+    chapters:['同一个家，两种光线','忙里偷闲，练上十分钟','睡前听雨，醒来记一笔','今天，给煤球戴点什么？']
   }
 };
 const ids = Object.keys(meta);
@@ -98,7 +98,7 @@ function exhibit(view,label,i,slides,header) {
   return `<section class="chapter exhibit" data-view="${key}" aria-labelledby="title-${i}">
     <div class="exhibit-head"><div>${header}</div>
       ${clip?`<button class="play-demo" aria-pressed="false"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg>${caption}实录</button>`:
-        '<p class="lab-note">开发预览 · 部分功能尚未在 Windows 下载版中开放</p>'}
+        '<p class="lab-note">开发预览 · 部分功能仍在测试中</p>'}
     </div>
     <div class="showcase">
       <div class="display">
@@ -163,7 +163,6 @@ function render(id,index) {
   if (id==='linkflow' && groups.join('|')!==Object.keys(siteViews).join('|')) throw new Error('Check LINKFLOW section order');
   if (id==='meeting' && groups.join('|')!==Object.keys(meetingViews).join('|')) throw new Error('Check meeting section order');
   const next=ids[(index+1)%ids.length];
-  const repo='https://github.com/nieshengkang/'+m.repo;
   const url='https://nieshengkang.cn/cases/'+id+'/';
   return `<!doctype html>
 <html lang="zh-CN">
@@ -179,7 +178,7 @@ function render(id,index) {
   <meta property="og:description" content="${m.description}">
   <meta property="og:image" content="https://nieshengkang.cn/assets/cases/${m.cover[0]}.webp">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/story.css?v=3">
+  <link rel="stylesheet" href="../../assets/story.css?v=4">
   <script defer src="../../assets/story.js?v=3"></script>
 </head>
 <body class="${id}">
@@ -187,7 +186,6 @@ function render(id,index) {
     <div class="wrap bar">
       <a class="brand" href="../../" aria-label="NIE 首页"><img src="../../assets/mark.svg" width="34" height="34" alt="">NIE<span>.</span></a>
       <a class="return" href="../../${id}" data-section="${id}">${icon('back')}返回作品</a>
-      <a class="repo" href="${repo}" target="_blank" rel="noopener">查看源码 ${icon()}</a>
     </div>
   </header>
   <main>
@@ -202,8 +200,7 @@ function render(id,index) {
             <button id="start">${mobile?'浏览 App 设计':'浏览 '+screens.length+' 个界面'}${icon('down')}</button>
             ${mobile?`<button data-jump="mini-1">小程序 ${screens.length} 屏 ${icon('right')}</button>`:''}
             ${id==='linkflow'?`<div class="jump-links"><button data-jump="racks">仓储货架 ${icon('down')}</button><button data-jump="vehicles">运输车辆 ${icon('down')}</button></div>`:''}
-            ${id==='meeting'?`<a href="${repo}/releases/latest" rel="noopener" target="_blank">Windows 版${icon()}</a>
-            <div class="jump-links">${Object.entries(meetingViews).slice(3,6).map(([label,[key]])=>`<button data-jump="${key}">${label} ${icon('down')}</button>`).join('')}</div>`:''}
+            ${id==='meeting'?`<div class="jump-links">${Object.entries(meetingViews).slice(3,6).map(([label,[key]])=>`<button data-jump="${key}">${label} ${icon('down')}</button>`).join('')}</div>`:''}
           </div>
         </div>
         <div class="cover">${m.cover.map((file,i)=>shot(mobile?{file,title:i?'Android 夜间添加手环':'iOS 日间选择登录方式'}:screens.find(s=>s.file===file),true)).join('\n')}</div>
