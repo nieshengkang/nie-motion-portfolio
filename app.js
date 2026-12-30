@@ -133,7 +133,7 @@
     const player = activePlayer;
     if (!player || player.finished) return;
     const video = player.videos[player.index];
-    if (document.hidden || album.open || paused) {
+    if (document.hidden || document.documentElement.hasAttribute('data-arrival') || album.open || paused) {
       video.pause();
       return;
     }
@@ -216,6 +216,7 @@
     selectMedia(activeArt,true);
   });
   document.addEventListener('visibilitychange',playCurrent);
+  document.addEventListener('nie:arrived',playCurrent);
 
   function current(links,id) {
     for (const a of links) {
@@ -241,6 +242,7 @@
       if (p.style.getPropertyValue('--hold') !== value) p.style.setProperty('--hold',value);
     });
     const focus = section.id === 'works' ? projects[ix] : section;
+    if (document.body.dataset.scene !== section.id) document.body.dataset.scene = section.id;
     selectMedia($('.art', focus));
   }
   function schedule() {
@@ -280,14 +282,20 @@
   history.scrollRestoration = 'manual';
   all('[data-section]').forEach(a => {
     const id = a.dataset.section;
-    a.href = pathFor(id);
+    const destination = pathFor(id) + (a.dataset.panel === 'resources' ?
+      (offline ? '&' : '?') + 'shelf=resources' : '');
+    a.href = destination;
     a.addEventListener('click',e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       if (!offline && route() !== id) {
         history.replaceState({top:scrollY},'');
-        history.pushState(null,'',pathFor(id));
-      } else if (!offline) history.replaceState(null,'',pathFor(id));
+        history.pushState(null,'',destination);
+      } else if (!offline) history.replaceState(null,'',destination);
+      if (id==='notes') {
+        const panel = a.dataset.panel === 'resources' ? 'resources' : 'notes';
+        $('#notes [data-shelf="'+panel+'"]').click();
+      }
       goTo(id,true);
       if (a.classList.contains('skip')) {
         const first = $('#works .cta');
@@ -331,6 +339,10 @@
   });
 
   const icons = {
+    MCP:'<g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="6" fill="none"><path d="M16 52 49 19c15-15 38 7 23 22L45 68M29 65l33-33c15-15 38 7 23 22L55 84l8 8M35 46l18-18"/></g>',
+    RAG:'<g stroke="currentColor" stroke-width="5" fill="none"><path d="M20 16h48l10 10v22M20 16v66h29M31 32h34M31 45h19M31 58h12"/><circle cx="65" cy="63" r="16"/><path d="m77 76 14 14"/></g>',
+    LangGraph:'<g stroke="currentColor" stroke-width="4.5" fill="none"><path d="M25 46 44 21m12 0 19 25M20 61l21 15M80 61 58 76M30 53h40"/><circle cx="50" cy="14" r="9"/><circle cx="19" cy="53" r="10"/><circle cx="81" cy="53" r="10"/><circle cx="50" cy="80" r="10"/></g>',
+    Dify:'<g stroke="currentColor" stroke-width="5" fill="none"><rect x="12" y="20" width="76" height="51" rx="23"/><path d="M26 70v14l17-13m-8-34v12m30-12v12M42 55q8 6 16 0"/></g>',
     React:$('.left .tech-icon').innerHTML,
     'Three.js':$('.right .tech-icon').innerHTML,
     Electron:'<g stroke="currentColor" fill="none" stroke-width="3"><ellipse cx="50" cy="50" rx="48" ry="18" transform="rotate(25 50 50)"/><ellipse cx="50" cy="50" rx="48" ry="18" transform="rotate(85 50 50)"/><ellipse cx="50" cy="50" rx="48" ry="18" transform="rotate(-35 50 50)"/></g><g fill="currentColor"><circle cx="50" cy="50" r="6"/><circle cx="93" cy="70" r="5"/><circle cx="46" cy="2" r="5"/><circle cx="10" cy="77" r="5"/></g>',
@@ -339,6 +351,14 @@
     "Docker":'<path transform="translate(2 2) scale(4)" fill="currentColor" d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/>',
     "Flutter":'<path transform="translate(2 2) scale(4)" fill="currentColor" d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/>',
     "Android 原生":'<path transform="translate(2 2) scale(4)" fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/>'
+  };
+  const useCases = {
+    React:'用 React 管理交互，让 Three.js 渲染物流园区。',
+    Electron:'小聆把实时会议、知识库和本地服务放进同一个桌面工作台。',
+    NestJS:'用 NestJS 组织接口，通过 Docker 统一运行环境。',
+    Flutter:'用 Flutter 组织跨平台界面，由原生层处理设备通信。',
+    MCP:'MCP 让客户端调用工具，RAG 让回答带上可核对的文档依据。',
+    LangGraph:'两种编排选项，分别适合代码控制的状态图与可视化工作流。'
   };
   all('.toolsets button').forEach(b => b.onclick = () => {
     selectButton(b);
@@ -349,6 +369,6 @@
       if (!reduced.matches) hand.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],
         {duration:420,delay:index*65,fill:'backwards',easing:'cubic-bezier(.2,.85,.24,1)'});
     });
-    $('#tech-info').textContent = pair.join(' 和 ');
+    $('#tech-info').textContent = useCases[pair[0]];
   });
 })();

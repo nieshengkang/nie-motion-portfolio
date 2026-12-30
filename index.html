@@ -15,17 +15,35 @@
   <meta property="og:image:alt" content="NIE 向你递出薄荷绿色的 N 键帽">
   <script>
     // Normalize directory-style links before the browser resolves the relative assets.
-    if (/^\/(about|works|stack|contact|linkflow|meeting|coding|mochi)\/$/.test(location.pathname))
+    if (/^\/(about|works|stack|workbench|lab|notes|contact|linkflow|meeting|coding|mochi)\/$/.test(location.pathname))
       history.replaceState(null, '', location.pathname.slice(0,-1) + location.search);
+    try {
+      if ((location.pathname==='/' || location.pathname.endsWith('/index.html')) &&
+          !location.hash && !location.search && !sessionStorage.getItem('nie:arrived') &&
+          !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        document.documentElement.dataset.arrival = '';
+        setTimeout(()=>document.documentElement.removeAttribute('data-arrival'),3500);
+      }
+    } catch {}
   </script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/caveat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
+  <script src="assets/mode.js?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="assets/mode.css?v=5">
+  <link rel="stylesheet" href="assets/studio.css?v=5">
+  <link rel="stylesheet" href="assets/bench.css?v=5">
+  <link rel="stylesheet" href="assets/lab.css?v=5">
+  <link rel="stylesheet" href="assets/journal.css?v=5">
   <script defer src="videos/manifest.js"></script>
-  <script defer src="app.js?v=4"></script>
+  <script defer src="assets/bench.js?v=5"></script>
+  <script defer src="assets/lab.js?v=5"></script>
+  <script defer src="assets/journal.js?v=5"></script>
+  <script defer src="assets/studio.js?v=5"></script>
+  <script defer src="app.js?v=5"></script>
 </head>
-<body>
+<body class="portfolio">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
@@ -46,9 +64,13 @@
       <a href="/about" data-section="about">关于我</a>
       <a href="/works" data-section="works">作品</a>
       <a href="/stack" data-section="stack">技术栈</a>
+      <a href="/workbench" data-section="workbench">工作台</a>
+      <a href="/lab" data-section="lab">AI 实验室</a>
+      <a href="/notes" data-section="notes">笔记</a>
     </nav>
     <div class="right-tools">
       <button hidden class="playback" aria-label="暂停视频" title="暂停视频"><span></span></button>
+      <button class="mode-toggle" aria-label="切换到日间模式"></button>
       <button class="menu" aria-label="打开导航" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
     </div>
   </header>
@@ -166,9 +188,17 @@
         <button aria-pressed="false" data-pair="Electron|FastAPI">桌面应用</button>
         <button aria-pressed="false" data-pair="NestJS|Docker">后端部署</button>
         <button aria-pressed="false" data-pair="Flutter|Android 原生">移动开发</button>
+        <button aria-pressed="false" data-pair="MCP|RAG">智能体</button>
+        <button aria-pressed="false" data-pair="LangGraph|Dify">编排选型</button>
       </div>
-      <p class="sr" aria-live="polite" id="tech-info"></p>
+      <div class="stack-more">
+        <p aria-live="polite" id="tech-info">用 React 管理交互，让 Three.js 渲染物流园区。</p>
+        <a href="/lab" data-section="lab">体验智能体选型 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
     </section>
+    <section class="hub chapter" id="workbench" aria-labelledby="bench-title"></section>
+    <section class="hub chapter" id="lab" aria-labelledby="lab-title"></section>
+    <section class="hub chapter" id="notes" aria-labelledby="notes-title"></section>
     <section class="contact chapter reverse" id="contact" aria-labelledby="contact-title">
       <div class="art" data-film="07"><img loading="lazy" src="assets/bye.webp" width="1672" height="941" alt="NIE 在离开前回头看向你"></div>
       <div class="copy">

@@ -60,10 +60,10 @@ function byteRange(header, size) {
 function publicPath(url) {
   let key;
   try { key = decodeURIComponent(url.split(/[?#]/, 1)[0]); } catch { return null; }
-  if (key === '/' || /^\/(about|works|stack|contact|linkflow|meeting|coding|mochi)\/?$/.test(key)) return 'index.html';
+  if (key === '/' || /^\/(about|works|stack|workbench|lab|notes|contact|linkflow|meeting|coding|mochi)\/?$/.test(key)) return 'index.html';
   if (/^\/cases\/(linkflow|meeting|coding|mochi)\/(index\.html)?$/.test(key))
     return key.slice(1).replace(/\/$/, '/index.html').split('/').join(path.sep);
-  if (key === '/assets/story.css' || key === '/assets/story.js') return key.slice(1);
+  if (/^\/assets\/(story|mode|studio|bench|lab|journal)\.(css|js)$/.test(key)) return key.slice(1);
   if (['/index.html', '/style.css', '/app.js'].includes(key)) return key.slice(1);
   if (!/^\/(assets|videos)\//.test(key) || /[\\:\x00-\x1f<>?"*|]/.test(key)) return null;
   const pieces = key.slice(1).split('/');
@@ -87,7 +87,7 @@ async function serve(req, res) {
     return res.end(head ? undefined : script);
   }
   const pathname = req.url.split('?',1)[0];
-  if (/^\/(about|works|stack|contact|linkflow|meeting|coding|mochi)\/$/.test(pathname))
+  if (/^\/(about|works|stack|workbench|lab|notes|contact|linkflow|meeting|coding|mochi)\/$/.test(pathname))
     return finish(301, { Location: pathname.slice(0,-1) + req.url.slice(pathname.length) });
   if (/^\/cases\/(linkflow|meeting|coding|mochi)$/.test(pathname))
     return finish(301, { Location: pathname + '/' + req.url.slice(pathname.length) });
