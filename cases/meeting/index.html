@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b0b13">
   <title>Meeting Copilot · 小聆 · AI 会议助手 | NIE.</title>
-  <meta name="description" content="会议里有人问，接口超过 200 毫秒该怎么办？小聆一边记录发言，一边从旧版需求里找到依据，让你当场就能核对。">
+  <meta name="description" content="开会时，小聆把发言和相关文档放在一起，方便当场核对。散会后，可以通过 MCP 查阅纪要，也能按模型核算这场会的预估费用。">
   <link rel="canonical" href="https://nieshengkang.cn/cases/meeting/">
   <meta property="og:url" content="https://nieshengkang.cn/cases/meeting/">
   <meta property="og:title" content="Meeting Copilot · 小聆 · AI 会议助手">
-  <meta property="og:description" content="会议里有人问，接口超过 200 毫秒该怎么办？小聆一边记录发言，一边从旧版需求里找到依据，让你当场就能核对。">
+  <meta property="og:description" content="开会时，小聆把发言和相关文档放在一起，方便当场核对。散会后，可以通过 MCP 查阅纪要，也能按模型核算这场会的预估费用。">
   <meta property="og:image" content="https://nieshengkang.cn/assets/cases/meeting.webp">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/story.css">
-  <script defer src="../../assets/story.js"></script>
+  <link rel="stylesheet" href="../../assets/story.css?v=3">
+  <script defer src="../../assets/story.js?v=3"></script>
 </head>
 <body class="meeting">
   <header>
@@ -30,10 +30,11 @@
           <div class="label"><b>02 / 04</b><i></i>桌面应用</div>
           <h1>Meeting Copilot</h1>
           <p class="subtitle">小聆 · AI 会议助手</p>
-          <p class="summary">会议里有人问，接口超过 200 毫秒该怎么办？小聆一边记录发言，一边从旧版需求里找到依据，让你当场就能核对。</p>
+          <p class="summary">开会时，小聆把发言和相关文档放在一起，方便当场核对。散会后，可以通过 MCP 查阅纪要，也能按模型核算这场会的预估费用。</p>
           <div class="actions">
-            <button id="start">浏览 9 个界面<svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            <button id="start">浏览 34 个界面<svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
             <a href="https://github.com/nieshengkang/meeting-copilot/releases/latest" rel="noopener" target="_blank">Windows 版<svg class="symbol out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <div class="jump-links"><button data-jump="cloud">云端配置 <svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button data-jump="mcp">MCP 接入 <svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button data-jump="costs">费用统计 <svg class="symbol down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
           </div>
         </div>
         <div class="cover"><a class="shot" href="../../assets/cases/meeting.webp" target="_blank" rel="noopener" aria-label="查看实时会议原图（新标签页）">
@@ -45,85 +46,269 @@
     <nav aria-label="案例章节"><div class="wrap anchors">
       <a class="mini" aria-label="返回作品" href="../../meeting" data-section="meeting"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>Meeting Copilot</span></a>
       <button aria-controls="title-0" aria-current="location"><small>01</small>会前准备</button>
-<button aria-controls="title-1" ><small>02</small>会议与复盘</button>
-<button aria-controls="title-2" ><small>03</small>快捷操作</button>
+<button aria-controls="title-1" ><small>02</small>实时会议</button>
+<button aria-controls="title-2" ><small>03</small>会后复盘</button>
+<button aria-controls="title-3" ><small>04</small>云端配置</button>
+<button aria-controls="title-4" ><small>05</small>MCP 接入</button>
+<button aria-controls="title-5" ><small>06</small>费用统计</button>
+<button aria-controls="title-6" ><small>07</small>评审助手</button>
+<button aria-controls="title-7" ><small>08</small>常用工具</button>
     </div><div class="progress"></div></nav>
     <div class="wrap chapters">
-      <section aria-labelledby="title-0" class="chapter walkthrough"><div class="notes"><div class="label"><b>01</b><i></i>会前准备</div>
-    <h2 id="title-0">把这次评审的资料备好</h2>
+      <section aria-labelledby="title-0" class="chapter walkthrough" data-view="prepare"><div class="notes"><div class="label"><b>01</b><i></i>会前准备</div>
+    <h2 id="title-0">开会前，先试音、选资料</h2>
         <div class="choices" role="group" aria-label="会前准备界面">
         <button aria-pressed="true" aria-controls="panel-0-0">
-          <img src="../../assets/cases/meeting/welcome.webp" alt="" loading="lazy">
+          <span class="preview"><img src="../../assets/thumbs/meeting/welcome.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
           <span><strong>首次启动</strong><span class="desc">欢迎页列出模型配置、项目文档导入和系统声音检查三个入口。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
 <button aria-pressed="false" aria-controls="panel-0-1">
-          <img src="../../assets/cases/library.webp" alt="" loading="lazy">
-          <span><strong>项目知识库</strong><span class="desc">导入需求文档和表格后，可按文件启用检索，并在右侧预览原文。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <span class="preview"><img src="../../assets/thumbs/meeting/audio.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>系统声音与麦克风</strong><span class="desc">分别选择扬声器回采和麦克风输入，检查音量，决定是否区分自己与其他人的发言。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
 <button aria-pressed="false" aria-controls="panel-0-2">
-          <img src="../../assets/cases/meeting/privacy.webp" alt="" loading="lazy">
+          <span class="preview"><img src="../../assets/thumbs/library.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>项目知识库</strong><span class="desc">导入需求文档和表格后，可按文件启用检索，并在右侧预览原文。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-0-3">
+          <span class="preview"><img src="../../assets/thumbs/meeting/privacy.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
           <span><strong>确认转写范围</strong><span class="desc">导览提醒用户先征得参会人同意，再核对系统声音、麦克风开关和数据去向。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
       <div class="display">
         <div class="frames"><figure id="panel-0-0" ><a class="shot" href="../../assets/cases/meeting/welcome.webp" target="_blank" rel="noopener" aria-label="查看首次启动原图（新标签页）">
-    <img src="../../assets/cases/meeting/welcome.webp" alt="首次启动" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
-<figure id="panel-0-1" hidden><a class="shot" href="../../assets/cases/library.webp" target="_blank" rel="noopener" aria-label="查看项目知识库原图（新标签页）">
-    <img src="../../assets/cases/library.webp" alt="项目知识库" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
-<figure id="panel-0-2" hidden><a class="shot" href="../../assets/cases/meeting/privacy.webp" target="_blank" rel="noopener" aria-label="查看确认转写范围原图（新标签页）">
-    <img src="../../assets/cases/meeting/privacy.webp" alt="确认转写范围" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+    <img src="../../assets/cases/meeting/welcome.webp" alt="首次启动" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-0-1" hidden><a class="shot" href="../../assets/cases/meeting/audio.webp" target="_blank" rel="noopener" aria-label="查看系统声音与麦克风原图（新标签页）">
+    <img src="../../assets/cases/meeting/audio.webp" alt="系统声音与麦克风" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-0-2" hidden><a class="shot" href="../../assets/cases/library.webp" target="_blank" rel="noopener" aria-label="查看项目知识库原图（新标签页）">
+    <img src="../../assets/cases/library.webp" alt="项目知识库" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-0-3" hidden><a class="shot" href="../../assets/cases/meeting/privacy.webp" target="_blank" rel="noopener" aria-label="查看确认转写范围原图（新标签页）">
+    <img src="../../assets/cases/meeting/privacy.webp" alt="确认转写范围" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
         <div class="caption">
-          <span aria-live="polite"><b>01</b> / 03　<em>首次启动</em></span>
+          <span aria-live="polite"><b>01</b> / 04　<em>首次启动</em></span>
           <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div></section>
-<section aria-labelledby="title-1" class="chapter walkthrough"><div class="notes"><div class="label"><b>02</b><i></i>会议与复盘</div>
-    <h2 id="title-1">从一句发言到一条待办</h2>
-        <div class="choices" role="group" aria-label="会议与复盘界面">
+<section aria-labelledby="title-1" class="chapter walkthrough" data-view="live"><div class="notes"><div class="label"><b>02</b><i></i>实时会议</div>
+    <h2 id="title-1">听到疑问，随时核对原文</h2>
+        <div class="choices" role="group" aria-label="实时会议界面">
         <button aria-pressed="true" aria-controls="panel-1-0">
-          <img src="../../assets/cases/meeting.webp" alt="" loading="lazy">
+          <span class="preview"><img src="../../assets/thumbs/meeting.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
           <span><strong>实时会议</strong><span class="desc">工作台把分角色转写、发言解释和随时追问并排放在同一屏。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
 <button aria-pressed="false" aria-controls="panel-1-1">
-          <img src="../../assets/cases/meeting/source.webp" alt="" loading="lazy">
+          <span class="preview"><img src="../../assets/thumbs/meeting/source.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
           <span><strong>核对需求原文</strong><span class="desc">导览展示如何点开解释卡片中的引用，对照旧版文档里的超时处理条款。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
 <button aria-pressed="false" aria-controls="panel-1-2">
-          <img src="../../assets/cases/floating.webp" alt="" loading="lazy">
+          <span class="preview"><img src="../../assets/thumbs/floating.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
           <span><strong>桌面悬浮窗</strong><span class="desc">在小窗里切换发言解释和实时转写，也可以直接点选建议问题继续追问。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
 <button aria-pressed="false" aria-controls="panel-1-3">
-          <img src="../../assets/cases/minutes.webp" alt="" loading="lazy">
-          <span><strong>会后纪要</strong><span class="desc">从历史会议中查看结论、需求变更和待办事项，再将纪要导出为 Markdown。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <span class="preview"><img src="../../assets/thumbs/meeting/segments.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>解释与分段</strong><span class="desc">设置发言停顿多久算作一段，选择自动解释或手动触发，再按需要调整回答的详略。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
       <div class="display">
         <div class="frames"><figure id="panel-1-0" ><a class="shot" href="../../assets/cases/meeting.webp" target="_blank" rel="noopener" aria-label="查看实时会议原图（新标签页）">
-    <img src="../../assets/cases/meeting.webp" alt="实时会议" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+    <img src="../../assets/cases/meeting.webp" alt="实时会议" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
 <figure id="panel-1-1" hidden><a class="shot" href="../../assets/cases/meeting/source.webp" target="_blank" rel="noopener" aria-label="查看核对需求原文原图（新标签页）">
-    <img src="../../assets/cases/meeting/source.webp" alt="核对需求原文" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+    <img src="../../assets/cases/meeting/source.webp" alt="核对需求原文" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
 <figure id="panel-1-2" hidden><a class="shot" href="../../assets/cases/floating.webp" target="_blank" rel="noopener" aria-label="查看桌面悬浮窗原图（新标签页）">
-    <img src="../../assets/cases/floating.webp" alt="桌面悬浮窗" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
-<figure id="panel-1-3" hidden><a class="shot" href="../../assets/cases/minutes.webp" target="_blank" rel="noopener" aria-label="查看会后纪要原图（新标签页）">
-    <img src="../../assets/cases/minutes.webp" alt="会后纪要" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+    <img src="../../assets/cases/floating.webp" alt="桌面悬浮窗" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-1-3" hidden><a class="shot" href="../../assets/cases/meeting/segments.webp" target="_blank" rel="noopener" aria-label="查看解释与分段原图（新标签页）">
+    <img src="../../assets/cases/meeting/segments.webp" alt="解释与分段" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
         <div class="caption">
           <span aria-live="polite"><b>01</b> / 04　<em>实时会议</em></span>
           <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div></section>
-<section aria-labelledby="title-2" class="chapter walkthrough"><div class="notes"><div class="label"><b>03</b><i></i>快捷操作</div>
-    <h2 id="title-2">双手留在键盘上</h2>
-        <div class="choices" role="group" aria-label="快捷操作界面">
+<section aria-labelledby="title-2" class="chapter walkthrough" data-view="recap"><div class="notes"><div class="label"><b>03</b><i></i>会后复盘</div>
+    <h2 id="title-2">从一句发言到一条待办</h2>
+        <div class="choices" role="group" aria-label="会后复盘界面">
         <button aria-pressed="true" aria-controls="panel-2-0">
-          <img src="../../assets/cases/meeting/commands.webp" alt="" loading="lazy">
-          <span><strong>快捷命令</strong><span class="desc">按 Ctrl + K 搜索页面名称，快速跳到知识库或切换界面主题。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <span class="preview"><img src="../../assets/thumbs/minutes.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>会后纪要</strong><span class="desc">从历史会议中查看结论、需求变更和待办事项，再将纪要导出为 Markdown。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
 <button aria-pressed="false" aria-controls="panel-2-1">
-          <img src="../../assets/cases/meeting/shortcuts.webp" alt="" loading="lazy">
+          <span class="preview"><img src="../../assets/thumbs/meeting/cards.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>回看解释卡片</strong><span class="desc">按发言时间回看 AI 当时给出的解释，核对每条建议的上下文。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-2-2">
+          <span class="preview"><img src="../../assets/thumbs/meeting/archive.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>找回历史追问</strong><span class="desc">在会话记录里重读当时的问题和回答，对照引用的需求文档。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-2-3">
+          <span class="preview"><img src="../../assets/thumbs/meeting/tasks.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>提取待办</strong><span class="desc">纪要里的任务可以单独整理。在待办页手动添加一条，或从会议转写中提取行动项。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="frames"><figure id="panel-2-0" ><a class="shot" href="../../assets/cases/minutes.webp" target="_blank" rel="noopener" aria-label="查看会后纪要原图（新标签页）">
+    <img src="../../assets/cases/minutes.webp" alt="会后纪要" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-1" hidden><a class="shot" href="../../assets/cases/meeting/cards.webp" target="_blank" rel="noopener" aria-label="查看回看解释卡片原图（新标签页）">
+    <img src="../../assets/cases/meeting/cards.webp" alt="回看解释卡片" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-2" hidden><a class="shot" href="../../assets/cases/meeting/archive.webp" target="_blank" rel="noopener" aria-label="查看找回历史追问原图（新标签页）">
+    <img src="../../assets/cases/meeting/archive.webp" alt="找回历史追问" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-2-3" hidden><a class="shot" href="../../assets/cases/meeting/tasks.webp" target="_blank" rel="noopener" aria-label="查看提取待办原图（新标签页）">
+    <img src="../../assets/cases/meeting/tasks.webp" alt="提取待办" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+        <div class="caption">
+          <span aria-live="polite"><b>01</b> / 04　<em>会后纪要</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div></section>
+<section aria-labelledby="title-3" class="chapter walkthrough" data-view="cloud"><div class="notes"><div class="label"><b>04</b><i></i>云端配置</div>
+    <h2 id="title-3">哪些数据会发给模型？</h2>
+        <div class="choices" role="group" aria-label="云端配置界面">
+        <button aria-pressed="true" aria-controls="panel-3-0">
+          <span class="preview"><img src="../../assets/thumbs/meeting/providers.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>模型与服务商</strong><span class="desc">语音识别、实时解释和知识库向量化可以分别选用模型，配置好凭据后逐项测试连接。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-3-1">
+          <span class="preview"><img src="../../assets/thumbs/meeting/data-scope.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>数据发送范围</strong><span class="desc">开启云端服务前，逐项查看音频、文档片段和提问内容会发往哪个服务商。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-3-2">
+          <span class="preview"><img src="../../assets/thumbs/meeting/network.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>网络与代理</strong><span class="desc">选择直连或系统代理，填写直连例外，再检查语音识别和模型服务能否连通。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="frames"><figure id="panel-3-0" ><a class="shot" href="../../assets/cases/meeting/providers.webp" target="_blank" rel="noopener" aria-label="查看模型与服务商原图（新标签页）">
+    <img src="../../assets/cases/meeting/providers.webp" alt="模型与服务商" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-3-1" hidden><a class="shot" href="../../assets/cases/meeting/data-scope.webp" target="_blank" rel="noopener" aria-label="查看数据发送范围原图（新标签页）">
+    <img src="../../assets/cases/meeting/data-scope.webp" alt="数据发送范围" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-3-2" hidden><a class="shot" href="../../assets/cases/meeting/network.webp" target="_blank" rel="noopener" aria-label="查看网络与代理原图（新标签页）">
+    <img src="../../assets/cases/meeting/network.webp" alt="网络与代理" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+        <div class="caption">
+          <span aria-live="polite"><b>01</b> / 03　<em>模型与服务商</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div></section>
+<section aria-labelledby="title-4" class="chapter walkthrough" data-view="mcp"><div class="notes"><div class="label"><b>05</b><i></i>MCP 接入</div>
+    <h2 id="title-4">让 AI 客户端查阅会议</h2>
+        <div class="choices" role="group" aria-label="MCP 接入界面">
+        <button aria-pressed="true" aria-controls="panel-4-0">
+          <span class="preview"><img src="../../assets/thumbs/meeting/mcp-tools.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>8 个只读工具</strong><span class="desc">让 AI 客户端列出会议、读取纪要、检索转写和知识库，也能查询术语和本机用量。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-4-1">
+          <span class="preview"><img src="../../assets/thumbs/meeting/mcp-config.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>客户端配置</strong><span class="desc">选择 Claude Desktop、Cursor 或 DeepSeek Harness，查看对应的本机启动命令与配置片段。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-4-2">
+          <span class="preview"><img src="../../assets/thumbs/meeting/mcp-topology.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>本机自检</strong><span class="desc">沿着客户端、MCP 服务和本地只读数据库逐步检查连接。画面展示的是自检前的状态。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="frames"><figure id="panel-4-0" ><a class="shot" href="../../assets/cases/meeting/mcp-tools.webp" target="_blank" rel="noopener" aria-label="查看8 个只读工具原图（新标签页）">
+    <img src="../../assets/cases/meeting/mcp-tools.webp" alt="8 个只读工具" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-1" hidden><a class="shot" href="../../assets/cases/meeting/mcp-config.webp" target="_blank" rel="noopener" aria-label="查看客户端配置原图（新标签页）">
+    <img src="../../assets/cases/meeting/mcp-config.webp" alt="客户端配置" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-4-2" hidden><a class="shot" href="../../assets/cases/meeting/mcp-topology.webp" target="_blank" rel="noopener" aria-label="查看本机自检原图（新标签页）">
+    <img src="../../assets/cases/meeting/mcp-topology.webp" alt="本机自检" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+        <div class="caption">
+          <span aria-live="polite"><b>01</b> / 03　<em>8 个只读工具</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div></section>
+<section aria-labelledby="title-5" class="chapter walkthrough" data-view="costs"><div class="notes"><div class="label"><b>06</b><i></i>费用统计</div>
+    <h2 id="title-5">一场会议花了多少钱？</h2>
+        <div class="choices" role="group" aria-label="费用统计界面">
+        <button aria-pressed="true" aria-controls="panel-5-0">
+          <span class="preview"><img src="../../assets/thumbs/meeting/usage.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>用量与费用趋势</strong><span class="desc">对照本场和最近 30 天的预估费用，查看每日趋势和语音识别、大模型、向量服务的占比。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-5-1">
+          <span class="preview"><img src="../../assets/thumbs/meeting/usage-details.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>按服务商拆分</strong><span class="desc">展开明细，核对每个模型的识别时长、输入输出 Token 和预估费用。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-5-2">
+          <span class="preview"><img src="../../assets/thumbs/meeting/usage-prices.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>参考单价与计费</strong><span class="desc">语音按时长计费，模型按 Token 计费。这里展示的是本机估算，实际费用以服务商账单为准。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="frames"><figure id="panel-5-0" ><a class="shot" href="../../assets/cases/meeting/usage.webp" target="_blank" rel="noopener" aria-label="查看用量与费用趋势原图（新标签页）">
+    <img src="../../assets/cases/meeting/usage.webp" alt="用量与费用趋势" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-5-1" hidden><a class="shot" href="../../assets/cases/meeting/usage-details.webp" target="_blank" rel="noopener" aria-label="查看按服务商拆分原图（新标签页）">
+    <img src="../../assets/cases/meeting/usage-details.webp" alt="按服务商拆分" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-5-2" hidden><a class="shot" href="../../assets/cases/meeting/usage-prices.webp" target="_blank" rel="noopener" aria-label="查看参考单价与计费原图（新标签页）">
+    <img src="../../assets/cases/meeting/usage-prices.webp" alt="参考单价与计费" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+        <div class="caption">
+          <span aria-live="polite"><b>01</b> / 03　<em>用量与费用趋势</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div></section>
+<section class="chapter exhibit" data-view="review" aria-labelledby="title-6">
+    <div class="exhibit-head"><div><div class="label"><b>07</b><i></i>评审助手</div>
+    <h2 id="title-6">改了关单时间，哪些地方要跟着变？</h2></div>
+      <p class="lab-note">开发预览 · 部分功能尚未在 Windows 下载版中开放</p>
+    </div>
+    <div class="showcase">
+      <div class="display">
+        <div class="frames">
+          <figure id="panel-6-0" ><a class="shot" href="../../assets/cases/meeting/watch.webp" target="_blank" rel="noopener" aria-label="查看本场关注原图（新标签页）">
+    <img src="../../assets/cases/meeting/watch.webp" alt="本场关注" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-1" hidden><a class="shot" href="../../assets/cases/meeting/audit.webp" target="_blank" rel="noopener" aria-label="查看三方核查原图（新标签页）">
+    <img src="../../assets/cases/meeting/audit.webp" alt="三方核查" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-2" hidden><a class="shot" href="../../assets/cases/meeting/evidence.webp" target="_blank" rel="noopener" aria-label="查看原文定位原图（新标签页）">
+    <img src="../../assets/cases/meeting/evidence.webp" alt="原文定位" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-3" hidden><a class="shot" href="../../assets/cases/meeting/counter.webp" target="_blank" rel="noopener" aria-label="查看反例推演原图（新标签页）">
+    <img src="../../assets/cases/meeting/counter.webp" alt="反例推演" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-4" hidden><a class="shot" href="../../assets/cases/meeting/recheck.webp" target="_blank" rel="noopener" aria-label="查看换稿复核原图（新标签页）">
+    <img src="../../assets/cases/meeting/recheck.webp" alt="换稿复核" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-5" hidden><a class="shot" href="../../assets/cases/meeting/lineage.webp" target="_blank" rel="noopener" aria-label="查看跨会追踪原图（新标签页）">
+    <img src="../../assets/cases/meeting/lineage.webp" alt="跨会追踪" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-6" hidden><a class="shot" href="../../assets/cases/meeting/coach.webp" target="_blank" rel="noopener" aria-label="查看业务复习原图（新标签页）">
+    <img src="../../assets/cases/meeting/coach.webp" alt="业务复习" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-7" hidden><a class="shot" href="../../assets/cases/meeting/checks.webp" target="_blank" rel="noopener" aria-label="查看验收用例原图（新标签页）">
+    <img src="../../assets/cases/meeting/checks.webp" alt="验收用例" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-6-8" hidden><a class="shot" href="../../assets/cases/meeting/impact.webp" target="_blank" rel="noopener" aria-label="查看研发影响原图（新标签页）">
+    <img src="../../assets/cases/meeting/impact.webp" alt="研发影响" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+        </div>
+        <div class="caption" aria-live="polite">
+          <span><b>01</b> / 09　<em>本场关注</em></span>
+          <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <p class="explain">把会前想问的问题带进会议。讨论到关单时间时，按发言人和时间查看回答。</p>
+      </div>
+      <div class="tiles" role="group" aria-label="评审助手界面">
+        <button aria-pressed="true" data-text="把会前想问的问题带进会议。讨论到关单时间时，按发言人和时间查看回答。" aria-controls="panel-6-0">
+          <span class="preview"><img src="../../assets/thumbs/meeting/watch.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span><strong>本场关注</strong></button>
+<button aria-pressed="false" data-text="对照旧版需求、会议原话和修订稿，找出还没写进新稿的支付回调重试方案。" aria-controls="panel-6-1">
+          <span class="preview"><img src="../../assets/thumbs/meeting/audit.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span><strong>三方核查</strong></button>
+<button aria-pressed="false" data-text="打开时间戳对应的原话，核实大家说的 15 分钟究竟适用于哪些订单。" aria-controls="panel-6-2">
+          <span class="preview"><img src="../../assets/thumbs/meeting/evidence.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span><strong>原文定位</strong></button>
+<button aria-pressed="false" data-text="一笔普通订单在第 18 分钟仍未付款。把它代入两种规则，看看会保留还是关闭。" aria-controls="panel-6-3">
+          <span class="preview"><img src="../../assets/thumbs/meeting/counter.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span><strong>反例推演</strong></button>
+<button aria-pressed="false" data-text="换成新版需求再检查一次，把已经改对的条件和还需确认的规则分开。" aria-controls="panel-6-4">
+          <span class="preview"><img src="../../assets/thumbs/meeting/recheck.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span><strong>换稿复核</strong></button>
+<button aria-pressed="false" data-text="沿着三场评审的原话，追踪“所有订单改为 15 分钟”如何撤回，最终只在本次秒杀中生效。" aria-controls="panel-6-5">
+          <span class="preview"><img src="../../assets/thumbs/meeting/lineage.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span><strong>跨会追踪</strong></button>
+<button aria-pressed="false" data-text="支付回调还没到，能直接关单吗？答题后回看收藏的会议原话，核对处理顺序。" aria-controls="panel-6-6">
+          <span class="preview"><img src="../../assets/thumbs/meeting/coach.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span><strong>业务复习</strong></button>
+<button aria-pressed="false" data-text="从 5 个验收用例里筛出秒杀订单，核对第 15 分钟的触发条件、操作、预期结果和出处。" aria-controls="panel-6-7">
+          <span class="preview"><img src="../../assets/thumbs/meeting/checks.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span><strong>验收用例</strong></button>
+<button aria-pressed="false" data-text="把关单期限、支付复查和库存释放分开，逐项列出规则依据与上线前还要验证的问题。" aria-controls="panel-6-8">
+          <span class="preview"><img src="../../assets/thumbs/meeting/impact.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span><strong>研发影响</strong></button>
+      </div>
+    </div>
+  </section>
+<section aria-labelledby="title-7" class="chapter walkthrough" data-view="tools"><div class="notes"><div class="label"><b>08</b><i></i>常用工具</div>
+    <h2 id="title-7">查术语、找资料、用快捷键</h2>
+        <div class="choices" role="group" aria-label="常用工具界面">
+        <button aria-pressed="true" aria-controls="panel-7-0">
+          <span class="preview"><img src="../../assets/thumbs/meeting/terms.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>术语表</strong><span class="desc">给业务简称补充解释和别名，方便开会时快速查证。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-7-1">
+          <span class="preview"><img src="../../assets/thumbs/meeting/search.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>检索测试</strong><span class="desc">输入关键词，查看哪些文件和段落会被检索到，再决定是否补充资料。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-7-2">
+          <span class="preview"><img src="../../assets/thumbs/meeting/commands.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
+          <span><strong>快捷命令</strong><span class="desc">按 Ctrl + K 搜索页面名称，快速跳到知识库或切换界面主题。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="panel-7-3">
+          <span class="preview"><img src="../../assets/thumbs/meeting/shortcuts.webp" width="288" height="180" loading="lazy" decoding="async" alt=""></span>
           <span><strong>键盘操作</strong><span class="desc">帮助中心列出暂停记录、立即解释和呼出悬浮窗等操作的按键组合。</span></span><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
       <div class="display">
-        <div class="frames"><figure id="panel-2-0" ><a class="shot" href="../../assets/cases/meeting/commands.webp" target="_blank" rel="noopener" aria-label="查看快捷命令原图（新标签页）">
-    <img src="../../assets/cases/meeting/commands.webp" alt="快捷命令" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
-<figure id="panel-2-1" hidden><a class="shot" href="../../assets/cases/meeting/shortcuts.webp" target="_blank" rel="noopener" aria-label="查看键盘操作原图（新标签页）">
-    <img src="../../assets/cases/meeting/shortcuts.webp" alt="键盘操作" loading="lazy"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
+        <div class="frames"><figure id="panel-7-0" ><a class="shot" href="../../assets/cases/meeting/terms.webp" target="_blank" rel="noopener" aria-label="查看术语表原图（新标签页）">
+    <img src="../../assets/cases/meeting/terms.webp" alt="术语表" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-7-1" hidden><a class="shot" href="../../assets/cases/meeting/search.webp" target="_blank" rel="noopener" aria-label="查看检索测试原图（新标签页）">
+    <img src="../../assets/cases/meeting/search.webp" alt="检索测试" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-7-2" hidden><a class="shot" href="../../assets/cases/meeting/commands.webp" target="_blank" rel="noopener" aria-label="查看快捷命令原图（新标签页）">
+    <img src="../../assets/cases/meeting/commands.webp" alt="快捷命令" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure>
+<figure id="panel-7-3" hidden><a class="shot" href="../../assets/cases/meeting/shortcuts.webp" target="_blank" rel="noopener" aria-label="查看键盘操作原图（新标签页）">
+    <img src="../../assets/cases/meeting/shortcuts.webp" alt="键盘操作" loading="lazy" decoding="async"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></figure></div>
         <div class="caption">
-          <span aria-live="polite"><b>01</b> / 02　<em>快捷命令</em></span>
+          <span aria-live="polite"><b>01</b> / 04　<em>术语表</em></span>
           <button aria-label="上一张"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="下一张"><svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div></section>

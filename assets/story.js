@@ -7,6 +7,68 @@
   const nav = document.querySelector('nav');
   const progress = document.querySelector('.progress');
   const narrow = matchMedia('(max-width:850px)');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+
+  // Keep gallery geometry stable while the selected screenshot decodes.
+  function prepareImage(img) {
+    const card = img.parentElement;
+    card.classList.remove('failed');
+    card.classList.add('pending');
+    card.setAttribute('aria-busy','true');
+    const source = img.src;
+    function finish(ok) {
+      if (img.src !== source || !img.complete || !card.classList.contains('pending')) return;
+      card.classList.toggle('failed',!ok);
+      card.classList.remove('pending');
+      card.removeAttribute('aria-busy');
+      if (ok && img.animate && !reduced.matches && card.classList.contains('near')) {
+        img.animate([{opacity:.32},{opacity:1}],{duration:300,easing:'ease-out'});
+      }
+      if (card.matches('.shot')) {
+        card.setAttribute('aria-label',ok?'查看'+img.alt+'原图（新标签页）':'重新加载'+img.alt);
+      }
+    }
+    img.onerror = () => finish(false);
+    img.onload = () => {
+      if (!img.decode) return finish(true);
+      img.decode().then(()=>finish(true),()=>finish(img.naturalWidth>0));
+    };
+    if (img.complete) finish(img.naturalWidth>0);
+  }
+  const media = all('.shot img,.preview img');
+  media.forEach(prepareImage);
+  all('.frames .shot').forEach(link => {
+    const preview = document.querySelector(`[aria-controls="${link.parentElement.id}"] img`);
+    link.style.setProperty('--poster',`url("${preview.src}")`);
+  });
+  document.addEventListener('click',event => {
+    const link = event.target.closest('.shot.failed');
+    if (!link) return;
+    event.preventDefault();
+    const img = link.querySelector('img');
+    img.src = link.href;
+    prepareImage(img);
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observeMedia = new IntersectionObserver(entries => {
+      for (const {target,isIntersecting} of entries) target.classList.toggle('near',isIntersecting);
+    },{rootMargin:'100px'});
+    media.forEach(img=>observeMedia.observe(img.parentElement));
+    const arrive = new IntersectionObserver(entries => {
+      let order = 0;
+      for (const {target,isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        arrive.unobserve(target);
+        if (reduced.matches || !target.animate) continue;
+        target.animate([
+          {opacity:.12,transform:'translateY(12px)'},
+          {opacity:1,transform:'translateY(0)'}
+        ],{duration:400,delay:Math.min(order++,4)*45,easing:'cubic-bezier(.18,.72,.24,1)',fill:'backwards'});
+      }
+    });
+    all('.choices button,.tiles button,.phone-grid figure').forEach(card=>arrive.observe(card));
+  }
 
   if (location.protocol === 'file:') {
     all('[data-section]').forEach(a => a.href = '../../index.html?section=' + a.dataset.section);
@@ -20,6 +82,12 @@
   const themes = all('[data-theme]');
   let platform = 'android', theme = 'day';
   const requested = sections.find(s => s.dataset.view === params.get('view'));
+  function prioritize(section) {
+    const img = section.querySelector('.frames figure:not([hidden]) img');
+    if (!img || img.complete) return;
+    img.fetchPriority = 'high';
+    img.loading = 'eager';
+  }
   function remember(section) {
     if (!section?.dataset.view || location.protocol === 'file:') return;
     const url = new URL(location.href);
@@ -33,6 +101,7 @@
   }
   function visit(section, behavior='auto') {
     remember(section);
+    prioritize(section);
     section.scrollIntoView({block:'start',behavior});
   }
   function changeDevice(system,mode) {
@@ -53,7 +122,10 @@
         const file = `../../assets/cases/mochi/app/${system}-${mode}-${figure.dataset.screen}.webp`;
         const img = figure.querySelector('img');
         const title = label + ' · ' + figure.querySelector('strong').textContent;
-        if (img.getAttribute('src')!==file) img.src = file;
+        if (img.getAttribute('src')!==file) {
+          img.src = file;
+          prepareImage(img);
+        }
         img.alt = title;
         const link = figure.querySelector('a');
         link.href = file;
@@ -109,6 +181,7 @@
   addEventListener('resize',schedule);
   addEventListener('pageshow',schedule);
   if (requested) {
+    prioritize(requested);
     const restore = () => requested.scrollIntoView({block:'start',behavior:'instant'});
     restore();
     document.fonts.ready.then(restore);
@@ -154,12 +227,13 @@
         counter.hidden = false;
         demo.setAttribute('aria-pressed','false');
         demo.lastChild.textContent = demo.dataset.label;
-        note.textContent = choices[current].dataset.text;
       }
+      if (note) note.textContent = choices[current].dataset.text;
       slides.forEach((figure,n) => {
         figure.hidden = n !== current;
         choices[n].setAttribute('aria-pressed',String(n === current));
       });
+      prioritize(section);
       section.querySelector('.caption b').textContent = String(current+1).padStart(2,'0');
       section.querySelector('.caption em').textContent = choices[current].querySelector('strong').textContent;
     }

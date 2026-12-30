@@ -13,6 +13,16 @@ const siteViews = {
   '调度与追踪':['tracking','交接出了问题，去哪里查？'],
   '园区运维':['operations','巡检、用电和天气变化']
 };
+const meetingViews = {
+  '会前准备':['prepare','开会前，先试音、选资料'],
+  '实时会议':['live','听到疑问，随时核对原文'],
+  '会后复盘':['recap','从一句发言到一条待办'],
+  '云端配置':['cloud','哪些数据会发给模型？'],
+  'MCP 接入':['mcp','让 AI 客户端查阅会议'],
+  '费用统计':['costs','一场会议花了多少钱？'],
+  '评审助手':['review','改了关单时间，哪些地方要跟着变？'],
+  '常用工具':['tools','查术语、找资料、用快捷键']
+};
 const meta = {
   linkflow: {
     brand:'LINKFLOW', title:'智慧物流中心数字孪生', kind:'三维可视化',
@@ -23,8 +33,8 @@ const meta = {
   meeting: {
     brand:'Meeting Copilot', title:'小聆 · AI 会议助手', kind:'桌面应用',
     cover:['meeting','floating'],
-    description:'会议里有人问，接口超过 200 毫秒该怎么办？小聆一边记录发言，一边从旧版需求里找到依据，让你当场就能核对。',
-    repo:'meeting-copilot', chapters:['把这次评审的资料备好','从一句发言到一条待办','双手留在键盘上']
+    description:'开会时，小聆把发言和相关文档放在一起，方便当场核对。散会后，可以通过 MCP 查阅纪要，也能按模型核算这场会的预估费用。',
+    repo:'meeting-copilot', chapters:Object.values(meetingViews).map(view=>view[1])
   },
   coding: {
     brand:'AI Coding Starter',title:'多智能体协作开发模板',kind:'开发工具',
@@ -76,18 +86,25 @@ function deviceBar(){
     </div>
   </div>`;
 }
-function exhibit(label,i,slides,header) {
-  const [key,,clip,caption]=siteViews[label];
-  ensure('linkflow/'+clip+'.mp4');
+function thumbnail(file) {
+  const src = `../../assets/thumbs/${file}.webp`;
+  if (!fs.existsSync(path.join(__dirname,'assets/thumbs',file+'.webp')))
+    throw new Error('Missing thumbnail for '+file+'. Run node build-thumbs.cjs first.');
+  return `<span class="preview"><img src="${src}" width="288" height="180" loading="lazy" decoding="async" alt=""></span>`;
+}
+function exhibit(view,label,i,slides,header) {
+  const [key,,clip,caption]=view;
+  if (clip) ensure('linkflow/'+clip+'.mp4');
   return `<section class="chapter exhibit" data-view="${key}" aria-labelledby="title-${i}">
     <div class="exhibit-head"><div>${header}</div>
-      <button class="play-demo" aria-pressed="false"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg>${caption}实录</button>
+      ${clip?`<button class="play-demo" aria-pressed="false"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg>${caption}实录</button>`:
+        '<p class="lab-note">开发预览 · 部分功能尚未在 Windows 下载版中开放</p>'}
     </div>
     <div class="showcase">
       <div class="display">
         <div class="frames">
           ${slides.map((s,n)=>`<figure id="panel-${i}-${n}" ${n?'hidden':''}>${shot(s)}</figure>`).join('\n')}
-          <video controls playsinline muted preload="none" hidden aria-label="${caption}实录" src="../../assets/cases/linkflow/${clip}.mp4"></video>
+          ${clip?`<video controls playsinline muted preload="none" hidden aria-label="${caption}实录" src="../../assets/cases/linkflow/${clip}.mp4"></video>`:''}
         </div>
         <div class="caption" aria-live="polite">
           <span><b>01</b> / ${num(slides.length)}　<em>${esc(slides[0].title)}</em></span>
@@ -97,28 +114,29 @@ function exhibit(label,i,slides,header) {
       </div>
       <div class="tiles" role="group" aria-label="${label}界面">
         ${slides.map((s,n)=>`<button aria-pressed="${n===0}" data-text="${esc(s.text)}" aria-controls="panel-${i}-${n}">
-          <img src="${img(s.file)}" loading="lazy" alt=""><strong>${esc(s.title)}</strong></button>`).join('\n')}
+          ${thumbnail(s.file)}<strong>${esc(s.title)}</strong></button>`).join('\n')}
       </div>
     </div>
   </section>`;
 }
 function shot(s, priority=false) {
   return `<a class="shot" href="${img(s.file)}" target="_blank" rel="noopener" aria-label="查看${esc(s.title)}原图（新标签页）">
-    <img src="${img(s.file)}" alt="${esc(s.title)}" ${priority?'fetchpriority="high"':'loading="lazy"'}>${icon('expand')}</a>`;
+    <img src="${img(s.file)}" alt="${esc(s.title)}" ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}>${icon('expand')}</a>`;
 }
 function groupView(id, label, i, slides) {
   const phones = id==='mochi';
   const header = `<div class="label"><b>${num(i+1)}</b><i></i>${esc(label)}</div>
     <h2 id="title-${i}">${esc(meta[id].chapters[i])}</h2>`;
-  if (id==='linkflow' && siteViews[label][2]) return exhibit(label,i,slides,header);
-  const attrs = id==='linkflow' ? ` data-view="${siteViews[label][0]}"` :
+  const view = id==='linkflow' ? siteViews[label] : id==='meeting' ? meetingViews[label] : null;
+  if (view && (view[2] || view[0]==='review')) return exhibit(view,label,i,slides,header);
+  const attrs = view ? ` data-view="${view[0]}"` :
     phones ? ` data-mini data-view="mini-${i+1}" hidden` : '';
   const contents = phones
     ? `${header}<div class="phone-grid">${slides.map(s=>`<figure>${shot(s)}<figcaption><strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></figcaption></figure>`).join('\n')}</div>`
     : `<div class="notes">${header}
         <div class="choices" role="group" aria-label="${esc(label)}界面">
         ${slides.map((s,n)=>`<button aria-pressed="${n===0}" aria-controls="panel-${i}-${n}">
-          <img src="${img(s.file)}" alt="" loading="lazy">
+          ${thumbnail(s.file)}
           <span><strong>${esc(s.title)}</strong><span class="desc">${esc(s.text)}</span></span>${icon('right')}</button>`).join('\n')}
         </div>
       </div>
@@ -143,6 +161,7 @@ function render(id,index) {
   if (mobile && (screens.length < 16 || app.flatMap(group=>group.screens.map(s=>num(s.id))).join('') !==
       Array.from({length:20},(_,i)=>num(i+1)).join(''))) throw new Error('Incomplete Mochi gallery');
   if (id==='linkflow' && groups.join('|')!==Object.keys(siteViews).join('|')) throw new Error('Check LINKFLOW section order');
+  if (id==='meeting' && groups.join('|')!==Object.keys(meetingViews).join('|')) throw new Error('Check meeting section order');
   const next=ids[(index+1)%ids.length];
   const repo='https://github.com/nieshengkang/'+m.repo;
   const url='https://nieshengkang.cn/cases/'+id+'/';
@@ -160,8 +179,8 @@ function render(id,index) {
   <meta property="og:description" content="${m.description}">
   <meta property="og:image" content="https://nieshengkang.cn/assets/cases/${m.cover[0]}.webp">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/story.css">
-  <script defer src="../../assets/story.js"></script>
+  <link rel="stylesheet" href="../../assets/story.css?v=3">
+  <script defer src="../../assets/story.js?v=3"></script>
 </head>
 <body class="${id}">
   <header>
@@ -183,7 +202,8 @@ function render(id,index) {
             <button id="start">${mobile?'浏览 App 设计':'浏览 '+screens.length+' 个界面'}${icon('down')}</button>
             ${mobile?`<button data-jump="mini-1">小程序 ${screens.length} 屏 ${icon('right')}</button>`:''}
             ${id==='linkflow'?`<div class="jump-links"><button data-jump="racks">仓储货架 ${icon('down')}</button><button data-jump="vehicles">运输车辆 ${icon('down')}</button></div>`:''}
-            ${id==='meeting'?`<a href="${repo}/releases/latest" rel="noopener" target="_blank">Windows 版${icon()}</a>`:''}
+            ${id==='meeting'?`<a href="${repo}/releases/latest" rel="noopener" target="_blank">Windows 版${icon()}</a>
+            <div class="jump-links">${Object.entries(meetingViews).slice(3,6).map(([label,[key]])=>`<button data-jump="${key}">${label} ${icon('down')}</button>`).join('')}</div>`:''}
           </div>
         </div>
         <div class="cover">${m.cover.map((file,i)=>shot(mobile?{file,title:i?'Android 夜间添加手环':'iOS 日间选择登录方式'}:screens.find(s=>s.file===file),true)).join('\n')}</div>
