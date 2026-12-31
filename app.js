@@ -14,8 +14,6 @@
   const shortcuts = all('.project-nav a');
   const album = $('#look');
   const hero = $('.hero .art');
-  const plate = $('.plate-mode');
-  const selectedClips = new Set();
   const playback = $('.playback');
   const films = new Set(window.NIE_CLIPS || []);
   const clip = id => 'reef-' + id + '.mp4';
@@ -49,118 +47,106 @@
        !e.target.closest('input,textarea,select,[contenteditable]'))showAlbum();
   });
 
-  // Illustrated sections stay on their print until the visitor chooses a separate scenic clip.
+  // The section at the viewport's reading line owns the only background decoder.
   function sourceFor(art) {
     if (!art) return '';
-    const id = art===hero && portrait.matches ? '01m' : art.dataset.film;
+    const id = art === hero && portrait.matches ? '01m' : art.dataset.film;
     return films.has(clip(id)) ? clip(id) : '';
   }
-  function playlist(art) {
-    const source=sourceFor(art);
-    if (!source || (art.classList.contains('portrait') && !selectedClips.has(source))) return [];
-    return [source];
-  }
-  plate.onclick=()=>{
-    const source=sourceFor(activeArt);
-    if(!source)return;
-    if(activePlayer)selectedClips.delete(source);
-    else {selectedClips.add(source); paused=false;}
-    selectMedia(activeArt,true);
-  };
-  function updateControls() {
-    const movie = !!activePlayer;
-    const finished = !!activePlayer?.finished;
-    playback.hidden = !movie;
-    playback.classList.toggle('paused', paused || finished);
-    playback.title = finished ? '重播视频' : paused ? '播放视频' : '暂停视频';
-    playback.setAttribute('aria-label',playback.title);
-    plate.hidden=!(activeArt?.classList.contains('portrait') && sourceFor(activeArt));
-    plate.title=movie?'返回角色插画':'播放海底风景';
-    plate.setAttribute('aria-label',plate.title);
-    plate.setAttribute('aria-pressed',String(movie));
-  }
-  function stopMovie() {
-    const old = activePlayer;
-    activePlayer = null;
-    for (const v of old?.videos || []) {
-      v.pause();
-      v.removeAttribute('src');
-      v.load();
-      v.remove();
+  // Match the first decoded frame even while an adjacent section is still loading.
+  // Keep the vector originals for missing clips, portrait layouts and reduced motion.
+  const desktop = matchMedia('(min-width:741px) and (aspect-ratio > 4/5)');
+  const posters = all('.art.portrait[data-film]').map(art => {
+    const img = $('img', art);
+    const original = img.getAttribute('src');
+    const path = 'assets/reef/reef-' + art.dataset.film + '-poster.webp';
+    let failed = false;
+    function sync() {
+      const use = !failed && desktop.matches && !reduced.matches && !!sourceFor(art);
+      img.classList.toggle('scene-poster', use);
+      const src = use ? path : original;
+      if (img.getAttribute('src') !== src) img.src = src;
     }
+    img.addEventListener('error', () => {
+      if (img.getAttribute('src') === path) { failed = true; sync(); }
+    });
+    return sync;
+  });
+  function syncPosters() { posters.forEach(sync => sync()); }
+  desktop.addEventListener('change', syncPosters);
+  reduced.addEventListener('change', syncPosters);
+  syncPosters();
+
+  function updateControls() {
+    const finished = activePlayer?.ended;
+    playback.hidden = !activePlayer;
+    playback.classList.toggle('paused', paused || !!finished);
+    playback.title = finished ? '重播视频' : paused ? '播放视频' : '暂停视频';
+    playback.setAttribute('aria-label', playback.title);
+  }
+  function release() {
+    const old = activePlayer;
+    if (!old) return;
+    activePlayer = null;
+    old.pause();
+    old.removeAttribute('src');
+    old.load();
+    old.remove();
   }
   function playCurrent() {
-    const player = activePlayer;
-    if (!player || player.finished) return;
-    const video = player.videos[player.index];
+    const video = activePlayer;
+    if (!video || video.ended) return;
     if (document.hidden || document.documentElement.hasAttribute('data-arrival') || album.open || paused) {
       video.pause();
       return;
     }
     video.play().catch(error => {
-      if (activePlayer !== player || error.name === 'AbortError') return;
-      if (error.name === 'NotAllowedError') {
-        paused = true;
-        updateControls();
-      } else {
-        stopMovie();
-        updateControls();
-      }
+      if (video !== activePlayer || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') paused = true;
+      else release();
+      updateControls();
     });
   }
   function selectMedia(art, force = false) {
     if (art === activeArt && !force) return;
-    stopMovie();
+    release();
     activeArt = art;
-    const names = playlist(art);
-    if (names.length) {
-      const player = { videos:[], index:0, finished:false };
-      activePlayer = player;
-      names.forEach((name, i) => {
-        const v = document.createElement('video');
-        v.defaultMuted = v.muted = true;
-        v.loop = names.length === 1 && !playOnce.has(name);
-        v.playsInline = true;
-        v.preload = paused ? 'none' : 'auto';
-        v.setAttribute('aria-hidden','true');
-        v.addEventListener('error', () => {
-          if (activePlayer !== player) return;
-          stopMovie();
-          updateControls();
-        });
-        v.addEventListener('playing', () => {
-          if (player !== activePlayer || player.index !== i) return;
-          for (const other of player.videos) other.classList.toggle('playing', other === v);
-        });
-        v.addEventListener('ended', () => {
-          if (player !== activePlayer) return;
-          if (playOnce.has(name)) {
-            // Leave the last frame visible without pausing subsequent sections.
-            player.finished = true;
-            updateControls();
-            return;
-          }
-          if (names.length < 2) return;
-          player.index = (i + 1) % names.length;
-          player.videos[player.index].currentTime = 0;
-          playCurrent();
-        });
-        v.src = 'videos/' + name;
-        art.append(v);
-        player.videos.push(v);
+    const name = sourceFor(art);
+    if (name) {
+      const video = document.createElement('video');
+      activePlayer = video;
+      video.defaultMuted = video.muted = true;
+      video.playsInline = true;
+      video.loop = !playOnce.has(name);
+      video.preload = paused ? 'none' : 'auto';
+      video.setAttribute('aria-hidden', 'true');
+      video.addEventListener('error', () => {
+        if (video !== activePlayer) return;
+        release();
+        updateControls();
       });
+      video.addEventListener('playing', () => {
+        if (video !== activePlayer) return;
+        video.classList.add('playing');
+        video.classList.remove('finished');
+      });
+      video.addEventListener('ended', () => {
+        if (video !== activePlayer) return;
+        // Hold the last frame without carrying the ended state into another scene.
+        video.classList.add('finished');
+        updateControls();
+      });
+      video.src = 'videos/' + name;
+      art.append(video);
       playCurrent();
     }
     updateControls();
   }
-  playback.addEventListener('click',() => {
-    if (activePlayer?.finished) {
-      activePlayer.finished = false;
-      activePlayer.videos[activePlayer.index].currentTime = 0;
+  playback.addEventListener('click', () => {
+    if (activePlayer?.ended) {
+      activePlayer.currentTime = 0;
       paused = false;
-    } else {
-      paused = !paused;
-    }
+    } else paused = !paused;
     updateControls();
     playCurrent();
   });
@@ -170,10 +156,10 @@
     playCurrent();
   });
   portrait.addEventListener('change', () => {
-    selectMedia(activeArt,true);
+    if (activeArt === hero) selectMedia(hero, true);
   });
-  document.addEventListener('visibilitychange',playCurrent);
-  document.addEventListener('nie:arrived',playCurrent);
+  document.addEventListener('visibilitychange', playCurrent);
+  document.addEventListener('nie:arrived', playCurrent);
 
   function current(links,id) {
     for (const a of links) {

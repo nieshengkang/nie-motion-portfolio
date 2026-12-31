@@ -1,4 +1,4 @@
-/* The illustrations are fixed prints. Only independent, optional marine films play. */
+/* Static prints remain visible until the active scene starts playing. */
 :root{
   --night:#041d31;--white:#fffef1;--mint:#ffdf50;--lilac:#79eddb;--dim:#c3dce7;
   --sea:#063358;--foam:#fffdf2;--coral:#ff8d74;
@@ -14,16 +14,12 @@
 .topbar.down{background:#031c31ed}
 #nav a,.scroll, .hero-foot{color:#fffef2}
 #nav a[aria-current],#nav a:hover{color:#ffe462}
-.plate-mode{display:grid;place-items:center;border:1px solid #ffffff63;border-radius:50%;background:#06243d80;width:42px;aspect-ratio:1}
-.plate-mode svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-.plate-mode[aria-pressed=true],.plate-mode:hover{color:var(--mint);border-color:var(--mint)}
-.plate-mode[aria-pressed=true] svg path{fill:currentColor}
 .topbar.open,.open #nav{background:#02243d}
 [data-mode=day] .topbar:not(.open){background:#ebfbfaed;backdrop-filter:blur(16px);border-bottom:1px solid #0b2e4614}
 [data-mode=day] .topbar.open,[data-mode=day] .open #nav{background:var(--night)}
 [data-mode=day] #nav a{color:#224859;text-shadow:none;border-color:var(--hub-line)}
 [data-mode=day] #nav a:is(:hover,[aria-current]){color:#036481}
-[data-mode=day] :is(.plate-mode,.playback){border-color:#113c5a55;background:#fff;color:#043651}
+[data-mode=day] .playback{border-color:#113c5a55;background:#fff;color:#043651}
 .portfolio .cta{background:var(--mint);color:#092039;box-shadow:0 4px #c3861a}
 .portfolio .cta:hover{background:var(--foam);box-shadow:0 5px #1486a0}
 [data-mode=day] .portfolio .cta{background:var(--mint);color:white;box-shadow:0 4px #043e5d}
@@ -71,7 +67,6 @@ h1:hover .pin{transform:rotate(16deg)}
 [data-mode=day] h1{--mint:#ff704f}
 [data-mode=day] .hero .pin{filter:drop-shadow(0 3px #ffffff);transform:rotate(-14deg)}
 [data-mode=day] .hero .spark{color:#019eac}
-[data-mode=day] .hero:has(video.playing):after{background:linear-gradient(90deg,#e5fafbf0 32%,#e5fafbc9 41%,transparent 50%)}
 .reverse{background:radial-gradient(ellipse at 26% 48%,#0c6582,transparent 50%),var(--night)}
 .reverse:before,.stack:before{opacity:.51}
 .reverse:after{display:none}
@@ -82,7 +77,11 @@ h1:hover .pin{transform:rotate(16deg)}
 .look-link img{border:2px solid var(--mint)}
 .details p{color:#cde7ec}
 [data-mode=day] .reverse{background:radial-gradient(ellipse at 26% 48%,#a3e9df,transparent 50%),var(--night)}
-[data-mode=day] .reverse:has(video.playing) .copy{color:var(--foam);--dim:#def;--mint:#ffdf50;--lilac:#64dace}
+@media(min-width:741px) and (aspect-ratio > 4/5){
+ [data-mode=day] .contact:has(video.playing,.scene-poster) footer span{color:var(--foam);text-shadow:0 1px 5px #073150}
+}
+[data-mode=day] .hands:has(video.playing,.scene-poster) .tech{color:#ffe673}
+[data-mode=day] .hands:has(video.playing,.scene-poster) .tech.right{color:#91ffe8}
 #look{background:#042340;--mint:#ffdf50;--night:#05253c;color:var(--foam);--white:var(--foam);--dim:#b9d8e3}
 #look .photo{background:linear-gradient(0deg,#003e6678,transparent),url(reef/bubbles.svg) 65% 48%/cover,url(reef/lagoon.webp) 68% center/cover;padding:6%}
 #look .photo img{filter:drop-shadow(0 7px #02234459)}
@@ -111,8 +110,9 @@ h1:hover .pin{transform:rotate(16deg)}
 .stack .hands{width:min(92vw,113svh,1450px);aspect-ratio:2.2}
 .hands .art.portrait img{width:71%;left:14.5%;top:3%;height:93%}
 /* 06 uses the same 71% span in a 16:9 frame. Crop only the vertical padding. */
-.hands .art.portrait:has(video.playing){background:none;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.hands .art.portrait video{object-fit:cover;object-position:center;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+.hands .art.portrait:has(video.playing){background:none}
+.portfolio .portrait.art>img.scene-poster{filter:none}
+.hands .art.portrait :is(video,.scene-poster){inset:0;width:100%;height:100%;object-fit:cover;object-position:center;mask-image:none}
 .tech.left,.tech.right{bottom:48%;width:24%;font-size:clamp(14px,1.57vw,32px)}
 .tech.left{left:5%;bottom:53%}
 .tech.right{right:5%;bottom:58%}
@@ -127,7 +127,7 @@ h1:hover .pin{transform:rotate(16deg)}
 .contact .cta{margin-top:7px}
 [data-mode=day] .contact{background:linear-gradient(90deg,#08394300,var(--night) 65%),url(reef/lagoon.webp) center/cover}
 [data-mode=day] footer a{color:var(--white)}
-@media(max-width:850px){.plate-mode{width:38px}.hero .actions{gap:14px}.view-album{font-size:14px}}
+@media(max-width:850px){.hero .actions{gap:14px}.view-album{font-size:14px}}
 @media(min-width:741px) and (max-aspect-ratio:5/4) and (aspect-ratio>4/5){
  .hero .intro{width:40%}.hero .bio{max-width:16em}.hero .art.portrait img{width:55%;right:1%}
  .intro .actions{gap:14px}.intro .cta{padding-inline:20px;gap:12px}
@@ -215,7 +215,9 @@ h1:hover .pin{transform:rotate(16deg)}
 }
 
 /* The water switch is independent of optional films. */
-:is(.hero,.contact):has(video.playing) .reef-water{visibility:hidden}
+:is(.hero,.contact):has(video.playing,.scene-poster) .reef-water{z-index:-1}
+.hero:has(video.playing:not(.finished)) .reef-water{opacity:.8}
+.contact:has(video.playing:not(.finished)) .reef-water{visibility:hidden}
 .hero .hero-foot{left:max(7.2vw,56px)}
 .contact footer{left:max(6.4vw,39px)}
 .water-toggle{
@@ -225,11 +227,81 @@ h1:hover .pin{transform:rotate(16deg)}
 .water-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .water-toggle .off,
 body[data-scene]:not([data-scene=home],[data-scene=contact]) .water-toggle,
-.playback:not([hidden])~.water-toggle{display:none}
+body[data-scene=contact]:has(.contact video.playing:not(.finished)) .water-toggle{display:none}
 .water-toggle[aria-pressed=false] .off{display:block}
 [data-mode=day] .water-toggle{color:#005274;background:#ffffff85;border-color:var(--hub-line)}
 .water-toggle:hover,[data-mode=day] .water-toggle:hover{color:var(--mint);border-color:currentColor}
 :is(.hero-foot,.contact footer){text-shadow:0 1px 4px #011e41,0 0 10px #002f4a88}
 [data-mode=day] :is(.hero-foot,.contact footer){text-shadow:none}
 @media(max-width:850px){.water-toggle{width:38px}}
-@media(max-width:370px){.right-tools{gap:5px}.right-tools>button{width:35px}}
+@media(max-width:370px){.right-tools{gap:5px}.right-tools>button:not(.mode-toggle){width:35px}}
+
+/* Match each video's edge to its own stage, not to a second illustration.
+   Limit cropping to the clear margins of each source. The actual 16:9 box
+   receives the feather, so wide displays never expose letterbox seams. */
+@media(min-width:741px) and (aspect-ratio > 4/5){
+ .portfolio :is(.hero,.reverse):has(video.playing,.scene-poster):before{background:none}
+ .portfolio :is(.hero,.reverse) .art.portrait:has(video.playing,.scene-poster),
+ #works .project .art{container-type:size;background:none}
+ .portfolio :is(.hero,.reverse) .art.portrait :is(video,.scene-poster){
+   inset:50% auto auto 0;transform:translateY(-50%);
+   width:min(100%,198cqh);height:min(100%,63cqw);
+   object-fit:cover;object-position:30% 43%;
+   mask-image:linear-gradient(90deg,#000 51%,#000e 61%,#0008 76%,transparent);
+ }
+ .portfolio .contact .art.portrait :is(video,.scene-poster){width:min(100%,178cqh);object-position:28% center}
+ .portfolio .hero .art.portrait :is(video,.scene-poster){
+   left:auto;right:0;width:min(100%,209cqh);object-position:70% 44%;
+   mask-image:linear-gradient(90deg,transparent 1%,#000b 13%,#000 31%)
+ }
+ .portfolio .hero:has(video.playing,.scene-poster){background:linear-gradient(165deg,#00204e 6%,#004783 57%,#04abc4)}
+ .portfolio .about:has(video.playing,.scene-poster){background:linear-gradient(90deg,#052034,#052034 40%,var(--night) 72%)}
+ .portfolio .contact:has(video.playing,.scene-poster){background:linear-gradient(102deg,#05326a,#063860 41%,var(--night) 75%)}
+ [data-mode=day] .portfolio .hero:has(video.playing,.scene-poster):after{
+   background:linear-gradient(101deg,#edfffcfa 1%,#dbfff8ef 22%,#c9f8fab8 34%,#72dfea42 46%,transparent 55%)
+ }
+ [data-mode=day] .portfolio .reverse:has(video.playing,.scene-poster):after{
+   display:block;background:linear-gradient(96deg,transparent 37%,#9be0ed38 44%,#cef6f9df 57%,#eafbf9f7 74%)
+ }
+ @container (aspect-ratio < 100/63){
+   .portfolio .chapter .art.portrait :is(video.playing,.scene-poster){
+     mask-image:linear-gradient(transparent,#0009 6%,#000 14%,#000 87%,transparent)
+   }
+ }
+ /* One sea under the diorama, all the way to the project rail. */
+ #works .project{
+   background:linear-gradient(95deg,var(--night) 9%,transparent 72%),
+     radial-gradient(ellipse 63% 87% at 95% 3%,#007894 0%,#023750 49%,#021834 82%,#031729 100%)
+ }
+ #works .project .art{
+   height:min(56.25vw,100% - var(--bar) - var(--dock));margin-block:auto;
+   mask-image:linear-gradient(transparent 1%,black 14%,black 88%,transparent 99%)
+ }
+ #works .project .art>*{
+   inset:0 0 auto auto;width:min(100%,177.778cqh);height:100%;
+   mask-image:linear-gradient(90deg,transparent 2%,#0003 15%,#000b 32%,black 46%)
+ }
+ #works .project:after{background:linear-gradient(96deg,var(--night) 8%,color-mix(in srgb,var(--night) 94%,transparent) 28%,transparent 57%)}
+ [data-mode=day] #works .project:after{
+   --fade:min(14svh,10vw);
+   background:
+     linear-gradient(to top,var(--night) var(--dock),
+       #eef9f9d6 calc(var(--dock) + .22 * var(--fade)),
+       #eef9f926 calc(var(--dock) + .74 * var(--fade)),transparent calc(var(--dock) + var(--fade))),
+     linear-gradient(103deg,var(--night) 9%,#def9f8f7 27%,#85e0eb80 43%,transparent 61%)
+ }
+}
+.stack .hands .art.portrait:has(video.playing,.scene-poster){mask-image:radial-gradient(ellipse 50% 51%,#000 76%,transparent 100%)}
+.stack .hands:has(video.playing,.scene-poster):before{
+  content:"";position:absolute;inset:-30% -48%;z-index:-3;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,#082b47 8%,#052338 50%,#04213977 73%,transparent 100%)
+}
+[data-mode=day] .stack:has(video.playing,.scene-poster){
+  background:radial-gradient(ellipse at 49% 52%,#04223b 22%,#074f70 54%,#078ba6 81%,#4ececd);
+  --mint:#ffdf50;--dim:#f5faff;--lilac:#7ff5ee;color:#fffef1
+}
+[data-mode=day] .stack:has(video.playing,.scene-poster) .toolsets button{color:#f1fffe;background:#063453a6;border-color:#a2e2ee77}
+[data-mode=day] .stack:has(video.playing,.scene-poster) .toolsets button:hover{border-color:white}
+[data-mode=day] .stack:has(video.playing,.scene-poster) .toolsets button[aria-pressed=true]{background:#ffdf50;color:#072c41;border-color:#ffdb48}
+[data-mode=day] .stack:has(video.playing,.scene-poster) .stack-more{color:#edfaff}
+[data-mode=day] .stack:has(video.playing,.scene-poster) .stack-more a{color:#ffea79}

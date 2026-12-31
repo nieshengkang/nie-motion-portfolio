@@ -269,7 +269,7 @@
     }
     if (document.hidden || document.querySelector('dialog[open]')) return;
     for (const scene of scenes) {
-      scene.visible = desk || (scene.intersects && !scene.section.querySelector('video.playing'));
+      scene.visible = desk || (scene.intersects && (scene.section.id === 'home' || !scene.section.querySelector('video.playing:not(.finished)')));
     }
     paint();
     if (running && scenes.some(s => s.visible)) frame = requestAnimationFrame(tick);

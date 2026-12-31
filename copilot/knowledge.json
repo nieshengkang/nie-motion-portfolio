@@ -281,7 +281,7 @@
     {
       "id": "site-media",
       "title": "作品站的插画与场景",
-      "body": "海绵宝宝以静态插画出现在首页、关于我、技术栈和收尾页。相册里可手动选择四幅画。首页和插画页有独立海底短片时，点击顶栏影片按钮观看。进入项目章节后才加载对应的场景短片，切换章节时释放上一段。物流案例里的操作录屏要手动点播。\n\nSpongeBob appears in four still illustrations. Choose a print in the album. Where a separate ocean clip is available, use the film button to view it. Project clips load when their section is active and are released on exit. Logistics walkthroughs play on demand.",
+      "body": "海绵宝宝出现在首页、关于我、技术栈、下次见和四个项目的案例封面。首页「角色相册」收录了四幅插画。进入对应章节后，海底短片会静音自动播放，顶栏可暂停或重播。开启系统减少动态效果时可手动播放。物流详情里的操作录屏仍需点播。点击顶栏海面开关可切换昼夜主题。\n\nSpongeBob appears on the home, about, technology and farewell panels and each case cover. The gallery contains four illustrations. Clips play muted on entry. Use the top bar to pause, replay or switch between day and night. Reduced motion disables autoplay. The logistics walkthroughs play on demand.",
       "keywords": "动态网站,动效,动画,角色视频,加载,自动播放,重播,视频,首帧,暂停,滚动,卡顿,静帧,减少动态,角色相册,首页,animation,video,playback,autoplay,scroll,reduced motion,performance,home,视频动效",
       "target": "home",
       "active": true,

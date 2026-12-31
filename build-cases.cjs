@@ -25,24 +25,28 @@ const meetingViews = {
 };
 const meta = {
   linkflow: {
+    guide:'sailor',
     brand:'LINKFLOW', title:'智慧物流中心数字孪生', kind:'三维可视化',
     cover:['night'],
     description:'一箱货从园区到收货站，要经过几次交接？在立体仓库里定位货架和层位，打开车厢剖面核对配载，再沿运输路线追到签收。',
     chapters:Object.values(siteViews).map(view=>view[1])
   },
   meeting: {
+    guide:'studio',
     brand:'Meeting Copilot', title:'小聆 · AI 会议助手', kind:'桌面应用',
     cover:['meeting','floating'],
     description:'开会时，小聆把发言和相关文档放在一起，方便当场核对。散会后，可以通过 MCP 查阅纪要，也能按模型核算这场会的预估费用。',
     chapters:Object.values(meetingViews).map(view=>view[1])
   },
   coding: {
+    guide:'tools',
     brand:'AI Coding Starter',title:'多智能体协作开发模板',kind:'开发工具',
     cover:['coding/design'],
     description:'用仓储盘点项目走一遍并行开发。不同 AI 分头处理扫码和复核，负责人能看到代码合到了哪里、设计稿有没有对应的实现。',
     chapters:['写完、合并、发布，差在哪一步？','让设计稿和实现对得上']
   },
   mochi: {
+    guide:'welcome',
     brand:'Mochi Fit Sleep',title:'煤球 · 运动与睡眠助手',kind:'Android · iOS · 微信小程序',
     cover:['mochi/app/ios-day-02','mochi/app/android-night-07'],
     description:'从登录、配对手环，到跑步时的心率曲线和睡前的雨声。切换 Android 和 iOS，对照同一页的日间与夜间设计，也可以看煤球的小程序原型。',
@@ -151,6 +155,8 @@ function groupView(id, label, i, slides) {
 }
 function render(id,index) {
   const m=meta[id], screens=gallery[id];
+  if (!fs.existsSync(path.join(__dirname,'assets/reef',m.guide+'.svg')))
+    throw new Error('Missing case guide for '+id);
   for (const s of screens) {
     if(!/^[a-z0-9/-]+$/.test(s.file) || !fs.existsSync(path.join(__dirname,'assets/cases',s.file+'.webp')))
       throw new Error('Missing image: '+s.file);
@@ -178,9 +184,9 @@ function render(id,index) {
   <meta property="og:description" content="${m.description}">
   <meta property="og:image" content="https://nieshengkang.cn/assets/cases/${m.cover[0]}.webp">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
-  <script src="../../assets/mode.js?v=reef1"></script>
-  <link rel="stylesheet" href="../../assets/story.css?v=reef1">
-  <link rel="stylesheet" href="../../assets/mode.css?v=reef1">
+  <script src="../../assets/mode.js?v=reef4"></script>
+  <link rel="stylesheet" href="../../assets/story.css?v=reef4">
+  <link rel="stylesheet" href="../../assets/mode.css?v=reef4">
   <link rel="stylesheet" href="../../assets/chat.css?v=reef1">
   <script defer src="../../assets/story.js?v=3"></script>
   <script defer src="../../assets/studio.js?v=reef1"></script>
@@ -209,7 +215,13 @@ function render(id,index) {
             ${id==='meeting'?`<div class="jump-links">${Object.entries(meetingViews).slice(3,6).map(([label,[key]])=>`<button data-jump="${key}">${label} ${icon('down')}</button>`).join('')}</div>`:''}
           </div>
         </div>
-        <div class="cover">${m.cover.map((file,i)=>shot(mobile?{file,title:i?'Android 夜间添加手环':'iOS 日间选择登录方式'}:screens.find(s=>s.file===file),true)).join('\n')}</div>
+        <div class="showpiece">
+          <div class="case-guide" aria-hidden="true">
+            <svg viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 17 10 4M15 22 34 8M23 32 39 28"/></svg>
+            <img src="../../assets/reef/${m.guide}.svg" alt="">
+          </div>
+          <div class="cover">${m.cover.map((file,i)=>shot(mobile?{file,title:i?'Android 夜间添加手环':'iOS 日间选择登录方式'}:screens.find(s=>s.file===file),true)).join('\n')}</div>
+        </div>
       </div>
     </div>
     <nav aria-label="案例章节">${mobile?deviceBar():''}<div class="wrap anchors">

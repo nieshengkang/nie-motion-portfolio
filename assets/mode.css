@@ -6,18 +6,37 @@
  color-scheme:light;--hub-ink:#18262b;--hub-muted:#4d6068;--hub-line:#182f392c;--hub-panel:#fff;--hub-rail:#e0eee9;
  --hub-accent:#08627d;--hub-alt:#a34830;--hub-action-ink:#fff;--hub-bg:#eef9f9;scrollbar-color:#8ca79e var(--hub-bg)
 }
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* The named foam layer rides the boundary between the two palettes. */
+::view-transition-old(root),::view-transition-new(root),
+::view-transition-group(reef-surf),::view-transition-new(reef-surf){
+ animation:none;mix-blend-mode:normal
+}
 ::view-transition-new(root){z-index:2}
-.mode-toggle{display:grid;place-content:center;flex:none;width:42px;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff47;background:#10111b50;color:#fff;transition:color .2s,border-color .2s}
-.mode-toggle:hover{color:var(--hub-accent);border-color:currentColor}
-.mode-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-[data-mode=night] .mode-moon,[data-mode=day] .mode-sun{display:none}
-[data-mode=day] .mode-toggle{color:var(--hub-ink);background:#ffffff85;border-color:var(--hub-line)}
-[data-mode=day] .mode-toggle:hover{border-color:var(--hub-accent);color:var(--hub-accent)}
-.bar .mode-toggle{margin-left:auto;width:38px}
+::view-transition-group(reef-surf){z-index:3;pointer-events:none}
+.tide-crest{position:fixed;inset:0 0 auto;z-index:9999;pointer-events:none;view-transition-name:reef-surf}
+.tide-crest svg{display:block}
+.mode-toggle{
+ --tide:#113b72;--swell:#0c8db4;--foam-line:#81eeec;
+ display:inline-grid;flex:none;width:78px;aspect-ratio:2;border:1px solid #d3fbffaa;
+ border-radius:60px;overflow:hidden;padding:0;background:#112d5a;
+ box-shadow:0 3px 0 #00183299,0 0 0 2px #00183230;
+ transition:box-shadow .2s,border-color .2s
+}
+.mode-toggle svg{width:100%;height:100%;display:block;overflow:hidden;pointer-events:none}
+.mode-toggle:hover{border-color:white;box-shadow:0 3px 0 #00183299,0 0 14px #63ffed77}
+.mode-toggle .orbit{transform-origin:40px 40px;transition:transform .78s cubic-bezier(.4,0,.19,1)}
+.mode-toggle :is(.starlight,.blue-sky){transition:opacity .52s}
+.mode-toggle .blue-sky,[data-mode=day] .mode-toggle .starlight{opacity:0}
+[data-mode=day] .mode-toggle{--tide:#0289ae;--swell:#1ed1c6;--foam-line:#fffde4;border-color:#097d9a;box-shadow:0 3px 0 #1c8eab40}
+[data-mode=day] .mode-toggle .orbit{transform:rotate(160deg)}
+[data-mode=day] .mode-toggle .blue-sky{opacity:1}
+.bar .mode-toggle{margin-left:auto;width:74px}
 .bar .return{margin-left:14px}
-@media(max-width:850px){.mode-toggle{width:38px}.bar .mode-toggle{width:35px}.bar .return{margin-left:10px}}
-@media(max-width:360px){.bar .mode-toggle{width:32px}.bar .return{margin-left:6px}}
+@media(max-width:1050px){.mode-toggle,.bar .mode-toggle{width:68px}}
+@media(max-width:850px){.bar .return{margin-left:10px}}
+@media(max-width:400px){.mode-toggle,.bar .mode-toggle{width:60px}.bar .return{margin-left:7px}}
+@media(max-width:360px){.bar .mode-toggle{width:54px}}
+@media(prefers-reduced-motion:reduce){.mode-toggle,.mode-toggle *{transition:none!important}}
 [data-mode=day] :focus-visible{outline-color:#8c4b00}
 /* The shell also follows the visitor's theme when viewing a case. */
 [data-mode=day] body:not(.portfolio){--ink:var(--hub-bg);--line:var(--hub-line);--muted:var(--hub-muted);--mint:var(--hub-accent);--accent:var(--hub-accent);color:var(--hub-ink)}
