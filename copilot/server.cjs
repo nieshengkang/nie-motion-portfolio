@@ -7,7 +7,7 @@ const {openStore,fail,check,string}=require('./storage.cjs');
 const {createAccess,makeHash}=require('./access.cjs');
 const cloud=require('./cloud.cjs');
 const kb=require('./knowledge.cjs');
-const routes=['GET info','POST click','POST chat','GET admin/dashboard','POST admin/login','POST admin/logout',
+const routes=['GET identity.js','GET info','GET reports','POST feedback','POST click','POST chat','GET admin/dashboard','POST admin/appearance','POST admin/editorial','POST admin/login','POST admin/logout',
   'POST admin/password','POST admin/settings','POST admin/test','POST admin/knowledge','POST admin/delete'];
 function parseRequest(raw,cfg){
   const question=string(raw.question,1,cfg.maxChars,'提问');
@@ -20,13 +20,13 @@ function parseRequest(raw,cfg){
   if(typeof raw.page==='string'&&/^\/(?!\/)/.test(raw.page)&&raw.page.length<500){
     const url=new URL(raw.page,'https://nieshengkang.cn');
     const safe=new URLSearchParams();
-    for(const k of ['view','theme','platform','project','shelf']){
+    for(const k of ['view','theme','platform','project','shelf','shot','model','engine','search','tools','memory','trace','policy','host']){
       const v=url.searchParams.get(k);
       if(v&&/^[a-z0-9_-]{1,32}$/.test(v))safe.set(k,v);
     }
     page=url.pathname+(safe.size?'?'+safe:'');
   }
-  return {question,context,lang,page};
+  return {question,context,lang,page,ipTheme:raw.ipTheme==='mint'?'mint':'reef'};
 }
 function events(res){
   res.status(200);
@@ -43,6 +43,10 @@ function makeHandler(store,{origin,fetcher}){
   const online=cfg=>cloud.ready(cfg,store.apiKey())&&store.funds(cfg)&&Date.now()>=pauseUntil;
   async function handle(route,req,res){
     res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+    if(route==='identity.js'){
+      // Runs in the page head before first paint. No analytics or model access.
+      return res.type('application/javascript').send('window.NIE_DEFAULT_IP='+JSON.stringify(store.defaultIp())+';');
+    }
     const addr=secure?req.headers['x-real-ip']:req.socket.remoteAddress;
     const who=store.visitor(String(addr||'local'));
     const raw=req.body||{};
@@ -57,7 +61,12 @@ function makeHandler(store,{origin,fetcher}){
       const cfg=store.settings();
       switch(action){
         case 'dashboard':
-          return res.json({settings:{...cfg,keySet:!!store.apiKey()},stats:store.stats(),knowledge:store.documents(),targets:kb.targets.map(({id,title,href})=>({id,title,href}))});
+          return res.json({defaultIp:store.defaultIp(),settings:{...cfg,keySet:!!store.apiKey()},stats:store.stats(),editorial:store.editorial(),knowledge:store.documents(),targets:kb.targets.map(({id,title,href})=>({id,title,href}))});
+        case 'appearance':
+          check(Object.keys(raw).every(k=>k==='defaultIp'),'请仅提交默认主题');
+          store.setDefaultIp(raw.defaultIp);
+          return res.status(200).json({ok:true,defaultIp:store.defaultIp()});
+        case 'editorial':return res.json({ok:true,...store.review(raw)});
         case 'settings':
           store.setSettings(raw);pauseUntil=0;break;
         case 'knowledge':
@@ -78,10 +87,16 @@ function makeHandler(store,{origin,fetcher}){
       return res.status(200).json({ok:true});
     }
     const cfg=store.settings();
+    if(route==='reports')return res.json({reports:store.reports()});
+    if(route==='feedback'){
+      access.limit('fb:'+who,60);
+      store.feedback(raw);
+      return res.json({ok:true});
+    }
     if(route==='info'){
       access.limit('info:'+who,80);
       store.visit(who);
-      return res.json({welcome:cfg.welcome,online:online(cfg),maxChars:cfg.maxChars});
+      return res.json({welcome:cfg.welcome,online:online(cfg),maxChars:cfg.maxChars,defaultIp:store.defaultIp()});
     }
     if(route==='click'){
       access.limit('click:'+who,40);
@@ -93,6 +108,7 @@ function makeHandler(store,{origin,fetcher}){
     if(store.count(who)>=cfg.perDay)fail(request.lang==='en'?'Daily question limit reached. Please try again tomorrow.':'今日提问次数已用完，明天再来吧。',429);
     store.visit(who);
     const match=kb.retrieve({...request,documents:store.documents().filter(d=>d.active)});
+    if(!match.relevant)store.feedback({target:kb.pageInfo(request.page).destination||'home',type:'gap'});
     // Count the matched public subject, never the visitor's wording.
     if(match.relevant&&match.topic!=='项目对比'&&match.topic!=='问候'&&match.sources[0]?.title)
       match.topic=match.sources[0].title;
@@ -102,7 +118,7 @@ function makeHandler(store,{origin,fetcher}){
     const signal=AbortSignal.any([abort.signal,AbortSignal.timeout(33000)]);
     try{
       let result=false;
-      if(match.relevant&&match.sources.length&&online(cfg)&&concurrency<4){
+      if(match.relevant&&!match.direct&&match.sources.length&&online(cfg)&&concurrency<4){
         concurrency++;
         try {
           result=await cloud.answer({store,cfg,key:store.apiKey(),who,request,match,signal,send,fetcher});
@@ -115,7 +131,7 @@ function makeHandler(store,{origin,fetcher}){
         send({type:'start',mode:'local'});
       }
       send({type:'delta',text:match.answer});
-      send({type:'done',mode:'local',cards:match.cards,suggestions:match.suggestions});
+      send({type:'done',mode:'local',cards:match.cards,suggestions:match.suggestions,actions:match.actions});
     } finally {res.end();}
   }
   return {handle,close:()=>clearInterval(cleanup)};

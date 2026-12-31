@@ -134,7 +134,7 @@ function groupView(id, label, i, slides) {
   const view = id==='linkflow' ? siteViews[label] : id==='meeting' ? meetingViews[label] : null;
   if (view && (view[2] || view[0]==='review')) return exhibit(view,label,i,slides,header);
   const attrs = view ? ` data-view="${view[0]}"` :
-    phones ? ` data-mini data-view="mini-${i+1}" hidden` : '';
+    phones ? ` data-mini data-view="mini-${i+1}" hidden` : ` data-view="${i?'design':'progress'}"`;
   const contents = phones
     ? `${header}<div class="phone-grid">${slides.map(s=>`<figure>${shot(s)}<figcaption><strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></figcaption></figure>`).join('\n')}</div>`
     : `<div class="notes">${header}
@@ -183,21 +183,27 @@ function render(id,index) {
   <meta property="og:title" content="${m.brand} · ${m.title}">
   <meta property="og:description" content="${m.description}">
   <meta property="og:image" content="https://nieshengkang.cn/assets/cases/${m.cover[0]}.webp">
-  <link rel="icon" href="../../assets/mark.svg?v=reef5" type="image/svg+xml">
-  <script src="../../assets/mode.js?v=reef4"></script>
-  <link rel="stylesheet" href="../../assets/story.css?v=reef5">
-  <link rel="stylesheet" href="../../assets/mode.css?v=reef4">
-  <link rel="stylesheet" href="../../assets/chat.css?v=reef1">
-  <script defer src="../../assets/story.js?v=3"></script>
-  <script defer src="../../assets/studio.js?v=reef5"></script>
-  <script defer src="../../assets/chat.js?v=reef1"></script>
+  <link rel="icon" href="../../assets/mark.svg?v=dual1" type="image/svg+xml">
+  <script src="/nie-api/identity.js"></script>
+  <script src="../../assets/identity.js?v=dual1"></script>
+  <link rel="stylesheet" href="../../assets/identity.css?v=dual1">
+  <script src="../../assets/mode.js?v=dual1"></script>
+  <link rel="stylesheet" href="../../assets/story.css?v=dual1">
+  <script>NieIdentity.styles('mode')</script>
+  <link rel="stylesheet" href="../../assets/chat.css?v=dual1">
+  <script defer src="../../assets/story.js?v=dual1"></script>
+  <script defer src="../../assets/studio.js?v=dual1"></script>
+  <script defer src="../../assets/navigator.js?v=dual1"></script>
+  <script defer src="../../assets/chat.js?v=dual1"></script>
 </head>
 <body class="${id}">
   <header>
     <div class="wrap bar">
-      <a class="brand" href="../../" aria-label="NIE 首页"><img src="../../assets/mark.svg?v=reef5" width="34" height="34" alt="">NIE<span>.</span></a>
+      <a class="brand" href="../../" aria-label="NIE 首页"><img src="../../assets/mark.svg?v=dual1" width="34" height="34" alt="">NIE<span>.</span></a>
+      <a href="/dive/?project=${id}" class="dive-entry" aria-label="体验本项目互动场景">动手试试</a>
+      <span data-ip-slot></span>
       <button class="mode-toggle" aria-label="切换到日间模式"></button>
-      <a class="return" href="../../${id}" data-section="${id}">${icon('back')}返回作品</a>
+      <a class="return" href="../../${id}" data-section="${id}" aria-label="返回作品">${icon('back')}<span>返回作品</span></a>
     </div>
   </header>
   <main>
@@ -218,7 +224,7 @@ function render(id,index) {
         <div class="showpiece">
           <div class="case-guide" aria-hidden="true">
             <svg viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 17 10 4M15 22 34 8M23 32 39 28"/></svg>
-            <img src="../../assets/reef/${m.guide}.svg" alt="">
+            <img data-reef="../../assets/reef/${m.guide}.svg" alt="">
           </div>
           <div class="cover">${m.cover.map((file,i)=>shot(mobile?{file,title:i?'Android 夜间添加手环':'iOS 日间选择登录方式'}:screens.find(s=>s.file===file),true)).join('\n')}</div>
         </div>
@@ -235,7 +241,7 @@ function render(id,index) {
     </div>
     <a class="more" href="../${next}/" data-next>
       <div class="wrap"><div><span>下一个作品</span><strong>${meta[next].brand} ${icon('right')}</strong></div>
-        <img src="../../assets/reef/${next}.webp" alt="" loading="lazy"></div>
+        <img data-mint="../../assets/${next}.webp" data-reef="../../assets/reef/${next}.webp" alt="" loading="lazy"></div>
     </a>
   </main>
   <footer class="wrap"><a href="../../${id}" data-section="${id}">${icon('back')}返回作品</a><button id="top">回到顶部 ${icon('up')}</button></footer>
@@ -249,3 +255,21 @@ ids.forEach((id,i)=>{
   fs.writeFileSync(path.join(dir,'index.html'),render(id,i).replace(/ +$/gm,'').replace(/\n{2,}/g,'\n'));
   console.log(id,gallery[id].length + (id==='mochi' ? 4 * app.flatMap(group=>group.screens).length : 0));
 });
+// Theme-only releases regenerate the HTML without writing new editorial snapshots.
+if (process.argv.includes('--pages-only')) return;
+// Build the server's frame registry from the same source as the published galleries.
+const frames=[];
+for (const id of ids) {
+  const labels=[...new Set(gallery[id].map(item=>item.group))];
+  for (const {file,title,text,group} of gallery[id]) {
+    const i=labels.indexOf(group);
+    const view=id==='meeting'?meetingViews[group][0]:id==='linkflow'?siteViews[group][0]:
+      id==='mochi'?'mini-'+(i+1):i?'design':'progress';
+    frames.push({id,view,shot:file.split('/').at(-1),file,title,text});
+  }
+}
+for (const {key:view,screens} of app) for (const {id,title,text,ios} of screens) {
+  frames.push({id:'mochi',view,shot:num(id),title,text,ios});
+}
+fs.writeFileSync(path.join(__dirname,'copilot/screens.json'),'[\n'+frames.map(f=>'  '+JSON.stringify(f)).join(',\n')+'\n]\n');
+require('./copilot/sync-editorial.cjs').sync();

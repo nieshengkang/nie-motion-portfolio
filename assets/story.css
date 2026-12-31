@@ -21,6 +21,19 @@ img,svg{display:block}
 .bar,.bar a,.actions,.actions>*,.anchors,.anchors>*,.label,.caption,.caption button,.more .wrap,.more strong,footer,footer>*{display:flex;align-items:center;gap:.65em}
 .bar{min-height:clamp(76px,6.4vw,100px);font-size:clamp(14px,1.05vw,18px);gap:0}
 .bar .brand{font:italic 1000 30px/1 Space,sans-serif;letter-spacing:-.07em;gap:0}
+.bar [data-ip-slot]{margin-left:auto;flex:none}
+.bar [data-ip-slot]+.mode-toggle{margin-left:14px}
+.bar .return,.bar .dive-entry{white-space:nowrap}
+@media(min-width:581px){
+ .bar .ip-switch{width:auto;padding-inline:13px;height:38px}
+ .bar .ip-switch span{display:inline}
+}
+@media(max-width:850px){
+ .bar [data-ip-slot]+.mode-toggle{margin-left:10px}
+}
+@media(max-width:470px){
+ .bar [data-ip-slot]+.mode-toggle{margin-left:7px}
+}
 .brand img{transform:rotate(-9deg);margin-right:12px;border-radius:9px;box-shadow:0 3px #b87907}
 .brand span{color:#ffdf50}
 .return{margin-left:auto;padding:9px 17px;border:1px solid #ffffff42;border-radius:40px;color:#e0dfeb}
@@ -57,6 +70,20 @@ a:hover,button:hover{color:var(--accent)}
 .mochi .showpiece{--phone:max(155px,min(39%,25svh));--guide-left:calc(46.5% - var(--phone) * .6 - var(--guide-width) / 2)}
 .mochi .case-guide{top:max(-1vw,-18px)}
 [data-mode=day] .showpiece:before{filter:brightness(.58) saturate(1.5);opacity:.65}
+/* Restore the MINT BUG cover layout around the same gallery and controls. */
+:root[data-ip=mint]{--ink:#0b0b13}
+[data-ip=mint] .brand img{box-shadow:0 3px #539a7a}
+[data-ip=mint] .brand span{color:var(--mint)}
+[data-ip=mint] .hero:before{background:radial-gradient(closest-side at 73% 52%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 124%)}
+[data-ip=mint] .hero:after{mask-image:radial-gradient(ellipse 48% 65% at 75% 54%,#0009,transparent)}
+[data-ip=mint] .showpiece{padding-top:0}
+[data-ip=mint] .showpiece:before,[data-ip=mint] .case-guide{display:none}
+[data-ip=mint] .shot.pending.near .expand{background-image:url(mark-mint.svg?v=dual1)}
+[data-ip=mint] nav{background:#0b0b13ee}
+[data-ip=mint] .more{background:#0c0c14}
+@media(min-width:851px){
+ [data-ip=mint] .lead{padding-block:clamp(56px,6vw,108px) clamp(66px,7vw,130px)}
+}
 .label{color:#d6d6e3;font-size:clamp(14px,1.02vw,18px);gap:1em}
 .label b{color:var(--accent);font-size:1.12em;font-weight:700;font-variant-numeric:tabular-nums}
 .label i{width:38px;height:1px;background:currentColor;opacity:.5}

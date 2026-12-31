@@ -5,13 +5,20 @@
   const site = new URL('../', document.currentScript.src);
   const file = location.protocol === 'file:';
   const phone = matchMedia('(max-width: 620px), (max-height: 500px) and (pointer: coarse)');
+  // Keep the existing tab's conversation when the visitor changes IP.
   const key = 'nie:chat:reef:v1';
+  const identity=window.NieIdentity;
+  // Card images follow the active IP even when a turn was saved in the other skin.
+  const portraits=identity.mint
+    ? {home:'close.webp',about:'face.webp',works:'linkflow.webp',stack:'tools.webp',lab:'coding.webp'}
+    : {home:'reef/share.webp',about:'reef/avatar.svg',works:'reef/linkflow.webp',stack:'reef/tools.svg',lab:'reef/coding.webp'};
+  const tools=window.NieNavigator;
   const projects = {linkflow:'LINKFLOW', meeting:'Meeting Copilot', mochi:'Mochi Fit Sleep', coding:'AI Coding Starter'};
   const prompts = {
     home: [
-      ['第一次来，推荐先看哪个项目？','Where should I start?'],
-      ['小聆能帮我做哪些会议工作？','How does Meeting Copilot help with meetings?'],
-      ['带我看一次三维仓库出货','Show me how a shipment leaves the warehouse.']
+      ['给我一个只看 AI 的两分钟路线','Plan a two-minute AI tour'],
+      ['帮我对比安卓和 iOS 的手环页面','Compare Android and iOS band screens'],
+      ['帮我播放车辆运输录屏','Play the truck delivery demo']
     ],
     linkflow: [
       ['一箱货是怎么入库上架的？','How does a box get onto a shelf?'],
@@ -48,12 +55,14 @@
     sleep:['晨间记录怎么回顾一周的作息？','Can I review a week of sleep check-ins?'],
     account:['如何管理健康数据授权？','How do I manage health data permissions?'],
     notes:['有哪些值得读的开发笔记？','Which development notes should I read?'],
-    lab:['AI 实验室里可以试什么？','What can I try in the AI lab?'],
+    lab:['会议数据不能出内网，怎么配？','Configure the lab for a private network'],
     stack:['NIE 常用什么技术做项目？','Which technologies does NIE use?'],
     about:['介绍一下 NIE 的开发方向','What kind of software does NIE build?'],
     workbench:['哪些项目用到了 AI？','Which projects use AI?']
   };
   const icons = {
+    mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8',
+    settings:'M4 7h4m4 0h8M4 17h9m4 0h3M8 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0m5 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0',
     menu:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
     close:'M6 6l12 12M18 6 6 18', arrow:'M4 12h15m-6-6 6 6-6 6',
     send:'M12 20V4M5 11l7-7 7 7', stop:'M6 6h12v12H6z',
@@ -110,6 +119,14 @@
   const chips = pick('.nc-prompts'), langButton = pick('.nc-lang'), status = pick('.nc-source');
   const notice = pick('.nc-live'), policy = pick('#nc-policy');
   const avatar = toggle.querySelector('.nie-mini');
+  const settings=el('button','nc-options'),mic=el('button','nc-mic'),links=el('div','nc-extra');
+  mic.type=settings.type='button';
+  mic.append(icon('mic'));settings.append(icon('settings'));
+  send.before(mic);langButton.before(settings);
+  intro.append(links);
+  mic.onclick=()=>tools.voice(input,lang);
+  settings.onclick=tools.settings;
+  chat.addEventListener('close',tools.stop);
   for (const cls of ['.nc-face','.nc-drawing']) {
     const copy = avatar.cloneNode(true);
     copy.removeAttribute('hidden');
@@ -153,7 +170,7 @@
       records = saved.slice(-18).filter(r=>r?.q && r?.answer).map(r=>({
         q:str(r.q,2000), answer:str(r.answer,16000), cards:cardsOf(r.cards),
         mode:r.mode==='cloud'?'cloud':'local', lang:r.lang==='en'?'en':'zh',
-        suggestions:questionList(r.suggestions), page:str(r.page,300)
+        suggestions:questionList(r.suggestions), page:str(r.page,500),actions:tools.clean(r.actions),voted:r.voted===true
       }));
     } catch { records=[]; }
   }
@@ -172,20 +189,23 @@
     const project=match?.[1] || (Object.hasOwn(projects,lab) ? lab : '') || (Object.hasOwn(projects,selected) ? selected : '');
     const query=new URLSearchParams();
     for (const [k,v] of params) {
-      if (['view','shelf','platform','theme','project'].includes(k) && /^[a-z0-9-]{1,32}$/.test(v)) query.set(k,v);
+      if (['view','shelf','platform','theme','project','shot'].includes(k) && /^[a-z0-9-]{1,32}$/.test(v)) query.set(k,v);
     }
+    if(scene==='lab'&&window.NieLab)for(const [k,v] of Object.entries(window.NieLab.state()))query.set(k,v);
     const sub=query.get('view');
     const chapter=match && [...document.querySelectorAll('main [data-view]')].find(node=>node.dataset.view===sub);
     const section=chapter?.querySelector('.label')?.lastChild?.textContent.trim() || '';
     const detail=match ? sub : scene;
     const rootPath=match ? '/cases/'+project+'/' : scene==='home' ? '/' : '/'+(scene==='works' && project ? project : scene);
-    return {page:rootPath+(query.size?'?'+query:''),project,detail,section};
+    const frame=chapter&&[...chapter.querySelectorAll('figure[data-shot]')].find(f=>f.dataset.shot===query.get('shot'));
+    return {page:rootPath+(query.size?'?'+query:''),project,detail,section:frame?.querySelector('img')?.alt||section};
   }
   function alternatives(){
     const last=records.at(-1);
     if (last?.page===view.page && last.lang===lang && last.suggestions.length) return last.suggestions;
     const promptsForPage=(prompts[view.project] || prompts.home).slice();
     if (Object.hasOwn(detailPrompts,view.detail)) promptsForPage.unshift(detailPrompts[view.detail]);
+    if(view.page.includes('shot='))promptsForPage.unshift(['请讲解这一屏','Explain this screen']);
     return promptsForPage.slice(0,3).map(pair=>tr(...pair));
   }
   function paintStatus(){
@@ -196,6 +216,7 @@
     chat.dataset.service=state;
     pick('.nc-intro p').textContent=mode==='offline' ?
       tr('暂时无法连接对话服务，可以先用快捷导航浏览作品。','Chat is unavailable. Use shortcuts to explore the projects.') :
+      view.detail==='lab' ? tr('描述你的需求，先看看方案会改动哪些选项。','Describe your needs to preview a plan.') :
       view.project ? tr('可以问我这个项目的功能、设计和技术实现。','Ask me about its features, design or implementation.') :
       lang==='zh' && welcome ? welcome :
       tr('我能介绍这里的四个项目，也能帮你找到具体的功能页面。','I can introduce all four projects and point you to specific screens.');
@@ -237,6 +258,9 @@
     pick('.nc-menu span').textContent=tr('快捷导航','Shortcuts');
     label(pick('.nc-close'),tr('关闭对话','Close chat'));
     label(latest,tr('回到最新消息','Jump to latest'));
+    label(settings,tr('语音与记忆','Voice and memory'));
+    label(mic,tr('语音输入','Voice input'));
+    tools.shortcuts(links,lang);
     box.setAttribute('aria-label',tr('对话记录','Conversation'));
     clear.replaceChildren(icon('delete'),document.createTextNode(tr('清空记录','Clear chat')));
     confirm.querySelector('span').textContent=tr('清空此会话？','Clear this conversation?');
@@ -246,12 +270,14 @@
     pick('.nc-place').textContent=project ? project+(view.section && lang==='zh'?' · '+view.section:'') :
       tr('NIE 的作品集','NIE’s portfolio');
     pick('.nc-intro h3').textContent=project ? tr('聊聊 ','Explore ')+project :
+      identity.mint ? tr('欢迎来到数字工作室','Welcome to NIE’s digital studio') :
       tr('欢迎来到海底工作室','Welcome to NIE’s undersea studio');
     paintControls();
     setFollowups();
     document.dispatchEvent(new CustomEvent('nie:language',{detail:lang}));
   }
   function renderCards(record,node) {
+    if(record.answer)tools.render(record,node,dismiss,!records.includes(record),persist);
     if (!record.cards.length) return;
     const group=el('div','nc-cards');
     for(const c of record.cards){
@@ -260,7 +286,7 @@
       if (c.image) {
         const img=el('img');
         img.alt='';
-        img.src=c.image;
+        img.src=Object.hasOwn(portraits,c.id) ? new URL('assets/'+portraits[c.id],site).href : c.image;
         img.decoding='async';
         img.onerror=()=>img.remove();
         link.append(img);
@@ -367,7 +393,7 @@
     failed.append(warning);
     notice.textContent=message;
   }
-  async function ask(raw) {
+  async function ask(raw,explicitPage='') {
     const q=raw.trim();
     if (!q || active) return;
     if (q.length>maxChars) {
@@ -377,7 +403,9 @@
     }
     if(failed){failed.remove();failed=null;}
     view=context();
-    const request={question:q,page:view.page,context:compactContext(),lang};
+    if(explicitPage)view.page=explicitPage;
+    tools.stop();
+    const request={question:q,page:view.page,context:compactContext(),lang,ipTheme:identity.ip};
     const data={q,answer:'',page:view.page,lang,cards:[],suggestions:[]};
     const job={...row(data),q,controller:new AbortController(),mode:'',answer:''};
     active=job;
@@ -432,6 +460,7 @@
           mode=data.mode;
           data.answer=job.answer;
           data.cards=cardsOf(event.cards);
+          data.actions=tools.clean(event.actions);
           data.suggestions=questionList(event.suggestions);
           renderCards(data,job.block);
           records.push(data);
@@ -467,7 +496,8 @@
       chat.style.setProperty('--nc-offset',Math.round(v.offsetTop)+'px');
     }
   }
-  function open(){
+  function open(sync=true){
+    if(sync)window.NieStory?.sync();
     view=context();
     if(!active && !failed)history();
     confirm.hidden=true;
@@ -494,6 +524,7 @@
   clear.onclick=()=>{confirm.hidden=false;pick('.nc-no').focus({preventScroll:true});};
   pick('.nc-no').onclick=cancelClear;
   pick('.nc-yes').onclick=()=>{
+    tools.stop();
     active?.controller.abort();
     active=null;
     records=[];
@@ -551,6 +582,10 @@
   window.visualViewport?.addEventListener('resize',()=>{if(chat.open){layout();scroll();}});
   window.visualViewport?.addEventListener('scroll',()=>{if(chat.open)layout();});
   document.addEventListener('nie:chat',e=>{e.preventDefault();open();});
+  document.addEventListener('nie:explain',e=>{
+    open(false);
+    ask(tr('请讲解这一屏','Explain this screen'),e.detail.page);
+  });
   addEventListener('pagehide',()=>{
     if(active){active.controller.abort();active=null;}
     if(chat.open)dismiss();

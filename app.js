@@ -16,7 +16,8 @@
   const hero = $('.hero .art');
   const playback = $('.playback');
   const films = new Set(window.NIE_CLIPS || []);
-  const clip = id => 'reef-' + id + '.mp4';
+  const mint = window.NieIdentity.mint;
+  const clip = id => (mint ? 'nie-' : 'reef-') + id + '.mp4';
   const playOnce = new Set(['01', '01m', '04x', '07'].map(clip));
   let activeArt, activePlayer, paused = reduced.matches;
   let queued = false;
@@ -35,8 +36,62 @@
   });
   narrow.addEventListener('change', () => toggleMenu(false));
 
+  const switcher=$('.switch-pose');
+  let poseIndex=0;
+  // The hero poses share the same illustration layout, with separate phone photography.
+  const poses = () => portrait.matches ? [['close-v','递出键帽'],['full-v','全身']]
+    : [['close','递出键帽'],['middle','拿起键帽'],['full','全身']];
+  const digits = n => String(n).padStart(2,'0');
+  function drawPoses() {
+    const track = $('#pose-track');
+    track.replaceChildren();
+    $('#pose-total').textContent = digits(poses().length);
+    poses().forEach(([, label], i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-pressed', String(i === poseIndex));
+      button.onclick = () => setPose(i);
+      track.append(button);
+    });
+  }
+
+  let request = 0;
+  async function setPose(i, force = false) {
+    if (poseIndex === i && !force) return;
+    const id = ++request;
+    poseIndex = i;
+    $('#pose-count').textContent = digits(i + 1);
+    all('#pose-track button').forEach((b,k) => b.setAttribute('aria-pressed', String(i === k)));
+    const image = new Image();
+    image.alt = '';
+    image.src = 'assets/' + poses()[i][0] + '.webp';
+    try { await image.decode(); } catch { return; }
+    if (id !== request) return;
+    const frame = document.createElement('picture');
+    frame.append(image);
+    for (const stale of all('picture.retire', hero)) stale.remove();
+    const previous = $('picture', hero);
+    previous?.classList.add('retire');
+    frame.classList.add('enter');
+    hero.prepend(frame);
+    if (previous) {
+      hero.insertBefore(previous,frame);
+      setTimeout(() => previous.remove(), reduced.matches ? 0 : 650);
+    }
+  }
+  function cyclePose() {
+    switcher.classList.add('press');
+    setTimeout(() => switcher.classList.remove('press'),170);
+    setPose((poseIndex + 1) % poses().length);
+  }
+  if(mint) {
+    switcher.onclick=cyclePose;
+    drawPoses();
+  }
   const showAlbum=()=>{album.showModal();playCurrent();};
-  $('.look-link').onclick = $('.view-album').onclick = showAlbum;
+  $('.look-link').onclick=showAlbum;
+  if (!mint) $('.view-album').onclick=showAlbum;
   document.addEventListener('keydown', e => {
     if(e.key==='Escape' && header.classList.contains('open')){
       toggleMenu(false);
@@ -44,7 +99,10 @@
     }
     if(e.key.toLowerCase()==='n' && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey &&
        activeArt===hero && !header.classList.contains('open') && !document.querySelector('dialog[open]') &&
-       !e.target.closest('input,textarea,select,[contenteditable]'))showAlbum();
+       !e.target.closest('input,textarea,select,[contenteditable]')) {
+      if(mint && !switcher.hidden)cyclePose();
+      else showAlbum();
+    }
   });
 
   // The section at the viewport's reading line owns the only background decoder.
@@ -80,6 +138,7 @@
   function updateControls() {
     const finished = activePlayer?.ended;
     playback.hidden = !activePlayer;
+    if (mint) switcher.hidden=$('.poses').hidden=activeArt===hero && !!activePlayer;
     playback.classList.toggle('paused', paused || !!finished);
     playback.title = finished ? '重播视频' : paused ? '播放视频' : '暂停视频';
     playback.setAttribute('aria-label', playback.title);
@@ -156,6 +215,11 @@
     playCurrent();
   });
   portrait.addEventListener('change', () => {
+    if (mint) {
+      poseIndex=0;
+      drawPoses();
+      setPose(0,true);
+    }
     if (activeArt === hero) selectMedia(hero, true);
   });
   document.addEventListener('visibilitychange', playCurrent);
@@ -276,6 +340,11 @@
   all('.shots button').forEach(b => b.onclick = () => {
     selectButton(b);
     const img = $('.photo img');
+    if(mint){
+      img.alt='NIE · '+b.textContent;
+      img.src='assets/'+b.dataset.shot+'.webp';
+      return;
+    }
     img.alt = '海绵宝宝 · ' + b.textContent;
     img.src = 'assets/reef/' + b.dataset.shot + '.svg';
     $('.details p').textContent = {

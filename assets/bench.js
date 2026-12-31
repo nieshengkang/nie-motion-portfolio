@@ -14,6 +14,7 @@
       intro: '我把一箱货的行程串成了三维回放。选中货位就能看上架过程，跟着车辆还能看到卸货和签收。',
       // Portfolio 46ae1ed. LINKFLOW 7224f3d, 8f8ff18, a0af45f.
       history: [
+        ['2026-12-31', '作品站更新', '海底地图新增货位追踪体验，可在 NIE 里点播车辆运输和补货上架。'],
         ['2026-12-30', '作品站更新', '新增两段操作录屏，分别演示补货上架和车辆运输。'],
         ['2026-12-29', '项目开发', '调度员可以跟踪车辆出园、到站卸货，最后查看签收回执。'],
         ['2026-12-22', '项目开发', '回放中可以单独定位货位，对照货物路线和设备信号。'],
@@ -27,6 +28,7 @@
       intro: '我想在开会时就能查清一条需求的来历。小聆把讨论、解释和文档原文放在一起，会后还能检索纪要。',
       // Portfolio f4a194c. Desktop e9115c5, v1.13.2 and v1.12.2 release notes.
       history: [
+        ['2026-12-31', '作品站更新', '加入第 18 分钟的关单推演，NIE 可以定位并讲解具体截图。'],
         ['2026-12-30', '作品站更新', '小聆案例扩充至 34 个界面，补充云端配置、MCP 接入和费用统计。'],
         ['2026-12-28', '桌面试用', '在 v1.15.3 本地试用版中调整会议工作台、历史纪要和设置页的布局。'],
         ['2026-12-24', '产品发布', '发布 Windows 版 v1.13.2，修复首次导览遮挡隐私授权弹窗的问题。'],
@@ -40,6 +42,7 @@
       intro: '多个 AI 同时写代码，哪些任务已经合并，哪些还在等验收？我把任务、分支和设计稿放进同一个项目看板。',
       // Portfolio feed652. Starter 431a5af, cacbecf, 1d4a069.
       history: [
+        ['2026-12-31', '作品站更新', '新增双端盘点验收互动和实验室协作样例。'],
         ['2026-12-30', '作品站更新', '用仓储盘点案例展示扫码、复核两项任务如何分头开发。'],
         ['2026-12-29', '项目开发', '新增桌面项目看板，启动项目时可以选择新版或经典布局。'],
         ['2026-12-29', '项目开发', '把移动端和桌面端设计稿关联到对应的开发任务与验收记录。'],
@@ -57,6 +60,7 @@
       intro: '我给煤球设计了日间和夜间两套界面。白天跟着它运动打卡，晚上听雨放松，第二天醒来再记下感受。',
       // Portfolio 46ae1ed. Mochi 114ae54, 1bf8dde, 9413a6c.
       history: [
+        ['2026-12-31', '作品站更新', '新增手环断连互动，可在 NIE 里并排查看 Android 和 iOS 设计。'],
         ['2026-12-30', '作品站更新', '补齐登录和手环设计，可切换 Android、iOS 及日间、夜间主题。'],
         ['2026-12-21', '项目开发', '完成晨记服务，支持回看近七天的记录和修改记录日期。'],
         ['2026-12-18', '界面设计', '完成双端 App 概念稿，分别设计登录、配对手环和运动回顾。'],
@@ -111,6 +115,20 @@
   </div>`;
 
   const tabs = [...root.querySelectorAll('[role="tab"]')];
+  window.NieUpdates=Object.fromEntries(projects.map(p=>[p.id,p.history[0]]));
+  if(!offline)fetch('/nie-api/reports').then(res=>res.ok?res.json():null).then(data=>{
+    if(!Array.isArray(data?.reports)||!data.reports.length)return;
+    const shelf=document.createElement('div');
+    shelf.className='wb-reports';
+    for(const report of data.reports){
+      const details=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');
+      summary.textContent=report.title;
+      p.textContent=report.body;
+      details.append(summary,p);
+      shelf.append(details);
+    }
+    root.querySelector('.wb-body').append(shelf);
+  }).catch(()=>{});
   const panels = [...root.querySelectorAll('[role="tabpanel"]')];
   function activate(index) {
     tabs.forEach((tab, i) => {

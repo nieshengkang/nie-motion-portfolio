@@ -1,17 +1,20 @@
 /* Both the public site and the independent case pages use this companion. */
-#guide,#nie-chat{
+:root:not([data-ip=mint]) :is(#guide,#nie-chat){
   --hub-bg:#061e31;--hub-panel:#0c2e45;--hub-rail:#153e53;
   --hub-ink:#fffcf0;--hub-muted:#b1d2de;--hub-line:#ade6f437;
   --hub-accent:#ffde51;--hub-alt:#75e8de;--hub-action-ink:#062137;
   --nc-coral:#ff9682
 }
-[data-mode=day] :is(#guide,#nie-chat){
+:root:not([data-ip=mint])[data-mode=day] :is(#guide,#nie-chat){
   --hub-bg:#effafa;--hub-panel:#fff;--hub-rail:#def3f3;
   --hub-ink:#042940;--hub-muted:#435f6e;--hub-line:#0c536733;
   --hub-accent:#075e72;--hub-alt:#00736e;--hub-action-ink:#fff;
   --nc-coral:#a4402e
 }
-/* The avatar is a still illustration, including while opening, focusing, and switching themes. */
+/* MINT BUG inherits the studio palette in the home page and standalone cases. */
+[data-ip=mint] :is(#guide,#nie-chat){--nc-coral:#ff9682}
+[data-ip=mint][data-mode=day] :is(#guide,#nie-chat){--nc-coral:#a4402e}
+/* Keep the Reef illustration still while opening, focusing and switching day mode. */
 #guide,#mini-toggle,#nie-chat,#nie-chat :is(.nc-top,.nc-face,.nc-intro,.nc-window,.nc-scroll,.nc-drawing),
 :is(#guide,#nie-chat) .nie-mini{
   animation:none;transition:none;transform:none
@@ -37,6 +40,44 @@ body.portfolio #guide{bottom:max(92px,11svh)}
   radial-gradient(circle at 50% 50%,#062137 6%,transparent 8%),radial-gradient(circle at 72% 50%,#062137 6%,transparent 8%),#ffde51;
   border:2px solid #062137
 }
+[data-ip=mint] #mini-toggle{
+  isolation:isolate;border:0;background:none;box-shadow:none;padding:0;
+  transition:transform .28s cubic-bezier(.21,.77,.26,1)
+}
+[data-ip=mint] #mini-toggle::before{
+  content:"";position:absolute;inset:18% 3% 0;border-radius:50%;z-index:-1;
+  background:linear-gradient(145deg,#e7dcff,#94baff 60%,#cffaeb);border:2px solid #f4edff;box-shadow:0 5px 25px #0707274d
+}
+[data-ip=mint] #mini-toggle[aria-haspopup=dialog]::after{
+  top:4%;right:0;width:27%;aspect-ratio:1.06;background-color:#b4f6d1;
+  border-color:#27233a;transform:rotate(5deg)
+}
+[data-ip=mint] #mini-toggle:hover{transform:translateY(-3px) rotate(4deg)}
+[data-ip=mint] #mini-toggle:active{transform:scale(.95)}
+[data-ip=mint] .opening .nie-mini{display:block;width:100%;height:auto;overflow:visible}
+[data-ip=mint] :is(#guide,#nie-chat) .nie-mini{background:transparent;border-radius:0;overflow:visible}
+[data-ip=mint] #mini-toggle .nie-mini{clip-path:ellipse(53% 49% at 50% 50%);filter:drop-shadow(0 1px 1px #210d275c)}
+[data-ip=mint] #guide.tiny #mini-toggle::before{display:none}
+[data-ip=mint] #guide.tiny img{filter:drop-shadow(0 2px 6px #1418256b)}
+@media(prefers-reduced-motion:no-preference){
+  [data-ip=mint] .nie-mini :is(.nie-head,.nie-eyes,.nie-arm,.nie-spark){transform-box:fill-box;transform-origin:center}
+  [data-ip=mint] .nie-mini .nie-head{transform-origin:50% 95%;animation:nie-nod 5.8s infinite ease-in-out}
+  [data-ip=mint] .nie-mini .nie-eyes{animation:nie-blink 5.7s infinite}
+  [data-ip=mint] .nie-mini .nie-arm{transform-origin:25% 96%;transform:rotate(14deg)}
+  [data-ip=mint] .nie-mini .nie-spark{animation:nie-twinkle 3s infinite ease-in-out}
+  [data-ip=mint] #guide:is(:hover,[data-pose=wave]) .nie-arm{animation:nie-wave .66s ease-in-out 3}
+  [data-ip=mint] #guide[data-pose=think] .nie-head{animation:none;transform:rotate(-10deg)}
+  [data-ip=mint] #guide[data-pose=think] .nie-arm{animation:none;transform:rotate(-53deg)}
+  [data-ip=mint] #guide[data-pose=sleep] .nie-eyes{animation:none;transform:scaleY(.14)}
+  [data-ip=mint] #guide[data-pose=sleep] .nie-head{animation:none;transform:rotate(13deg) translateY(4px)}
+  [data-ip=mint] #guide[data-pose=sleep] .nie-arm{animation:none;transform:translateY(22px)}
+  [data-ip=mint] #guide[data-pose=blink] .nie-eyes{animation:nie-wink 1.3s infinite}
+}
+@keyframes nie-nod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2px)}}
+@keyframes nie-blink{0%,42%,46%,51%,55%,100%{transform:scaleY(1)}44%,53%{transform:scaleY(.1)}}
+@keyframes nie-wink{0%,60%,100%{transform:scaleY(1)}25%{transform:scaleY(.1)}}
+@keyframes nie-wave{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes nie-twinkle{0%,100%{opacity:.2;transform:scale(.45)}50%{opacity:1;transform:scale(1)}}
 #guide.tiny #mini-toggle{width:44px;padding:0}
 #guide.tiny #mini-toggle::after{display:none}
 #guide [hidden]{display:none!important}
@@ -59,6 +100,8 @@ body.portfolio #guide{bottom:max(92px,11svh)}
 #guide .guide-jumps>*{font-size:13px;padding:12px 3px;text-align:center;border-radius:10px;background:var(--hub-rail);font-weight:600}
 #guide .guide-jumps>:is(:hover,:focus-visible){background:var(--hub-accent);color:var(--hub-action-ink)}
 .guide-bottom{justify-content:flex-end}
+[data-ip=mint] .guide-bottom{justify-content:space-between}
+[data-ip=mint] #mini-action{color:var(--hub-accent)}
 .guide-bottom button{color:var(--hub-muted);padding:8px 0;font-size:13px;min-height:38px}
 #mini-close:hover,.guide-bottom button:hover{color:var(--hub-accent)}
 @media(max-width:850px),(max-aspect-ratio:4/5){
@@ -148,6 +191,17 @@ body:has(#nie-chat[open]){overflow:hidden}
 }
 #nie-chat .nc-drawing .nc-icon{position:absolute;top:16%;right:calc(50% + 65px);color:var(--nc-coral);fill:currentColor}
 #nie-chat .nc-drawing .nc-icon:last-child{left:calc(50% + 64px);top:62%;color:var(--hub-accent);width:13px}
+[data-ip=mint] #nie-chat::backdrop{background:#09091424}
+[data-ip=mint] #nie-chat .nc-face{background:linear-gradient(140deg,#e2d4ff,#9fdde3);border:0}
+[data-ip=mint] #nie-chat .nc-drawing::before{
+  background:
+    radial-gradient(var(--hub-line) 1px,transparent 1.2px) center/14px 14px,
+    radial-gradient(ellipse at 58% 73%,color-mix(in srgb,var(--hub-alt) 23%,transparent),transparent 57%),
+    radial-gradient(ellipse at 40% 61%,color-mix(in srgb,var(--hub-accent) 27%,transparent),transparent 63%);
+  mask-image:radial-gradient(ellipse,black 32%,transparent 75%)
+}
+[data-ip=mint] #nie-chat .nc-drawing .nie-mini{box-shadow:none;border:0;filter:drop-shadow(0 5px 3px #06061123)}
+[data-ip=mint] #nie-chat .nc-drawing .nie-mini+.nc-icon{color:var(--hub-alt)}
 #nie-chat .nc-intro h3{font-size:24px;letter-spacing:-.045em;line-height:1.3;margin:0 0 8px;text-wrap:balance}
 #nie-chat .nc-intro p{color:var(--hub-muted);font-size:14px;line-height:1.65;max-width:24em;margin:auto;text-wrap:balance}
 #nie-chat .nc-prompts{display:grid;gap:8px}
@@ -221,6 +275,78 @@ body:has(#nie-chat[open]){overflow:hidden}
   margin:9px 0 0;color:var(--hub-muted)
 }
 #nie-chat #nc-policy .nc-icon{margin-top:1px}
+
+/* The same controls work in the main studio and individual case pages. */
+#nie-chat .nc-drawing{height:76px;margin:3px auto 14px}
+#nie-chat .nc-intro{padding-bottom:12px}
+#nie-chat .nc-mic{border-radius:12px;height:40px;width:36px;flex:none;color:var(--hub-alt)}
+#nie-chat .nc-mic:hover{background:var(--hub-rail)}
+#nie-chat .nt-links,#nie-chat .nt-actions,#nie-chat .nt-feedback,#nie-chat .nt-feedback>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;align-self:stretch}
+#nie-chat .nt-links{justify-content:center;margin-top:11px}
+#nie-chat .nt-links a,#nie-chat .nt-actions button{display:inline-flex;justify-content:center;align-items:center;min-height:36px;border:1px solid var(--hub-line);background:var(--hub-rail);border-radius:13px;color:var(--hub-alt);padding:5px 12px;font-size:13px;font-weight:650;line-height:1.35}
+#nie-chat .nt-actions button{min-height:42px;border-radius:12px;text-align:left}
+#nie-chat .nt-actions button:first-child{background:var(--hub-accent);color:var(--hub-action-ink)}
+#nie-chat .nt-links a:hover,#nie-chat .nt-actions button:hover{border-color:var(--hub-accent)}
+#nie-chat .nt-links .nt-resume{width:100%;color:var(--hub-accent);text-wrap:balance}
+#nie-chat .nt-feedback{justify-content:space-between;gap:3px;border-top:1px solid var(--hub-line);font-size:12px;color:var(--hub-muted)}
+#nie-chat .nt-feedback button{min-height:36px;padding:0 4px}
+#nie-chat .nt-feedback>button{color:var(--hub-alt)}
+#nie-chat .nt-feedback button:hover{color:var(--hub-accent)}
+#nie-chat .nt-feedback>div{gap:5px}
+#nie-chat .nc-cards{order:1}
+#nie-chat .nt-feedback{order:2}
+#nie-chat .nc-source{white-space:nowrap}
+.bar .dive-entry,.chapter .explain-shot{font-weight:650;font-size:14px;color:var(--accent);padding:9px 14px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:18px;margin-left:22px}
+.chapter .explain-shot{margin:13px 0 0;min-height:40px}
+.chapter .phone-grid figure{scroll-margin-top:calc(var(--rail) + 88px)}
+.chapter .phone-grid .nie-focused .shot{outline:3px solid var(--accent);outline-offset:3px}
+.chapter .explain-shot:hover,.bar .dive-entry:hover{background:color-mix(in srgb,currentColor 13%,transparent)}
+body:has(#nie-tool[open]){overflow:hidden}
+#nie-tool{--tool-ink:#f7fcfc;--tool-dim:#bad8e1;--tool-ground:#06253c;--tool-fg:#ffdf50;--tool-bg:#072039;--tool-border:#9fe2eb55;--tool-fill:#123a50;
+  color:var(--tool-ink);background:var(--tool-ground);font:500 15px/1.6 Space,"Microsoft YaHei",sans-serif;border:1px solid var(--tool-border);
+  padding:0;box-shadow:0 22px 94px #00172766;border-radius:24px;max-height:91dvh;max-width:none;width:min(92vw,480px);margin:auto;inset:0;overscroll-behavior:contain}
+[data-mode=day] #nie-tool{--tool-ink:#082a44;--tool-dim:#34566a;--tool-ground:#f6fbfc;--tool-fg:#08596c;--tool-bg:#fff;--tool-border:#13506644;--tool-fill:#deeff3}
+[data-ip=mint] #nie-tool{
+  --tool-ink:var(--hub-ink);--tool-dim:var(--hub-muted);--tool-ground:var(--hub-panel);--tool-fg:var(--hub-accent);
+  --tool-bg:var(--hub-action-ink);--tool-border:var(--hub-line);--tool-fill:var(--hub-rail)
+}
+#nie-tool::backdrop{background:#021323aa;backdrop-filter:blur(4px)}
+#nie-tool.nt-wide{width:min(940px,95vw)}
+#nie-tool .nt-header{position:sticky;z-index:1;top:0;background:var(--tool-ground);display:flex;justify-content:space-between;align-items:center;padding:16px 20px 12px 24px;border-bottom:1px solid var(--tool-border)}
+#nie-tool .nt-header h2{font-size:21px;font-weight:700;line-height:1.35;letter-spacing:0;color:inherit;margin:0}
+#nie-tool .nt-content{padding:20px 24px 24px}
+#nie-tool button,#nie-tool a,#nie-tool select,#nie-tool textarea{color:inherit;background:var(--tool-fill);padding:9px 14px;border-radius:13px;border:1px solid var(--tool-border);font:inherit}
+#nie-tool textarea{padding:12px;resize:vertical;width:100%;min-height:110px}
+#nie-tool button,#nie-tool a{font-weight:650;cursor:pointer;font-size:14px;min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+#nie-tool button:hover,#nie-tool a:hover,#nie-tool :focus-visible{border-color:var(--tool-fg)}
+#nie-tool .nt-header button{width:40px;min-height:40px;font-size:24px;line-height:1;border:0;border-radius:50%}
+#nie-tool .nt-primary{color:var(--tool-bg);background:var(--tool-fg);margin-left:7px}
+#nie-tool label{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:650;padding:6px 0 9px;cursor:pointer}
+#nie-tool input{width:18px;height:18px;accent-color:var(--tool-fg)}
+#nie-tool p{line-height:1.7;font-size:14px;color:var(--tool-dim);margin:0 0 16px}
+#nie-tool p.nt-status{color:var(--tool-fg);margin-top:10px}
+#nie-tool video{width:100%;max-height:61dvh;border-radius:13px;margin-bottom:10px;background:#000}
+#nie-tool .nt-phones{display:flex;justify-content:center;gap:4%;margin-bottom:16px}
+#nie-tool figure{flex:0 1 46%;max-width:min(46%,27vh);text-align:center}
+#nie-tool figure a:first-child{display:block;border:0;padding:0;background:none}
+#nie-tool figure a:last-child{font-size:13px;padding:6px 8px;margin-top:10px}
+#nie-tool figure img{width:100%;height:auto;display:block;border-radius:10%/5%}
+@media(max-width:470px){
+  #nie-tool .nt-content{padding:14px}
+  #nie-tool .nt-header{padding:10px 14px}
+  #nie-tool .nt-header h2{font-size:18px}
+  .bar .dive-entry{font-size:12px;margin-left:10px;padding:7px}
+  .chapter .phone-grid .explain-shot{font-size:12px;padding:7px 10px}
+  #nie-chat .nc-menu span{display:none}
+  #nie-chat .nc-top .nc-menu{width:var(--nc-size)}
+}
+@media(max-width:420px){
+  .bar .return{width:35px;height:35px;justify-content:center;padding:0}
+  .bar .return span{display:none}
+}
+@media(max-width:350px){.bar .brand img{display:none}}
+@media(min-width:851px) and (max-width:1180px){.portfolio #nav{gap:1.45vw}}
+@media(max-width:850px){.portfolio .open #nav{max-height:calc(100dvh - 75px);overflow:auto}}
 #nie-chat .nc-live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @keyframes nc-dots{from{opacity:.3;transform:translateY(1px)}to{opacity:1;transform:translateY(-2px)}}
 @media(hover:hover){

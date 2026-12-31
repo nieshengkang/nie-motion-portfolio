@@ -170,7 +170,10 @@
     source: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>',
     check: '<circle cx="11" cy="11" r="8"/><path d="m17 17 5 5M7 11l3 3 5-6"/>',
     result: '<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/>',
-    lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>'
+    lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+    launch: '<circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z"/>',
+    undo: '<path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12h-4"/>',
+    send: '<path d="M3 12h18m-7-7 7 7-7 7"/>'
   };
   const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[name] + '</svg>';
   const action = (name, text, symbol) =>
@@ -179,7 +182,7 @@
   const fields = Object.keys(catalog);
   const defaults = p => Object.fromEntries(fields.map((key, i) => [key, p.picks[i]]));
   const selections = presets.map(defaults);
-  let current = 0;
+  let current = 0, previous = null, pending = null, lastRun = null;
   // Only catalog identifiers may travel in a link. Never interpolate URL text into the report.
   function fromUrl() {
     if (location.pathname !== '/lab') return;
@@ -193,15 +196,24 @@
       if (Object.hasOwn(catalog[k].options, selected)) selections[index][k] = selected;
     }
   }
-  function remember() {
-    if (location.protocol === 'file:') return;
+  function configURL() {
     const chosen = presets[current], standard = defaults(chosen);
     const query = new URLSearchParams({project:chosen.id});
     for (const k of fields) if (get(k) !== standard[k]) query.set(k,get(k));
-    history.replaceState(history.state,'','/lab?'+query);
+    return '/lab?'+query;
+  }
+  function remember() {
+    if (location.protocol !== 'file:') history.replaceState(history.state,'',configURL());
   }
   fromUrl();
-  addEventListener('popstate',()=>{fromUrl();render();});
+  addEventListener('popstate',()=>{
+    dialog.close();
+    work.close();
+    previous = null;
+    fromUrl();
+    render();
+    linked();
+  });
   const get = key => selections[current][key];
   const option = key => catalog[key].options[get(key)];
   const value = key => option(key)[0];
@@ -212,10 +224,14 @@
     <div class="nl-wrap">
       <div class="nl-header">
         <div><span class="ink">Agent lab</span><h2 id="lab-title">AI 实验室<span>.</span></h2></div>
-        <div class="nl-intro">
-          <p>挑一个场景，搭一套智能体方案。</p>
-          <p>${icon('lock')}浏览器本地选型，不调用模型，无需密钥。</p>
-        </div>
+        <form class="nl-advisor" autocomplete="off">
+          <label for="nl-request">告诉 NIE 你想怎么搭</label>
+          <div class="nl-command">
+            <input type="text" id="nl-request" maxlength="500" placeholder="例如，会议纪要不能出内网" aria-describedby="nl-privacy">
+            <button type="submit">预览选型 ${icon('send')}</button>
+          </div>
+          <span id="nl-privacy">${icon('lock')}本页用本地规则匹配需求，无需密钥。</span>
+        </form>
       </div>
       <div class="nl-presets" role="group" aria-label="场景预设">
         ${presets.map((p, i) => `
@@ -227,7 +243,7 @@
         <div class="nl-control">
           <div class="nl-head">
             <h3>技术选型</h3>
-            ${action('reset', '恢复预设', 'reset')}
+            <div class="nl-resets">${action('undo', '撤销', 'undo')}${action('reset', '恢复预设', 'reset')}</div>
           </div>
           <div class="nl-fields">
             ${fields.map(key => `
@@ -249,11 +265,19 @@
           <p class="nl-question"></p>
           <div class="nl-flow" role="group" aria-label="流程节点，选择查看详情"></div>
           <div class="nl-note" aria-live="polite" aria-atomic="true"></div>
-          <div class="nl-actions">${action('view', '完整方案', 'out')}${actions}</div>
+          <div class="nl-actions">${action('demo', '试跑示例', 'launch')}${action('view', '完整方案', 'out')}${actions}</div>
           <span role="status" class="nl-status"></span>
         </div>
       </div>
-      <dialog class="nl-sheet" aria-labelledby="nl-sheet-title">
+      <dialog class="nl-sheet nl-work" aria-labelledby="nl-work-title">
+        <div class="nl-sheet-head">
+          <h3 id="nl-work-title"></h3>
+          <button type="button" data-nl-action="leave" aria-label="关闭面板" autofocus>${icon('close')}</button>
+        </div>
+        <div class="nl-body" tabindex="0"></div>
+        <div class="nl-actions"></div>
+      </dialog>
+      <dialog class="nl-sheet nl-report" aria-labelledby="nl-sheet-title">
         <div class="nl-sheet-head">
           <h3 id="nl-sheet-title">完整方案</h3>
           <button type="button" data-nl-action="close" aria-label="关闭方案" autofocus>${icon('close')}</button>
@@ -264,7 +288,8 @@
       </dialog>
     </div>`;
 
-  const dialog = find('.nl-sheet');
+  const dialog = find('.nl-report'), work = find('.nl-work');
+  const content = find('.nl-work .nl-body'), workActions = find('.nl-work .nl-actions');
   const flow = find('.nl-flow');
   const shapes = {
     graph: ['条件回路', 'M50 48H350 M250 48C250 -3 150 -3 150 48'],
@@ -277,24 +302,24 @@
     n8n: ['事件触发', 'M50 48H350 M150 48C150 15 250 15 250 48'],
     adk: ['循环复核', 'M50 48H350 M250 48C153 -3 346 -3 250 48']
   };
-  const isCloudModel = () => !['qwen', 'llama', 'mistral'].includes(get('model'));
-  const isIsolatedHost = () => ['local', 'vpc'].includes(get('host'));
-  function boundaries() {
-    const { model, host, trace, engine, search, tools, memory } = selections[current];
-    const notes = [presets[current].guard];
-    if (isCloudModel() && isIsolatedHost())
+  const isCloudModel = (model = get('model')) => !['qwen', 'llama', 'mistral'].includes(model);
+  const isIsolatedHost = (host = get('host')) => ['local', 'vpc'].includes(host);
+  function boundaries(cfg = selections[current], p = presets[current]) {
+    const { model, host, trace, engine, search, tools, memory } = cfg;
+    const notes = [p.guard];
+    if (isCloudModel(model) && isIsolatedHost(host))
       notes.push('所选模型仍需向外部服务发送输入。若要求数据不出内网，改用自托管模型并检查工具和追踪出口。');
     if (engine === 'sdk' && model !== 'gpt')
       notes.push('为 Agents SDK 配置对应模型适配器，单独验证工具调用与结构化输出。');
-    if (engine === 'coze' && isIsolatedHost())
+    if (engine === 'coze' && isIsolatedHost(host))
       notes.push('核对扣子部署版本的网络出口和模型清单。若使用在线版，工作流数据会离开本地环境。');
     if (engine === 'n8n')
       notes.push('为每次触发生成唯一任务标识，失败重试前先检查上次的执行状态，防止重复写入。');
-    if (engine === 'sdk' && (trace === 'local' || isIsolatedHost()))
+    if (engine === 'sdk' && (trace === 'local' || isIsolatedHost(host)))
       notes.push('关闭 SDK 默认的外部追踪导出，只将必要指标送往授权位置。');
-    if (!isCloudModel() && host === 'local')
+    if (!isCloudModel(model) && host === 'local')
       notes.push('先在目标设备测量内存峰值和首字延迟，再确定模型尺寸。');
-    if (['fuse', 'smith'].includes(trace) && isIsolatedHost())
+    if (['fuse', 'smith'].includes(trace) && isIsolatedHost(host))
       notes.push('追踪服务也可能传出内容。核对采集字段与存放区域，无法满足要求时切换为本地指标。');
     if (search === 'none' && tools === 'none')
       notes.push('所有证据都需随任务提供，材料缺失时暂停并请求补充。');
@@ -304,7 +329,7 @@
       notes.push('固定嵌入模型和维度，索引与查询使用同一版本。敏感素材应在受控环境内计算向量。');
     if (engine === 'graph' && memory === 'short')
       notes.push('检查点只在本次任务内有效。进程退出后需要重新开始。');
-    if (tools === 'confirm' && current !== 2)
+    if (tools === 'confirm' && p.id !== 'coding')
       notes.push('当前场景以查询为主，建议收窄为只读权限。');
     return notes;
   }
@@ -344,9 +369,11 @@
         ['执行路径 · ' + shapes[get('engine')][0], [route()]],
         ['步骤与依据', steps().map((s, i) => (i + 1) + '. ' + p.nodes[i] + '　' + s)],
         ['选型与取舍', fields.map(k => catalog[k].title + ' / ' + value(k) + '　' + option(k)[1])],
+        ['数据流向', dataPath(selections[current], p)],
+        ['实施任务', tasks(selections[current], p)],
         ['数据边界与接入检查', boundaries()],
         ['验收示例', [p.check]],
-        ['说明', ['这是根据选择在浏览器内整理的设计草案，未调用模型或连接业务系统，不代表项目现有实现。']]
+        ['说明', ['这是根据选择在浏览器内整理的设计草案，未调用模型或连接业务系统，不代表项目现有实现。', 'https://nieshengkang.cn' + configURL()]]
       ]
     };
   }
@@ -358,7 +385,7 @@
 
   function showReport() {
     const {title, groups} = report();
-    const body = find('.nl-body');
+    const body = find('.nl-report .nl-body');
     find('#nl-sheet-title').textContent = title;
     body.innerHTML = groups.map(([name, rows]) =>
       '<h4>' + name + '</h4>' + rows.map(row => '<p>' + row + '</p>').join('')).join('');
@@ -382,13 +409,14 @@
     const original = defaults(p);
     const changedFields = fields.filter(k => get(k) !== original[k]);
     many('[data-nl-project]').forEach((el, i) => el.setAttribute('aria-pressed', String(i === current)));
-    many('select').forEach(el => {
+    many('[data-nl-field]').forEach(el => {
       const k = el.dataset.nlField;
       el.value = get(k);
       el.title = value(k);
       el.closest('label').classList.toggle('nl-modified', changedFields.includes(k));
     });
     find('[data-nl-action="reset"]').disabled = changedFields.length === 0;
+    find('[data-nl-action="undo"]').hidden = !previous;
     find('.nl-route').textContent = value('engine') + ' / ' + label;
     find('.nl-question').textContent = p.question;
     flow.dataset.route = engine;
@@ -419,7 +447,7 @@
       // A local or plain HTTP preview can lack the asynchronous clipboard API.
       const area = find('textarea');
       if (!dialog.open) showReport();
-      find('.nl-body').hidden = true;
+      find('.nl-report .nl-body').hidden = true;
       area.hidden = false;
       area.value = text;
       area.focus();
@@ -431,26 +459,328 @@
         return;
       }
       area.hidden = true;
-      find('.nl-body').hidden = false;
+      find('.nl-report .nl-body').hidden = false;
       dialog.close();
     }
     announce('方案已复制');
   }
-  function download() {
-    const file = new Blob([markdown()], {type: 'text/markdown;charset=utf-8'});
+  function download(text = markdown(), type = 'agent') {
+    const file = new Blob([text], {type: 'text/markdown;charset=utf-8'});
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'NIE-' + presets[current].id + '-agent.md';
+    link.download = 'NIE-' + presets[current].id + '-' + type + '.md';
     root.appendChild(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
   }
 
+  const shortName = (cfg,key) => catalog[key].options[cfg[key]][0];
+  function dataPath(cfg,p){
+    return [
+      `${p.source} → ${shortName(cfg,'search')} → ${shortName(cfg,'model')} → ${shortName(cfg,'policy')}。`,
+      `${shortName(cfg,'host')}。${isCloudModel(cfg.model) ? '模型请求要离开本机，须检查提供方的数据策略。' : '模型可自托管，仍需核实权重来源与运行环境。'}${cfg.trace==='local' ? '仅在本地统计耗时和错误。' : '追踪会送往采集端，须检查存放地点并去掉正文。'}`,
+      cfg.tools==='none'?'只处理随任务提供的资料。':`工具采用${shortName(cfg,'tools')}。核实服务地址与权限，限制返回字段。`
+    ];
+  }
+  function tasks(cfg,p){
+    return [
+      `给${p.source}定义范围、版本号与授权规则，准备一组正常样本和一组异常样本。`,
+      `在${shortName(cfg,'host')}环境测试 ${shortName(cfg,'model')}。测量首字延迟、峰值内存与并发上限，核对数据出口。`,
+      `用 ${shortName(cfg,'engine')} 串起${p.nodes.join('、')}。${cfg.tools==='none'?'缺材料时转人工补充。':`用${shortName(cfg,'tools')}接入${p.tool}的接口，给空结果和超时写测试。`}`,
+      `验收时采用${shortName(cfg,'policy')}，记录脱敏后的运行指标。${p.check}`
+    ];
+  }
+
+  // The local planner can only return catalog IDs. Neither URLs nor generated reports contain visitor text.
+  const starter = {
+    private:'数据不能出内网，保留来源与只读查询',
+    local:'本机离线运行，只用本次输入',
+    lean:'预算有限，先做轻量版',
+    parallel:'多角色并行处理，人工复核后交付'
+  };
+  const examples = [
+    '用箱号精确查仓库出库记录，只读接入',
+    '会议纪要不能出内网，要能核对原话',
+    '让两个 Agent 并行开发，合并前人工复核',
+    '离线汇总睡眠，数据只用一次'
+  ];
+  const byProject = [
+    /物流|仓库|仓储|入库|出库|货架|追踪货|车厢|货位|箱号|货箱|linkflow|warehouse|logistics/,
+    /小聆|会议|纪要|转写|开会|评审会|原话|meeting|transcript/,
+    /开发|代码|工作区|合并|任务分工|盘点|coding|code review|pull request/,
+    /睡眠|运动|手环|健康|起床|睡前|煤球|mochi|sleep|wearable/
+  ];
+  const patterns = [
+    ['model', {qwen:/通义|千问|qwen/,llama:/llama/,mistral:/mistral/,claude:/claude/,gpt:/\bgpt/,kimi:/kimi/,deepseek:/deepseek|深度求索/,gemini:/gemini/,doubao:/豆包|doubao/,glm:/智谱|\bglm/,minimax:/minimax/}],
+    ['engine',{graph:/langgraph|条件分支|补查|条件回路/,dify:/dify|可视化编排|低代码/,sdk:/agents?\s*sdk/,crew:/crewai|并行|多角色|多智能体|parallel|multi.?agent|多个\s*agent/,chain:/langchain/,coze:/coze|扣子/,n8n:/n8n/,adk:/\badk\b/,index:/llamaindex/}],
+    ['search',{none:/不(需要|用|做|要)?(检索|知识库)|只用本次输入|仅本次输入/,qdrant:/qdrant/,pg:/postgres|pgvector/,milvus:/milvus/,sql:/精确|准确匹配|箱号|sql/,hybrid:/语义|混合检索|知识库|向量|bm25|\brag\b|hybrid/}],
+    ['tools',{none:/不(?:调用|用|要|连|接|接入|使用)(?:外部)?工具|不用\s*mcp|no tools/,confirm:/确认后写|人工确认|人工授权/,mcp:/只读|mcp|read.only/,direct:/函数调用|function call/}],
+    ['memory',{short:/不保留|不记忆|不保存|仅本次|本次任务|用一次|不留存/,db:/断点|检查点|持久化|中断恢复/,redis:/redis|短期会话/,opt:/偏好/}],
+    ['trace',{local:/本地指标|不上传日志/,otel:/opentelemetry|otel/,fuse:/langfuse/,smith:/langsmith/}],
+    ['policy',{human:/人[工为]复核|人工审核|人工验收|人工把关|human review/,private:/隐私|脱敏/,rules:/规则校验|数值校验/,cite:/原话|来源|引用|证据|出处|citations?/}],
+    ['host',{k8s:/集群|高并发|k8s|kubernetes/,docker:/docker|单机|容器/}]
+  ];
+  function proposals(text){
+    const q=text.trim().normalize('NFKC').toLowerCase();
+    const match=byProject.findIndex(re=>re.test(q));
+    const i=match<0 ? current : match;
+    const cfg={...(match<0 || i===current ? selections[i] : defaults(presets[i]))};
+    const reasons=[];
+    const offline=/离线|本机|单机本地|不联网|断网|本地运行|本地部署|offline|on.device/.test(q);
+    const internal=offline || /内网|私有|本地模型|本地化|不.{0,4}出(网|公司|域|企业|本地|院|境)|不.{0,3}(外发|外传|云端|上云)|自托管|vpc|on.prem|private network|stay local/.test(q);
+    const lean=/轻量|低成本|便宜|预算有限|省钱|low.cost|low budget/.test(q);
+    if(lean){
+      Object.assign(cfg,{host:'docker',model:'qwen',memory:'short',trace:'local',engine:'chain'});
+      reasons.push('先用单机验证，保留短期状态。自托管仍需核算硬件成本。');
+    }
+    let hits=0;
+    const explicit={};
+    for(const [key,options] of patterns){
+      const id=Object.keys(options).find(id=>options[id].test(q));
+      if(!id)continue;
+      hits++;
+      explicit[key]=id;
+      cfg[key]=id;
+    }
+    if(internal){
+      if(explicit.model&&isCloudModel(explicit.model)) reasons.push('指定的云模型需要外发输入，优先满足数据留在受控环境的要求。');
+      if(explicit.trace&&explicit.trace!=='local') reasons.push('暂用本地指标，待核实追踪服务的部署位置后再启用。');
+      if(!explicit.model||isCloudModel(cfg.model))cfg.model='qwen';
+      if(!explicit.engine||['coze','sdk'].includes(cfg.engine))cfg.engine='graph';
+      Object.assign(cfg,{host:offline?'local':'vpc',trace:'local',memory:explicit.memory||'short'});
+      if(offline&&!explicit.tools)cfg.tools='none';
+      reasons.push(offline?'按本机离线规划，预装权重和依赖。启用前逐项检查网络权限。':'按内网部署规划。模型与指标可留在内网，工具、向量服务仍须另行验证。');
+    }
+    if(match<0 && !hits && !internal && !lean)return null;
+    reasons.push(match<0?'沿用当前场景，对照检测到的约束调整。':`识别到「${presets[i].title}」场景。未提及的选项沿用${i===current?'当前选择':'该场景预设'}。`);
+    return {i,cfg,reasons};
+  }
+  function workOpen(title,html,actions){
+    find('#nl-work-title').textContent=title;
+    content.innerHTML=html;
+    workActions.innerHTML=actions;
+    if(dialog.open)dialog.close();
+    if(!work.open)work.showModal();
+    content.scrollTop=0;
+  }
+  const bullets = (name,lines)=>`<h4>${name}</h4><ul>${lines.map(s=>`<li>${s}</li>`).join('')}</ul>`;
+  function plan(input){
+    const field=find('#nl-request');
+    field.value=typeof input==='string'?input.slice(0,500):'';
+    if(location.pathname!=='/lab' && location.protocol!=='file:'){
+      history.replaceState({top:scrollY},'');
+      history.pushState(null,'',configURL());
+    }
+    if(document.body.dataset.scene!=='lab')root.scrollIntoView({behavior:'instant',block:'start'});
+    pending=proposals(field.value);
+    if(!pending){
+      workOpen('从一个需求开始',
+        '<p>可以描述项目、技术偏好或数据范围。以下示例只用于本地匹配，设置要等你确认后才会改变。</p><div class="nl-samples">'+examples.map((s,i)=>`<button type="button" data-example="${i}">${icon(presets[i].icon)}${s}${icon('send')}</button>`).join('')+'</div>',
+        action('edit','自己写需求','undo'));
+      return false;
+    }
+    const {i,cfg,reasons}=pending, p=presets[i], old=selections[current];
+    const changed=fields.filter(k=>cfg[k]!==old[k]);
+    const comparison=`<table class="nl-table"><caption>${presets[current].title} → ${p.title}　${changed.length} 项变化</caption><thead><tr><th>技术选型</th><th>当前</th><th>建议</th></tr></thead><tbody>`+
+      fields.map(k=>`<tr><th scope="row">${catalog[k].title}</th><td>${shortName(old,k)}</td><td>${cfg[k]===old[k]?'保持不变':`<b>${shortName(cfg,k)}</b>`}</td></tr>`).join('')+'</tbody></table>';
+    workOpen('选型预览 · '+p.title,
+      `<p>${reasons.join('')}</p>`+comparison+
+      bullets('预计数据流向',dataPath(cfg,p))+bullets('需要核实的风险',boundaries(cfg,p))+bullets('实施任务',tasks(cfg,p))+
+      '<p>这是本地规则生成的设计建议。套用只会修改本页选项。</p>',
+      action('edit','修改需求','undo')+action('apply',changed.length||current!==i?'确认套用':'保留当前配置','check'));
+    return true;
+  }
+  function applyPlan(){
+    if(!pending)return;
+    const {i,cfg}=pending;
+    if(i!==current || fields.some(k=>get(k)!==cfg[k])){
+      previous={i:current,target:i,before:{...selections[i]}};
+      selections[i]={...cfg};
+      current=i;
+    }
+    work.close();
+    remember();
+    render();
+    find('#nl-request').value='';
+    const target=find('[data-nl-action=undo]');
+    if(!target.hidden)target.focus({preventScroll:true});
+    find('.nl-board').scrollIntoView({behavior:'instant',block:'nearest'});
+    announce('已应用所选配置');
+  }
+  function undoPlan(){
+    if(!previous)return;
+    selections[previous.target]=previous.before;
+    current=previous.i;
+    previous=null;
+    remember();
+    render();
+    find(`[data-nl-project="${current}"]`).focus({preventScroll:true});
+    announce('已撤销选型');
+  }
+
+  // Public, deterministic fixtures. The two controls change the input or remove evidence.
+  // Each run executes the four callbacks locally. Model/framework choices are design-only.
+  const trials={
+    linkflow:{
+      prompt:'卸货后，BX-0084 的原货位还能查到吗？',
+      source:'/cases/linkflow/?view=vehicles',method:'lookupShipment',
+      controls:[['待查货箱','BX-0084','BX-9999'],['交接记录','完整记录','缺月台扫码','缺签收回单']],
+      execute(a,b,step){
+        const box=a?'BX-9999':'BX-0084';
+        const events=step('选取资料',()=>[
+          ['BX-0084','出库单 04','从货架离开'],
+          ['BX-0084','月台扫码 05','TRK-03 · 原货位 C5'],
+          ['BX-0084','余杭回单 06','本站实收 10 箱，车内剩余 0 箱'],
+          ['RC-701','入库单 07','货位 R-4-03']
+        ].filter((_,i)=>!b||i!==b),rows=>`${box} · 可查 ${rows.length} 条记录`);
+        const hits=step('按箱号检索',()=>events.filter(row=>row[0]===box),rows=>`箱号完全匹配 ${rows.length} 条`);
+        const chain=step('交接核对',()=>hits.map(([,id,desc])=>id+' · '+desc),rows=>rows.join(' / ')||'当前样本未命中箱号');
+        return step('时序校验',()=>{
+          if(!chain.length)return [false,'没有匹配的单据，不能报告位置。'];
+          if(b===1)return [false,'缺少月台扫码，装车位置待核。回单只能证明已签收，无法补齐交接过程。'];
+          if(b===2)return [false,'最后可核实的位置为 TRK-03 的 C5。未找到签收凭据。'];
+          return [true,'已签收。车上剩余 0 箱，历史回单仍可查到原货位 C5。'];
+        },result=>result[1]);
+      }
+    },
+    meeting:{
+      prompt:'会后稿把 15 分钟的关单规则写对了吗？',
+      source:'/cases/meeting/?view=review',method:'readTranscript',
+      controls:[['修订稿适用范围','仅本次秒杀','所有订单'],['会议材料','包含确认原话','删去确认原话']],
+      execute(a,b,step){
+        const draft=step('读取修订稿',()=>({scope:a?'所有订单':'仅本次秒杀',limit:15}),r=>`修订稿 §3.2 · ${r.scope}，${r.limit} 分钟关单`);
+        const notes=step('检索发言',()=>[
+          {time:'24:58',type:'提问',text:'秒杀订单改成 15 分钟，普通订单保持 30 分钟？'},
+          {time:'25:14',type:'确认',text:'对，只在这次秒杀活动里试。',scope:'仅本次秒杀',limit:15},
+          {time:'25:31',type:'追问',text:'如果钱已经扣了，回调还没到呢？'}
+        ].filter(r=>!b||r.type!=='确认').filter(r=>/秒杀|分钟/.test(r.text)),rows=>rows.map(r=>`${r.time} ${r.type} · ${r.text}`).join(' / '));
+        const decision=step('定位确认句',()=>notes.find(r=>r.type==='确认'),r=>r?`${r.time} · ${r.scope}，${r.limit} 分钟`:'只检索到提问，不能代替决议');
+        return step('比对范围',()=>{
+          if(!decision)return [false,'缺少确认发言，先找回原话再给出结论。'];
+          if(decision.scope!==draft.scope)return [false,`范围扩大。${decision.time} 仅确认本次秒杀。按新稿，普通订单也会在第 15 分钟被关闭。`];
+          return [decision.limit===draft.limit,'范围与时限一致。普通订单仍按 30 分钟处理。'];
+        },result=>result[1]);
+      }
+    },
+    coding:{
+      prompt:'门店实扫 10 件，主管端能否核对同一张盘点单？',
+      source:'/cases/coding/#title-1',method:'readReviewTask',
+      controls:[['复核端字段','quantity','count'],['复核任务','同一单号','单号不同','尚未执行']],
+      execute(a,b,step){
+        const task=step('读取约定',()=>({id:'INV-08',book:12,key:'quantity'}),t=>`${t.id} · 账面 ${t.book} 件，扫码字段 ${t.key}`);
+        const scan=step('读取扫码记录',()=>({id:task.id,quantity:10}),s=>`${s.id} · quantity = ${s.quantity}`);
+        const review=step('查询复核任务',()=>[
+          {id:'INV-08',key:a?'count':'quantity',done:b!==2},
+          {id:'INV-09',key:a?'count':'quantity',done:true}
+        ].find(row=>row.id===(b===1?'INV-09':task.id)),r=>`${r.id} · 读取 ${r.key} · ${r.done?'已执行':'未执行'}`);
+        return step('核对接口',()=>{
+          if(!review.done)return [false,'用例未执行，补齐验收记录后再评审。'];
+          if(review.id!==scan.id)return [false,'两个页面的盘点单号不同，不能比对数量。'];
+          if(review.key!==task.key)return [false,'字段冲突。扫码提交 quantity，复核读取 count，合并前应统一约定。'];
+          return [true,`单号与字段一致，主管应看到少 ${task.book-scan[review.key]} 件。合并仍需人工确认。`];
+        },result=>result[1]);
+      }
+    },
+    mochi:{
+      prompt:'两晚手环没有数据，周报应该怎样计算？',
+      source:'/cases/mochi/?view=sleep',method:'readWeek',
+      controls:[['夜间记录','七晚齐全','缺两晚','全部缺测'],['统计方式','仅计有效样本','缺测按零计算']],
+      execute(a,b,step){
+        const week=step('读取样本',()=>[420,390,450,417,445,469,475].map((v,i)=>a===2||a===1&&[2,4].includes(i)?null:v),
+          rows=>`卧床时长（分钟） · ${rows.map(n=>n??'缺测').join(' / ')}`);
+        const valid=step('筛选记录',()=>week.filter(Number.isFinite),r=>`可用 ${r.length} 晚，缺测 ${week.length-r.length} 晚`);
+        const mean=step('汇总时长',()=>valid.length?Math.round(valid.reduce((sum,x)=>sum+x,0)/(b?week.length:valid.length)):null,
+          n=>n===null?'无样本，停止计算':`按所选口径平均 ${n} 分钟`);
+        return step('分母校验',()=>{
+          if(mean===null)return [false,'本周没有有效记录，不能生成平均时长。'];
+          if(b&&valid.length<week.length)return [false,'分母包含缺测夜晚，平均值偏低。请改用有效样本重试。'];
+          return [true,`${valid.length} 晚平均卧床 ${Math.floor(mean/60)} 小时 ${mean%60} 分钟。卧床时间不能直接代表睡眠质量。`];
+        },result=>result[1]);
+      }
+    }
+  };
+  function elapsed(ms){
+    return ms<0.1?'不足 0.1 ms':ms.toFixed(1)+' ms';
+  }
+  let completedRun;
+  function demo(){
+    const p=presets[current], trial=trials[p.id];
+    lastRun=null;
+    const inputs=trial.controls.map(([label,...choices],i)=>`<label>${label}<span class="nl-input"><select data-sample="${i}">`+
+      choices.map((text,j)=>`<option value="${j}">${text}</option>`).join('')+`</select>${icon('down')}</span></label>`).join('');
+    workOpen('试跑示例 · '+p.title,
+      `<h4 class="nl-scenario">${trial.prompt}</h4><p>浏览器用演示数据执行检索和校验，工具由本地函数模拟。不会调用所选模型、框架或真实业务系统。</p>
+       <div class="nl-sample-fields">${inputs}</div>
+       <div class="nl-run-note"><span>${icon('source')} ${p.name}</span><a href="${trial.source}" target="_blank" rel="noopener noreferrer">查看关联案例 ${icon('out')}</a></div>
+       <div class="nl-trace" aria-live="polite"></div>`,
+      action('save-run','导出执行报告','save')+action('execute','运行样例','launch'));
+    sampleChanged();
+  }
+  function sampleChanged(){
+    lastRun=null;
+    find('[data-nl-action="save-run"]').disabled=true;
+    find('.nl-trace').innerHTML='<p>运行后可查看检索依据、工具返回值和实测耗时。换一项条件再试，比较校验结果。</p>';
+  }
+  function run(){
+    const p=presets[current], trial=trials[p.id];
+    const indices=many('[data-sample]').map(select=>Number(select.value));
+    const input=trial.controls.map(([label,...choices],i)=>`${label} · ${choices[indices[i]]}`).join(' / ');
+    const trace=[];
+    const tool=get('tools')==='none'?'仅核对输入数据，无工具调用':`${shortName(selections[current],'tools')} · 本地模拟 ${trial.method}()`;
+    function step(label,task,describe){
+      const at=performance.now();
+      const result=task();
+      const timing=elapsed(performance.now()-at);
+      trace.push({label,timing,text:describe(result)});
+      return result;
+    }
+    const start=performance.now();
+    const [ok,conclusion]=trial.execute(...indices,step);
+    const total=elapsed(performance.now()-start);
+    const result=ok?'通过校验':'待复核';
+    const output=find('.nl-trace');
+    output.innerHTML=`<div class="nl-conclusion" data-ok="${ok}"><strong>${icon(ok?'check':'result')}${result}</strong><span>${conclusion}</span></div>
+      <div class="nl-runtime"><span>${tool}</span><span>本地耗时 ${total}</span></div>
+      <ol>${trace.map((row,n)=>`<li><div><b>${row.label}</b><small>${row.timing}</small></div><span>${row.text}</span></li>`).join('')}</ol>`;
+    workActions.querySelector('[data-nl-action="save-run"]').disabled=false;
+    find('[data-nl-action="execute"]').innerHTML=icon('launch')+'重新运行';
+    lastRun=`# ${p.title} · 执行报告\n\n${new Date().toISOString()}\n\n`+
+      `本地演示数据与规则，未连接外部工具、模型和业务系统。耗时只反映当前浏览器内的计算。\n\n${input}\n\n${tool}\n\n`+
+      `## ${result} · 总耗时 ${total}\n\n${conclusion}\n\n`+
+      trace.map((r,i)=>`${i+1}. ${r.label}（${r.timing}）　${r.text}`).join('\n\n')+
+      `\n\n[查看关联案例](https://nieshengkang.cn${trial.source})\n\n---\n\n`+markdown();
+    completedRun={key:configURL(),body:lastRun};
+    document.dispatchEvent(new CustomEvent('nie:lab-done',{detail:{project:p.id}}));
+  }
+  function linked(){
+    if(location.pathname!=='/lab')return;
+    const query=new URLSearchParams(location.search), preset=query.get('preset');
+    if(Object.hasOwn(starter,preset))plan(starter[preset]);
+    else if(query.get('demo')==='1')demo();
+  }
+  find('.nl-advisor').addEventListener('submit',e=>{
+    e.preventDefault();
+    plan(find('#nl-request').value);
+  });
+  work.addEventListener('click',e=>{
+    if(e.target!==work)return;
+    const r=work.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)work.close();
+  });
+  work.addEventListener('close',()=>{
+    if(work.open)return;
+    pending=null;
+    lastRun=null;
+    if(location.pathname==='/lab'&&/[?&](preset|demo)=/.test(location.search))remember();
+  });
+
   root.addEventListener('change', e => {
+    if(e.target.hasAttribute('data-sample'))return sampleChanged();
     const key = e.target.dataset.nlField;
-    if (!fields.includes(key) || !catalog[key].options[e.target.value]) return;
+    if (!fields.includes(key) || !Object.hasOwn(catalog[key].options,e.target.value)) return;
+    previous=null;
     selections[current][key] = e.target.value;
     remember();
     render(key);
@@ -461,6 +791,7 @@
     if (!btn || !root.contains(btn)) return;
     const {nlProject, nlAction, nlNode} = btn.dataset;
     if (nlProject !== undefined) {
+      if(current!==Number(nlProject))previous=null;
       current = Number(nlProject);
       remember();
       render();
@@ -468,6 +799,7 @@
       many('[data-nl-node]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       explain(presets[current].nodes[nlNode], steps()[nlNode]);
     } else if (nlAction === 'reset') {
+      previous=null;
       selections[current] = defaults(presets[current]);
       remember();
       render();
@@ -476,6 +808,17 @@
     else if (nlAction === 'close') dialog.close();
     else if (nlAction === 'copy') copyReport();
     else if (nlAction === 'save') download();
+    else if (nlAction === 'demo') demo();
+    else if (nlAction === 'leave') work.close();
+    else if (nlAction === 'apply') applyPlan();
+    else if (nlAction === 'undo') undoPlan();
+    else if (nlAction === 'edit') {
+      work.close();
+      find('#nl-request').focus();
+    }
+    else if (nlAction === 'execute') run();
+    else if (nlAction === 'save-run' && lastRun) download(lastRun,'run');
+    else if (btn.dataset.example!==undefined) plan(examples[Number(btn.dataset.example)]);
   });
   dialog.addEventListener('click', e => {
     if (e.target !== dialog) return;
@@ -484,4 +827,16 @@
       dialog.close();
   });
   render();
+  window.NieLab=Object.freeze({
+    plan,
+    exportReport(type){
+      if(type==='run'){
+        if(completedRun?.key===configURL())download(completedRun.body,'run');
+        else demo();
+      }else showReport();
+    },
+    state:()=>({project:presets[current].id,...selections[current]})
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',linked,{once:true});
+  else queueMicrotask(linked);
 })();

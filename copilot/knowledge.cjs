@@ -133,7 +133,7 @@ function intent(text, scope, page) {
   if (/三维回放|3d replay/.test(text) && /技术|实现|powers|built|render/.test(text)) return 'linkflow-stack';
   if (/什么技术|技术栈|技术选型|怎么实现/.test(text) && /三维|three\.?js|3d|blender/.test(text)) return 'linkflow-stack';
   if (scope === 'meeting' && /费用|多少钱|怎么算钱|收费|定价|价格|price|pricing|cost/.test(text)) return 'meeting-costs';
-  if (/(?:作品站|站点|网站|首页).{0,8}(视频|加载|动画|滚动|动效)|海绵宝宝|spongebob|角色相册|autoplay|reduced motion/.test(text)) return 'site-media';
+  if (/(?:作品站|站点|网站|首页).{0,8}(视频|加载|动画|滚动|动效)|海绵宝宝|spongebob|薄荷故障|mint bug|男生版|角色相册|autoplay|reduced motion/.test(text)) return 'site-media';
   if (/^(?:打开|查看|带我去)?工作台[。？!]*$|开发工作台|workbench/.test(text)) return 'workbench';
   if (/资源收藏|开发资源|学习资料|resources/.test(text)) return 'resources';
   if (/开发笔记|文章列表|博客|developer notes|development notes/.test(text)) return 'notes';
@@ -225,14 +225,14 @@ function localized(body, lang) {
   }
   return body.trim();
 }
-function retrieve({ question='', page='/', context=[], lang='zh', documents=knowledge } = {}) {
+function lookup({ question='', page='/', context=[], lang='zh', documents=knowledge } = {}) {
   const en = lang === 'en';
   const messages = en ? canned.en : canned.zh;
   const rows = (Array.isArray(documents) ? documents : []).filter(d =>
     typeof d?.id === 'string' && typeof d.body === 'string' && d.body.trim() &&
     d.active !== false && d.active !== 0).map(prepare);
   const byId = new Map(rows.map(r => [r.doc.id, r]));
-  const text = clean(question);
+  const text = clean(question).replace(/这(一?页|一?屏|个页面|张图)(?:在)?(?:讲了|说了|展示了|在做|是做|做)什么/g,'这页讲什么');
   const pageMeta = pageInfo(page);
   const cardsFor = items => {
     const picks = items.map(item => item?.doc?.target).filter(id => byTarget.has(id));
@@ -315,4 +315,21 @@ function retrieve({ question='', page='/', context=[], lang='zh', documents=know
   };
 }
 
-module.exports = { knowledge, targets, retrieve };
+const guide=require('./guide.cjs');
+function retrieve(request={}) {
+  const base=lookup(request);
+  const text=clean(request.question);
+  if(!text||notAllowed.test(text))return base;
+  const page=typeof request.page==='string'&&/^\/(?!\/)/.test(request.page)?request.page:'/';
+  const docs=request.documents===undefined?knowledge:request.documents;
+  if(!Array.isArray(docs)||!docs.length)return base;
+  const result=guide.resolve(text,page,request.lang,base,docs.filter(Boolean),targets,request.ipTheme);
+  if(request.ipTheme!=='mint')return result;
+  // Adapt the rendered interface names without touching approved records or search terms.
+  const label=s=>s.replace(/海底地图/g,'探索地图').replace(/潜航手记/g,'探索手记')
+    .replace(/dive map/gi,'exploration map').replace(/dive log/gi,'explorer log');
+  return {...result,answer:label(result.answer),suggestions:result.suggestions.map(label),
+    sources:result.sources.map(d=>({...d,body:label(d.body)})),
+    actions:result.actions?.map(a=>({...a,title:label(a.title)}))};
+}
+module.exports = { knowledge, targets, retrieve, pageInfo };

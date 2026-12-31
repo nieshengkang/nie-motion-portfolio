@@ -11,21 +11,27 @@
   <meta property="og:title" content="LINKFLOW · 智慧物流中心数字孪生">
   <meta property="og:description" content="一箱货从园区到收货站，要经过几次交接？在立体仓库里定位货架和层位，打开车厢剖面核对配载，再沿运输路线追到签收。">
   <meta property="og:image" content="https://nieshengkang.cn/assets/cases/night.webp">
-  <link rel="icon" href="../../assets/mark.svg?v=reef5" type="image/svg+xml">
-  <script src="../../assets/mode.js?v=reef4"></script>
-  <link rel="stylesheet" href="../../assets/story.css?v=reef5">
-  <link rel="stylesheet" href="../../assets/mode.css?v=reef4">
-  <link rel="stylesheet" href="../../assets/chat.css?v=reef1">
-  <script defer src="../../assets/story.js?v=3"></script>
-  <script defer src="../../assets/studio.js?v=reef5"></script>
-  <script defer src="../../assets/chat.js?v=reef1"></script>
+  <link rel="icon" href="../../assets/mark.svg?v=dual1" type="image/svg+xml">
+  <script src="/nie-api/identity.js"></script>
+  <script src="../../assets/identity.js?v=dual1"></script>
+  <link rel="stylesheet" href="../../assets/identity.css?v=dual1">
+  <script src="../../assets/mode.js?v=dual1"></script>
+  <link rel="stylesheet" href="../../assets/story.css?v=dual1">
+  <script>NieIdentity.styles('mode')</script>
+  <link rel="stylesheet" href="../../assets/chat.css?v=dual1">
+  <script defer src="../../assets/story.js?v=dual1"></script>
+  <script defer src="../../assets/studio.js?v=dual1"></script>
+  <script defer src="../../assets/navigator.js?v=dual1"></script>
+  <script defer src="../../assets/chat.js?v=dual1"></script>
 </head>
 <body class="linkflow">
   <header>
     <div class="wrap bar">
-      <a class="brand" href="../../" aria-label="NIE 首页"><img src="../../assets/mark.svg?v=reef5" width="34" height="34" alt="">NIE<span>.</span></a>
+      <a class="brand" href="../../" aria-label="NIE 首页"><img src="../../assets/mark.svg?v=dual1" width="34" height="34" alt="">NIE<span>.</span></a>
+      <a href="/dive/?project=linkflow" class="dive-entry" aria-label="体验本项目互动场景">动手试试</a>
+      <span data-ip-slot></span>
       <button class="mode-toggle" aria-label="切换到日间模式"></button>
-      <a class="return" href="../../linkflow" data-section="linkflow"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>返回作品</a>
+      <a class="return" href="../../linkflow" data-section="linkflow" aria-label="返回作品"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>返回作品</span></a>
     </div>
   </header>
   <main>
@@ -44,7 +50,7 @@
         <div class="showpiece">
           <div class="case-guide" aria-hidden="true">
             <svg viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 17 10 4M15 22 34 8M23 32 39 28"/></svg>
-            <img src="../../assets/reef/sailor.svg" alt="">
+            <img data-reef="../../assets/reef/sailor.svg" alt="">
           </div>
           <div class="cover"><a class="shot" href="../../assets/cases/night.webp" target="_blank" rel="noopener" aria-label="查看夜间照明原图（新标签页）">
     <img src="../../assets/cases/night.webp" alt="夜间照明" fetchpriority="high"><svg class="symbol expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></div>
@@ -319,7 +325,7 @@
     </div>
     <a class="more" href="../meeting/" data-next>
       <div class="wrap"><div><span>下一个作品</span><strong>Meeting Copilot <svg class="symbol right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div>
-        <img src="../../assets/reef/meeting.webp" alt="" loading="lazy"></div>
+        <img data-mint="../../assets/meeting.webp" data-reef="../../assets/reef/meeting.webp" alt="" loading="lazy"></div>
     </a>
   </main>
   <footer class="wrap"><a href="../../linkflow" data-section="linkflow"><svg class="symbol back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>返回作品</a><button id="top">回到顶部 <svg class="symbol up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></footer>

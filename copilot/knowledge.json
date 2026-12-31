@@ -263,7 +263,7 @@
     {
       "id": "about",
       "title": "NIE 是谁",
-      "body": "NIE 是这个作品集的作者。他从日常问题出发做项目，比如追踪仓库里的货箱，或核对上次会议的决定。海底工作室这一版用海绵宝宝作向导，点首页的「角色相册」可以看四张插画。\n\nNIE created this portfolio. His work starts with everyday questions, from tracing shipments to checking meeting decisions. SpongeBob is the illustrated guide for this undersea edition. The album on the homepage contains four prints.",
+      "body": "NIE 是这个作品集的作者。他喜欢把好奇心写成代码，从日常问题出发做项目，比如追踪仓库里的货箱，或核对上次会议的决定。薄荷故障（MINT BUG）是他的原创男生形象，戴着针织帽和耳机，手里拿着 N 键帽。顶栏「换形象」还可以切到海底工作室。\n\nNIE created this portfolio. His projects start with everyday questions, from tracing shipments to checking meeting decisions. Mint Bug is his original character with a knitted beanie, headphones and an N keycap. Use the character switch in the header to visit the undersea studio.",
       "keywords": "nie,作者,站长,关于我,个人介绍,自我介绍,个人简介,数字形象,虚拟形象,海绵宝宝,海底工作室,spongebob,头像,角色,人设,who is nie,about you,creator,avatar,mascot,author,关于nie,开发方向,about the author,who made this site,what kind of software",
       "target": "about",
       "active": true,
@@ -280,9 +280,9 @@
     },
     {
       "id": "site-media",
-      "title": "作品站的插画与场景",
-      "body": "海绵宝宝出现在首页、关于我、技术栈、下次见和四个项目的案例封面。首页「角色相册」收录了四幅插画。进入对应章节后，海底短片会静音自动播放，顶栏可暂停或重播。开启系统减少动态效果时可手动播放。物流详情里的操作录屏仍需点播。点击顶栏海面开关可切换昼夜主题。\n\nSpongeBob appears on the home, about, technology and farewell panels and each case cover. The gallery contains four illustrations. Clips play muted on entry. Use the top bar to pause, replay or switch between day and night. Reduced motion disables autoplay. The logistics walkthroughs play on demand.",
-      "keywords": "动态网站,动效,动画,角色视频,加载,自动播放,重播,视频,首帧,暂停,滚动,卡顿,静帧,减少动态,角色相册,首页,animation,video,playback,autoplay,scroll,reduced motion,performance,home,视频动效",
+      "title": "两套形象、角色相册与动态短片",
+      "body": "顶栏「换形象」可以在原创男生薄荷故障（MINT BUG）和海绵宝宝版海底工作室之间切换。浏览器记住你的选择，选「跟随网站默认」就会使用站点设置。昼夜模式单独切换。两套形象各有八段背景短片，进入章节后静音播放，顶栏可以暂停或重播。手机竖屏首页使用适配的静态画面，男生版可切换姿势。在「关于我」打开相册，男生版可看正面、侧面、背面与特写，海底版可看四幅插画。物流案例的操作录屏需点播。\n\nSwitch between Mint Bug and the SpongeBob undersea studio in the header. This browser remembers your selection until you choose the site default. Day and night are separate. Each theme has eight muted background films with playback controls. Portrait phones show a still on the home screen, with alternate Mint Bug poses. Open About for four character views or illustrations. The logistics demos play on request.",
+      "keywords": "动态网站,动效,动画,角色视频,加载,自动播放,重播,视频,首帧,暂停,滚动,卡顿,静帧,减少动态,角色相册,首页,animation,video,playback,autoplay,scroll,reduced motion,performance,home,视频动效,薄荷故障,mint bug,男生版,切换形象,换形象,海绵宝宝,海底工作室,角色主题,默认形象,change character",
       "target": "home",
       "active": true,
       "builtin": true
@@ -326,7 +326,7 @@
     {
       "id": "lab",
       "title": "AI 实验室能做什么",
-      "body": "智能体能围绕任务选择工具、读取资料并核对结果。AI 实验室让你为货箱追踪、会议核查、协作开发或睡眠回顾搭配方案。可以改模型、编排、检索、工具、记忆、观测、校验和部署，再复制方案或导出 Markdown。操作只生成设计建议，不会启动智能体或读写业务系统。\n\nAn agent can choose tools, retrieve evidence and check its work toward a goal. The AI lab builds plans for shipment tracking, meeting checks, coding or sleep reviews. Choose a model, orchestration, retrieval, tools, memory, tracing, validation and deployment. Copy or export the plan as Markdown. These are design choices. No live agent or business operation runs.",
+      "body": "AI 实验室支持货箱追踪、会议核查、协作开发和睡眠回顾。输入需求，先看模型、编排等八项配置的差异和风险，再确认套用，也可以撤销。试跑固定样例可看检索、调用步骤、耗时和校验，方案和执行报告均可导出 Markdown。样例采用浏览器内的规则，不会启动外部智能体或读写业务系统。\n\nDescribe a need, preview eight settings and risks, apply or undo. Run local samples in logistics, meeting review, coding or sleep analysis, inspect evidence and timings, then export the plan or trace. No external agent or business operation runs.",
       "keywords": "ai实验室,智能体实验室,实验室,选型器,搭建智能体,模型家族,复制方案,导出方案,生成方案,工作流,agent lab,ai lab,lab,design an agent,workflow,prototype,export plan,ai选型",
       "target": "lab",
       "active": true,
@@ -824,6 +824,15 @@
       "body": "MCP 约定客户端怎样调用工具，RAG 说明如何检索材料给模型做回答依据。比如先通过 MCP 在小聆里找到会议原话，再把片段交给模型归纳并标注来源。MCP 只读接入不意味着自动调用模型。\n\nMCP defines how clients use tools. RAG retrieves source material to ground an answer. A client could use Meeting Copilot’s MCP tool to find a transcript excerpt and then have a model summarize it with a citation. The local tool itself does not run a model.",
       "keywords": "mcp和rag,mcp与rag,rag与mcp,rag和mcp,mcp rag,mcp vs rag,rag vs mcp,mcp and rag",
       "target": "stack",
+      "active": true,
+      "builtin": true
+    },
+    {
+      "id": "guide-preferences",
+      "title": "NIE 的语音、记忆与探索",
+      "body": "点输入框的麦克风，经授权后说话，核对文字再发送。语音识别由浏览器提供，可能使用系统在线服务。回答下方可点朗读。对话顶部的设置可开启自动朗读或本机记忆，关闭记忆会清除长期进度。对话仍只存在当前标签页。海底地图上有四个互动作品和一个实验室，做完体验即可生成手记。\n\nUse the microphone, review the transcript and send it yourself. Speech services depend on your browser and may be online. Use Read aloud or opt into automatic narration in settings. Optional local memory keeps progress on this device. Chat stays in the current tab. The dive map includes four projects and a lab.",
+      "keywords": "语音输入,怎么语音,语音识别怎么用,麦克风怎么用,朗读,记住我,怎么记住,本机记忆,清除记忆,怎么用语音,voice input,read aloud,remember me",
+      "target": "home",
       "active": true,
       "builtin": true
     },

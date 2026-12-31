@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if(window.NieIdentity?.mint) return;
 
   // Draw only the water along the edges. The artwork, text and exported frames stay separate.
   const desk = document.currentScript.hasAttribute('data-reef-workbench');

@@ -1,0 +1,32 @@
+/* Character photography and alternate poses on devices without a matching film. */
+.switch-pose,.poses{display:flex;align-items:center}
+.switch-pose:hover{color:var(--mint)}
+.art video{transition:opacity .45s ease}
+.art:has(>video.playing)>img{visibility:visible;opacity:0;transition:opacity 0s .45s}
+.switch-pose{font-size:clamp(14px,1.05vw,20px);gap:.8em;color:#e0e0e8;min-height:45px}
+kbd{display:grid;place-items:center;border:1px solid #ffffff6b;box-shadow:0 3px #77778266;background:#ffffff0a;border-radius:7px;height:1.85em;width:1.9em;font:700 1.03em Space,sans-serif;transition:.2s}
+.switch-pose:hover kbd{border-color:currentColor;box-shadow:0 3px #a8f6cd55}
+.switch-pose:active kbd,.switch-pose.press kbd{box-shadow:none;transform:translateY(3px);color:#090d12;background:var(--mint)}
+.poses{gap:14px;font-weight:600;font-size:clamp(14px,1vw,18px);font-variant-numeric:tabular-nums;text-shadow:1px 1px 5px #080911}
+#pose-track{display:flex}
+#pose-track button{width:clamp(37px,2.9vw,60px);height:44px;display:grid;align-items:center;padding:3px}
+#pose-track button:before{content:"";background:#ffffff5e;height:3px;transition:background-color .25s;border-radius:6px}
+#pose-track button:hover:before{background:white}
+#pose-track button[aria-pressed=true]:before{background:var(--mint)}
+#pose-total{color:#d2d1dfb3}
+.hero .art picture.enter{animation:cut-in .6s var(--ease) both}
+@keyframes cut-in{from{opacity:0;transform:scale(1.03)}}
+@keyframes focus-in{from{transform:scale(1.035);opacity:.45}}
+@media(prefers-reduced-motion:no-preference){
+ .hero .art{animation:focus-in 1.3s var(--ease) both}
+ .project .art{opacity:var(--hold,1)}
+}
+@media(max-width:850px){.switch-pose{gap:9px;font-size:13px}}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ .switch-pose{color:#fff;text-shadow:0 1px 5px #050612}
+ kbd{background:#1c1c27c9}
+ .poses{gap:7px;font-size:13px}
+ #pose-track button{width:36px}
+}
+@media(max-width:370px){.switch-pose{font-size:12px;gap:7px}}
+#look[open]{animation:appear .35s var(--ease)}

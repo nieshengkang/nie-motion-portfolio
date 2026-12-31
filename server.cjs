@@ -15,7 +15,7 @@ const root = fs.realpathSync(__dirname);
 const host = '127.0.0.1';
 const videoDir = path.join(root, 'videos');
 const clipNames = ['01', '01m', '02', '03', '04x', '05', '06', '07', '08']
-  .map(id => 'reef-' + id + '.mp4');
+  .flatMap(id => ['nie-', 'reef-'].map(prefix => prefix + id + '.mp4'));
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg',
@@ -63,7 +63,9 @@ function publicPath(url) {
   if (key === '/' || /^\/(about|works|stack|workbench|lab|notes|contact|linkflow|meeting|coding|mochi)\/?$/.test(key)) return 'index.html';
   if (/^\/cases\/(linkflow|meeting|coding|mochi)\/(index\.html)?$/.test(key))
     return key.slice(1).replace(/\/$/, '/index.html').split('/').join(path.sep);
-  if (/^\/assets\/(story|mode|studio|chat|reef|bench|lab|journal)\.(css|js)$/.test(key)) return key.slice(1);
+  if (/^\/assets\/(story|mode|studio|chat|reef|bench|lab|journal|navigator|identity|mint|mint-mode|mint-studio)\.(css|js)$/.test(key)) return key.slice(1);
+  if (key === '/dive/') return 'dive/index.html';
+  if (/^\/dive\/(index\.html|dive\.(js|css))$/.test(key)) return key.slice(1);
   if (key === '/admin/') return 'admin/index.html';
   if (/^\/admin\/(admin\.(js|css)|index\.html)$/.test(key)) return key.slice(1);
   if (['/index.html', '/style.css', '/app.js'].includes(key)) return key.slice(1);
@@ -96,13 +98,18 @@ async function serve(req, res) {
   }
   // Local-only guide preview. No API key, database, admin session or external calls.
   if (req.url.startsWith('/nie-api/')) {
+    if(req.url==='/nie-api/identity.js' && req.method==='GET'){
+      res.writeHead(200,{'Content-Type':types['.js']});
+      return res.end('window.NIE_DEFAULT_IP="mint";');
+    }
     if(req.url==='/nie-api/info' && req.method==='GET'){
       res.writeHead(200,{'Content-Type':'application/json'});
       return res.end(JSON.stringify({online:false, welcome:'我是 NIE 的作品导览助手。想从哪个项目开始？', maxChars:500}));
     }
+    if (req.url==='/nie-api/reports') {res.writeHead(200,{'Content-Type':'application/json'});return res.end('{"reports":[]}');}
     if (req.url.startsWith('/nie-api/admin/')) return finish(401);
     if(req.method!=='POST' || req.headers.origin!=='http://'+req.headers.host) return finish(403);
-    if(req.url==='/nie-api/click')return finish(204);
+    if(['/nie-api/click','/nie-api/feedback'].includes(req.url))return finish(204);
     if(req.url!=='/nie-api/chat')return finish(404);
     const chunks=[];
     let size=0;
@@ -110,11 +117,11 @@ async function serve(req, res) {
     let body;
     try {body=JSON.parse(Buffer.concat(chunks).toString());}catch{return finish(400);}
     if(typeof body?.question!=='string'||!body.question.trim()||body.question.length>500)return finish(400);
-    const {answer,cards,suggestions}=require('./copilot/knowledge.cjs').retrieve({
-      question:body.question,lang:body.lang,page:typeof body.page==='string'?body.page:'/',context:body.context
+    const {answer,cards,suggestions,actions}=require('./copilot/knowledge.cjs').retrieve({
+      question:body.question,lang:body.lang,ipTheme:body.ipTheme,page:typeof body.page==='string'?body.page:'/',context:body.context
     });
     res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8'});
-    for(const event of [{type:'start',mode:'local'},{type:'delta',text:answer},{type:'done',mode:'local',cards,suggestions}])
+    for(const event of [{type:'start',mode:'local'},{type:'delta',text:answer},{type:'done',mode:'local',cards,suggestions,actions}])
       res.write('data: '+JSON.stringify(event)+'\n\n');
     return res.end();
   }
@@ -128,7 +135,7 @@ async function serve(req, res) {
   const pathname = req.url.split('?',1)[0];
   if (/^\/(about|works|stack|workbench|lab|notes|contact|linkflow|meeting|coding|mochi)\/$/.test(pathname))
     return finish(301, { Location: pathname.slice(0,-1) + req.url.slice(pathname.length) });
-  if (/^\/cases\/(linkflow|meeting|coding|mochi)$/.test(pathname))
+  if (pathname==='/dive'||/^\/cases\/(linkflow|meeting|coding|mochi)$/.test(pathname))
     return finish(301, { Location: pathname + '/' + req.url.slice(pathname.length) });
   const key = publicPath(req.url);
   if (!key) return finish(404);

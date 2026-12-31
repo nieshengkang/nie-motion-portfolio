@@ -3,6 +3,7 @@ const { DatabaseSync } = require('node:sqlite');
 const fs = require('node:fs');
 const path = require('node:path');
 const {randomBytes, createHmac} = require('node:crypto');
+const {openEditorial} = require('./editorial.cjs');
 
 const defaults = {
   region:'beijing', model:'qwen-plus', temperature:0.45, maxTokens:800, maxChars:500, perMinute:5, perDay:20,
@@ -35,7 +36,7 @@ function validate(raw,old){
   v.welcome=string(v.welcome,0,120,'欢迎语');
   return v;
 }
-function openStore(directory,kb) {
+function openStore(directory,kb,source) {
   fs.mkdirSync(directory,{recursive:true,mode:0o700});
   const db=new DatabaseSync(path.join(directory,'nie.sqlite'));
   db.exec(`PRAGMA journal_mode = WAL; PRAGMA busy_timeout=2000;
@@ -55,6 +56,12 @@ function openStore(directory,kb) {
   const salt=get('salt');
   const visitor=ip=>createHmac('sha256',salt).update(dayOf().slice(0,7)+'|'+ip).digest('hex').slice(0,28);
   const settings=()=>({...defaults,...JSON.parse(get('settings')||'{}')});
+  // A separate preference keeps theme changes independent of the model configuration.
+  const defaultIp=()=>get('defaultIp')==='reef'?'reef':'mint';
+  function setDefaultIp(value){
+    check(value==='mint'||value==='reef','请选择可用的作品站主题');
+    put('defaultIp',value);
+  }
   const allTargets=new Map(kb.targets.map(t=>[t.id,t]));
   const builtins=new Map(kb.knowledge.map(entry=>[entry.id,{...entry,builtin:true}]));
   const keyFile=path.join(directory,'bailian.key');
@@ -141,9 +148,10 @@ function openStore(directory,kb) {
   }
   function cleanup(){
     const before=dayOf(Date.now()-398*86400000);
-    for(const table of ['usage','visits','clicks'])run('DELETE FROM '+table+' WHERE day<?',before);
+    for(const table of ['usage','visits','clicks','reactions'])run('DELETE FROM '+table+' WHERE day<?',before);
   }
+  const editorial=openEditorial({db,run,one,all,dayOf,check,string,allTargets,documents,writeDoc},source);
   cleanup();
-  return {db,get,put,visitor,settings,apiKey,setKey,setSettings,documents,writeDoc,removeDoc,visit,click,count,local,funds,reserve,stats,cleanup};
+  return {db,get,put,visitor,settings,apiKey,setKey,setSettings,defaultIp,setDefaultIp,documents,writeDoc,removeDoc,visit,click,count,local,funds,reserve,stats,cleanup,...editorial};
 }
 module.exports={openStore,fail,check,string,dayOf,defaults};

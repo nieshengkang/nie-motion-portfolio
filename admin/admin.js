@@ -12,6 +12,7 @@
     pie:'M10 3a9 9 0 1 0 11 11H10zM14 2a9 9 0 0 1 8 8h-8z',
     book:'M12 6C10 4 6 3 2 4v15c4-1 8 0 10 2 2-2 6-3 10-2V4c-4-1-8 0-10 2v15',
     chat:'M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H9l-6 4V8a4 4 0 0 1 4-4ZM7 9h10M7 13h6',
+    palette:'M12 3a9 9 0 0 0 0 18h1a2 2 0 0 0 1.6-3.2l-.7-.9A1.8 1.8 0 0 1 15.4 14H18a3 3 0 0 0 3-3c0-4.4-4-8-9-8ZM7 12h.6M10 8h.6M15 8h.6',
     sliders:'M3 6h5m4 0h9M3 18h10m4 0h4M8 3h4v6H8zM13 15h4v6h-4z',
     lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
     external:'M13 4h7v7M20 4l-9 9M8 5H4v15h15v-4',
@@ -45,6 +46,7 @@
   const cleanFields = ['region','model','temperature','maxTokens','maxChars','perMinute','perDay','dailyBudget','monthlyBudget','inputPrice','outputPrice','style','welcome','enabled','priceConfirmed'];
   let data, page='home', period='today', group='daily', busy=false, dirty=false, toastTimer, libPage=1;
   let modalHandler, modalFocus, modalDirty=false;
+  let reviewFilter='pending';
   const login = $('#login');
 
   function toast(msg){
@@ -65,6 +67,7 @@
     data=null;
     dirty=modalDirty=false;
     page='home';period='today';group='daily';libPage=1;
+    reviewFilter='pending';
     shell.hidden=true;
     screen.replaceChildren();filters.replaceChildren();view.replaceChildren();
     $('#notice').hidden=true;$('#toast').textContent='';
@@ -130,6 +133,9 @@
     if(!next.settings || !next.stats || !Array.isArray(next.knowledge) || !Array.isArray(next.targets))
       throw new Error('面板数据不完整，请稍后刷新。');
     data=next;
+    const pending=next.editorial?.drafts.filter(d=>d.status==='pending').length||0;
+    $('#review-count').hidden=!pending;
+    $('#review-count').textContent=String(pending);
     dirty=false;
     if(dialog.open)dialog.close();
     gate.hidden=true; shell.hidden=false;
@@ -210,7 +216,9 @@
       metric('coin','预估费用',money(r.cost),'含连接测试，按配置单价估算');
     const budgetBox='<div class="tracks">'+budget('今日预算',stats.today.cost,s.dailyBudget)+budget('本月预算',stats.month.cost,s.monthlyBudget)+'</div>';
     const state=!s.enabled?'云端已停用':!s.keySet?'待配置密钥':!s.priceConfirmed?'待确认单价':!s.dailyBudget||!s.monthlyBudget?'预算已关闭':stats.today.cost>=s.dailyBudget||stats.month.cost>=s.monthlyBudget?'已达预算':'云端已配置';
-    return '<div class="metrics">'+metrics+'</div><div class="split">'+
+    const count=data.editorial?.drafts.filter(d=>d.status==='pending').length||0;
+    const alert=count?'<div class="review-notice tip safe"><span>有 '+count+' 份知识条目或月报等你审核。发布前仅在后台可见。</span>'+btn('review','去审核 '+icon('arrow'),'text-btn')+'</div>':'';
+    return '<div class="metrics">'+metrics+'</div>'+alert+'<div class="split">'+
       panel('访客与对话',trend(stats.daily),'最近 14 天','<div class="actions"><span class="line-key">访客</span><span class="line-key alt">对话</span></div>')+
       panel('预算进度',budgetBox+'<div class="form-foot dim"><span>'+esc(s.model)+'</span>'+btn('settings','配置模型','text-btn')+'</div>','',tag(state,state==='云端已配置'?'':'pending'))+'</div>'+
       '<div class="pair">'+panel('本月常见问题',ranked(stats.topics.slice(0,5)),'按提问次数排序',btn('insights','查看全部','text-btn'))+
@@ -236,8 +244,39 @@
       '费用单位为人民币，实际费用以百炼账单为准。');
   }
   function insights(){
-    return '<div class="pair">'+panel('本月问题主题',ranked(data.stats.topics),'仅显示分类与数量，不展示原始对话。')+
+    return feedbackOverview()+'<div class="pair">'+panel('本月问题主题',ranked(data.stats.topics),'仅显示分类与数量，不展示原始对话。')+
       panel('本月案例点击',ranked(data.stats.clicks,true),'同一访客同一天点击同一案例只计一次。')+'</div>';
+  }
+  function feedbackOverview(){
+    const m=data.editorial;
+    if(!m)return '';
+    const stats=metric('chat','有帮助',fmt(m.totals.helpful),'本月访客主动评价')+
+      metric('chat','没答到',fmt(m.totals.miss),'优先检查回答是否切题')+
+      metric('layers','图不对',fmt(m.totals.wrong),'检查章节与画面关联')+
+      metric('book','未命中资料',fmt(m.totals.gap),'含站外问题和资料缺口');
+    function label(r){
+      const dest=data.targets.find(t=>t.id===r.target);
+      if(!dest||!/^\/(?!\/)/.test(dest.href))return esc(r.label);
+      const url=new URL(dest.href,location.origin);
+      if(url.origin!==location.origin)return esc(r.label);
+      if(r.shot){
+        if(r.view)url.searchParams.set('view',r.view);
+        url.searchParams.set('shot',r.shot);
+        url.hash='';
+      }
+      return '<a class="target-link" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+esc(r.label)+icon('external')+'</a>';
+    }
+    function counts(rows,fields,name){
+      if(!rows.length)return empty('本月暂无记录');
+      return '<div class="table-wrap" role="region" tabindex="0" aria-label="'+name+'"><table class="counts"><thead><tr><th scope="col">项目与画面</th>'+
+        Object.values(fields).map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+
+        rows.map(r=>'<tr><td>'+label(r)+'</td>'+Object.keys(fields).map(k=>'<td data-label="'+esc(fields[k])+'">'+fmt(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+    }
+    return '<div class="metrics">'+stats+'</div>'+
+      panel('本月反馈与知识缺口',counts(m.feedback,{miss:'没答到',wrong:'图不对',gap:'未命中资料',helpful:'有帮助'},'按画面统计反馈'),
+        '按没答到、图不对和未命中资料的合计次数排序。点击画面核对原图。只统计分类与数量。',btn('library','管理知识库','text-btn'))+
+      panel('本月探索路径',counts(m.funnel,{start:'开始体验',complete:'完成作答',change:'切换条件',proof:'核对原图',case:'查看案例',export:'导出手记'},'互动节点次数'),
+        '统计各步触发次数。访客可以跳过步骤或提前看原图，数据不代表独立访客数。');
   }
   function library(){
     return panel('知识条目','<div class="knowledge-tools"><input aria-label="搜索知识" placeholder="搜索标题、正文或关键词" type="search" id="search">'+
@@ -300,6 +339,98 @@
       });
   }
 
+  function review(){
+    if(!data.editorial)return empty('当前服务尚未启用内容审核。');
+    const all=data.editorial.drafts;
+    const tabs={pending:'待审核',approved:'已通过',rejected:'已驳回'};
+    choose(Object.fromEntries(Object.entries(tabs).map(([id,title])=>[id,title+' '+all.filter(d=>d.status===id).length])),reviewFilter,'review');
+    const list=all.filter(d=>d.status===reviewFilter);
+    function group(category,title,hint){
+      const rows=list.filter(d=>d.category===category);
+      const body=rows.map(d=>{
+        const pending=d.status==='pending',approved=d.status==='approved';
+        const item=d.saved||(approved&&d.current)||d.proposed;
+        const attr='data-draft="'+esc(d.id)+'"';
+        let actions=pending?btn('inspect','预览并编辑','secondary',attr)+btn('reject','驳回','text-btn warn',attr):
+          btn('inspect','查看全文','text-btn',attr)+btn('restore',approved?'重新编辑':'恢复审核','secondary',attr);
+        if(d.current&&category==='report')actions+=btn('withdraw','撤下月报','text-btn warn',attr);
+        const badges=(d.saved&&pending?tag('已保存草稿','pending'):'')+
+          (d.current?(d.current.active===false?tag('知识条目已停用','off'):tag(approved?'已发布':'另有已发布版本')):approved?tag('已从知识库移除','off'):'');
+        return '<article class="entry"><div><div class="entry-title"><h3>'+esc(item.title)+'</h3>'+badges+'</div>'+
+          '<p>'+esc(item.body.replace(/\s*\n+\s*/g,'　'))+'</p><small>'+esc(d.updated)+' 更新</small></div><div class="actions">'+actions+'</div></article>';
+      }).join('');
+      return panel(title,body||empty('暂无'+tabs[reviewFilter]+'的'+title),hint,tag(rows.length+' 份','off'));
+    }
+    return group('knowledge','项目知识','每次发布站点时，按工作台、案例与技术资料的变动生成草稿。审核通过后供 NIE 检索。')+
+      group('report','开发月报','汇总同月的公开工作台记录。发布后访客可以查看，撤下后保留草稿。');
+  }
+  function reviewAction(action,id){
+    const item=data.editorial.drafts.find(d=>d.id===id);
+    if(!item)return;
+    const {category,status,revision,current,proposed,saved}=item;
+    const report=category==='report';
+    const entry=saved||(status==='approved'&&current)||proposed;
+    if(action==='inspect'){
+      const plain=(text)=>'<p class="draft-full">'+esc(text)+'</p>';
+      const compare=(label,doc)=>'<details class="draft-compare"><summary>'+esc(label)+'</summary><h3>'+esc(doc.title)+'</h3>'+plain(doc.body)+'</details>';
+      if(status!=='pending'){
+        openModal(status==='approved'?'已审核内容':'已驳回草稿',
+          '<h3>'+esc(entry.title)+'</h3>'+plain(entry.body)+(current&&status==='rejected'?compare('查看线上版本',current):'')+
+          '<div class="actions end">'+btn('dismiss','关闭')+'</div>',()=>dialog.close());
+        return;
+      }
+      const targets=[['','不关联页面'],...data.targets.map(t=>[t.id,t.title])];
+      const warning=report?'发布后，访客可以查看本月月报。':'发布后，此条目会启用，NIE 可在回答中引用。';
+      const inputs=field('标题','title','<input maxlength="90" name="title" required value="'+esc(entry.title)+'">')+
+        area('正文','body',entry.body,report?12000:1800,report?12:8)+
+        (report?'':field('关键词','keywords','<input maxlength="300" name="keywords" value="'+esc(entry.keywords)+'">')+
+          field('关联页面','target','<select name="target">'+options(targets,entry.target||'')+'</select>'));
+      const footer='<div class="form-foot"><p class="error" role="alert"></p><div class="actions">'+btn('dismiss','取消','text-btn')+
+        '<button type="submit" value="save" class="secondary">保存草稿</button>'+
+        '<button type="submit" value="publish" class="primary">'+(report?'发布月报':'发布到知识库')+'</button></div></div>';
+      openModal(report?'审核开发月报':'审核项目知识',
+        '<p class="tip safe">'+warning+'请核对公开范围和研发状态。</p>'+
+        (saved?compare('对照最新生成的文稿',proposed):'')+(current?compare('对照当前发布内容',current):'')+
+        inputs+(current?check('发布时替换当前版本'+(current.active===false?'并重新启用':''),'replace',false):'')+footer,async(f,button)=>{
+          const act=button==='publish'?'publish':'save';
+          const payload={id,revision,action:act};
+          for(const key of report?['title','body']:['title','body','keywords','target'])
+            payload[key]=f.elements.namedItem(key).value.trim();
+          if(current&&act==='publish'){
+            if(!f.elements.namedItem('replace').checked)throw Error('请勾选确认替换当前版本。');
+            payload.replace=true;
+            if(!report)payload.current=current;
+          }
+          await save('editorial',payload,act==='publish'?(report?'月报已发布':'知识条目已发布'):'草稿已保存，尚未发布');
+        });
+      return;
+    }
+    const controls={
+      restore:['恢复审核','将这份内容放回待审核列表。原有发布内容保持不变。','恢复审核','已恢复到待审核列表'],
+      reject:['驳回草稿','驳回后不会发布这份草稿。你仍可从已驳回列表恢复。','确认驳回','草稿已驳回'],
+      withdraw:['撤下月报','访客将不再看到这个月的月报。其他月份不受影响。','确认撤下','月报已撤下']
+    };
+    const [title,desc,button,done]=controls[action];
+    confirmAction(title,'“'+entry.title+'”　'+desc,button,()=>save('editorial',{id,revision,action},done),action!=='restore');
+  }
+
+  function appearance(){
+    const current=data.defaultIp==='reef'?'reef':'mint';
+    const themes=[
+      ['mint','MINT BUG','男生 IP · 薄荷绿','close.webp'],
+      ['reef','海底工作室','海绵宝宝 · 海洋蓝','reef/reef-01-poster.webp']
+    ];
+    const cards=themes.map(([id,title,detail,image])=>
+      '<label class="ip-card"><img src="../assets/'+image+'" alt="" width="480" height="270">'+
+      '<span class="ip-meta"><input type="radio" name="defaultIp" value="'+id+'" required'+(id===current?' checked':'')+'>'+
+      '<span><strong>'+title+'</strong><small>'+detail+'</small></span>'+
+      (id===current?tag('当前默认'):'')+'</span></label>').join('');
+    return '<form id="appearance" method="post" autocomplete="off">'+panel('默认主题',
+      '<div class="ip-options" role="radiogroup" aria-label="作品站默认主题">'+cards+'</div>'+
+      '<div class="form-foot"><small>两套主题共用项目、智能助手和探索记录。昼夜模式可独立切换。</small>'+
+      '<div class="actions"><button type="submit" class="primary" disabled>保存默认主题</button></div></div>',
+      '保存后，首次访问或跟随网站设置的访客会在下次加载时看到此主题。手动选过主题的访客会保留自己的选择。')+'</form>';
+  }
   function persona(){
     const s=data.settings;
     return '<form class="grid-form" id="persona" method="post">'+panel('角色与欢迎语',
@@ -351,7 +482,7 @@
       end('修改密码')+'</div>','修改成功后请使用新密码重新登录。')+'</form>';
   }
   function render(){
-    const renderers={home:overview,billing,insights,library,persona,settings,account};
+    const renderers={home:overview,billing,insights,review,library,persona,settings,appearance,account};
     filters.replaceChildren();
     $('#notice').hidden=true;
     for(const b of $$('[data-page]')){
@@ -407,8 +538,9 @@
         login.reset();
         if(await future)await dashboard();
       }else if(form.id==='password')await updatePassword(form);
+      else if(form.id==='appearance')await save('appearance',{defaultIp:form.elements.defaultIp.value},'默认主题已更新');
       else if(form.id==='persona'||form.id==='settings')await updateSettings(form);
-      else if(form.id==='modal-form'&&modalHandler)await modalHandler(form);
+      else if(form.id==='modal-form'&&modalHandler)await modalHandler(form,e.submitter?.value);
     });
   });
   $('#open-menu').onclick=()=>menu(true);
@@ -441,6 +573,11 @@
       libPage=1;showEntries();return;
     }
     if(!field.form)return;
+    if(field.name==='defaultIp'){
+      dirty=field.value!==data.defaultIp;
+      $('button[type=submit]',field.form).disabled=!dirty;
+      return;
+    }
     dirty=true;
     if(['model','region','inputPrice','outputPrice'].includes(field.name)){
       field.form.elements.priceConfirmed.checked=false;
@@ -464,8 +601,12 @@
     if(act==='change'){
       if(b.dataset.period)period=b.dataset.period;
       if(b.dataset.group)group=b.dataset.group;
+      if(b.dataset.review)reviewFilter=b.dataset.review;
       render();$('[aria-pressed=true]',filters).focus({preventScroll:true});
-    }else if(act==='settings'||act==='insights') navigate(act);
+    }else if(act==='settings'||act==='insights'||act==='review'||act==='library'){
+      if(act==='review')reviewFilter='pending';
+      navigate(act);
+    }else if(b.dataset.draft)reviewAction(act,b.dataset.draft);
     else if(act==='new')editor();
     else if(act==='edit'&&k)editor(k);
     else if(act==='delete'&&k&&!k.builtin){

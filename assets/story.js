@@ -9,6 +9,12 @@
   const narrow = matchMedia('(max-width:850px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 
+  // Only request the illustrations for this IP. Product screenshots are shared.
+  const ip = window.NieIdentity?.ip || 'mint';
+  all('.case-guide img,.more img').forEach(img => {
+    if (img.dataset[ip]) img.src = img.dataset[ip];
+  });
+
   // Keep gallery geometry stable while the selected screenshot decodes.
   function prepareImage(img) {
     const card = img.parentElement;
@@ -82,6 +88,27 @@
   const themes = all('[data-theme]');
   let platform = 'android', theme = 'day';
   const requested = sections.find(s => s.dataset.view === params.get('view'));
+  const requestedShot=params.get('shot');
+  const framesIn=section=>all('.phone-grid figure, .frames figure',section);
+  const shotOf=figure=>figure.dataset.screen || figure.querySelector('.shot').getAttribute('href').split('/').pop().replace(/\.webp$/,'');
+  for(const chapter of sections){
+    const items=framesIn(chapter);
+    for(const figure of items)figure.dataset.shot=shotOf(figure);
+    const match=chapter===requested && items.find(f=>f.dataset.shot===requestedShot);
+    chapter.dataset.shot=(match||items[0])?.dataset.shot||'';
+    if(chapter.classList.contains('phones')){
+      for(const f of items){
+        const button=document.createElement('button');
+        button.className='explain-shot';button.textContent='讲解这张图';
+        button.onclick=()=>{
+          chapter.dataset.shot=f.dataset.shot;
+          remember(chapter);
+          document.dispatchEvent(new CustomEvent('nie:explain',{detail:{page:location.pathname+location.search}}));
+        };
+        f.querySelector('figcaption').append(button);
+      }
+    }
+  }
   function prioritize(section) {
     const img = section.querySelector('.frames figure:not([hidden]) img');
     if (!img || img.complete) return;
@@ -91,13 +118,17 @@
   function remember(section) {
     if (!section?.dataset.view || location.protocol === 'file:') return;
     const url = new URL(location.href);
+    url.hash='';
     url.searchParams.set('view',section.dataset.view);
+    url.searchParams.set('shot',section.dataset.shot);
+    for(const f of all('.phone-grid figure',section))f.classList.toggle('nie-focused',f.dataset.shot===section.dataset.shot);
     if (devices) {
       url.searchParams.set('platform',platform);
       if (platform === 'mini') url.searchParams.delete('theme');
       else url.searchParams.set('theme',theme);
     }
-    history.replaceState(null,'',url);
+    if(url.href!==location.href)history.replaceState(history.state,'',url);
+    document.dispatchEvent(new CustomEvent('nie:case-change',{detail:{page:url.pathname+url.search}}));
   }
   function visit(section, behavior='auto') {
     remember(section);
@@ -136,6 +167,15 @@
     }
   }
   const visibleChapter = () => chapters.findLast(el=>el.getBoundingClientRect().top<=nav.offsetHeight+innerHeight*.22) || chapters[0];
+  window.NieStory={
+    sync(){
+      if(nav.getBoundingClientRect().top>innerHeight*.55)return;
+      const sec=visibleChapter();
+      const visible=all('.phone-grid figure',sec).filter(f=>f.getBoundingClientRect().bottom>nav.offsetHeight+36&&f.getBoundingClientRect().top<innerHeight*.8);
+      if(visible.length&&!visible.some(f=>f.dataset.shot===sec.dataset.shot))sec.dataset.shot=visible[0].dataset.shot;
+      remember(sec);
+    }
+  };
   if (devices) {
     const initial = requested ? (requested.hasAttribute('data-mini') ? 'mini' : (params.get('platform')==='ios'?'ios':'android'))
       : (platforms.find(b=>b.dataset.platform===params.get('platform'))?.dataset.platform || 'android');
@@ -182,7 +222,11 @@
   addEventListener('pageshow',schedule);
   if (requested) {
     prioritize(requested);
-    const restore = () => requested.scrollIntoView({block:'start',behavior:'instant'});
+    const restore = () => {
+      const figure=requestedShot&&all('.phone-grid figure',requested).find(f=>f.dataset.shot===requestedShot);
+      if(figure)figure.classList.add('nie-focused');
+      (figure||requested).scrollIntoView({block:'start',behavior:'instant'});
+    };
     restore();
     document.fonts.ready.then(restore);
   }
@@ -208,6 +252,7 @@
       demo.onclick = () => {
         if (!video.hidden) return select(current);
         slides[current].hidden = true;
+        explain.hidden = true;
         video.hidden = false;
         choices[current].setAttribute('aria-pressed','false');
         demo.setAttribute('aria-pressed','true');
@@ -219,11 +264,14 @@
       };
       video.addEventListener('error',()=>select(current));
     }
-    function select(index) {
+    function select(index,save=true) {
       current = (index + slides.length) % slides.length;
+      section.dataset.shot=slides[current].dataset.shot;
+      if(save)remember(section);
       if (video) {
         video.pause();
         video.hidden = true;
+        section.querySelector('.explain-shot')?.removeAttribute('hidden');
         counter.hidden = false;
         demo.setAttribute('aria-pressed','false');
         demo.lastChild.textContent = demo.dataset.label;
@@ -237,6 +285,17 @@
       section.querySelector('.caption b').textContent = String(current+1).padStart(2,'0');
       section.querySelector('.caption em').textContent = choices[current].querySelector('strong').textContent;
     }
+    if(section===requested&&requestedShot){
+      const index=slides.findIndex(f=>f.dataset.shot===requestedShot);
+      if(index>=0)select(index,false);
+    }
+    const explain=document.createElement('button');
+    explain.className='explain-shot';explain.textContent='让 NIE 讲这一屏';
+    explain.onclick=()=>{
+      remember(section);
+      document.dispatchEvent(new CustomEvent('nie:explain',{detail:{page:location.pathname+location.search}}));
+    };
+    section.querySelector('.display').append(explain);
     choices.forEach((button,i) => button.onclick = () => {
       select(i);
       if (narrow.matches && frames.getBoundingClientRect().top < nav.offsetHeight)

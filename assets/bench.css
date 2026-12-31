@@ -1,4 +1,7 @@
 #workbench .wb-body{width:100%;min-width:0;color:var(--hub-ink)}
+#workbench .wb-reports details{margin-top:20px;border:1px solid var(--hub-line);border-radius:16px;background:var(--hub-panel);padding:14px 21px}
+#workbench .wb-reports summary{cursor:pointer;font-weight:650;color:var(--hub-accent)}
+#workbench .wb-reports p{white-space:pre-line;color:var(--hub-muted);max-width:65em;margin:16px 0 4px;line-height:1.8;font-size:15px;overflow-wrap:anywhere}
 #workbench .wb-symbol{
   width:1.32em;height:1.32em;flex:none;fill:none;stroke:currentColor;
   stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round

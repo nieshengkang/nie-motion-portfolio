@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>NIE. 探索地图</title>
+<link rel="icon" href="../assets/mark.svg">
+<meta name="theme-color" content="#0b0c14">
+<meta name="description" content="在探索地图试试小聆、AI Coding Starter、LINKFLOW 和煤球的四道项目难题，进入 AI 实验室，带走一份探索手记。">
+<meta property="og:image" content="https://nieshengkang.cn/assets/full.webp">
+<link rel="canonical" href="https://nieshengkang.cn/dive/">
+<script src="/nie-api/identity.js"></script>
+<script src="../assets/identity.js?v=dual1"></script>
+<link rel="stylesheet" href="../assets/identity.css?v=dual1">
+<link rel="stylesheet" href="dive.css?v=dual1">
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="word" viewBox="0 0 544 191">
+      <g transform="matrix(1 0 -.18 1 34 2)" fill="currentColor" stroke="none">
+        <path d="M0 186V0h63l55 91V0h62v186h-61L62 94v92zM194 186V0h64v186zM272 0h156v49h-94v20h83v45h-83v22h95v50H272z"/>
+        <path d="M444 129h58v57h-58z" fill="var(--mint,#aff6cc)"/>
+      </g>
+    </symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-2.7 6.3-6.3 2.7 2.7-6.3z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5v14q4-3 10 1 6-4 10-1V5q-4-3-10 1v14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="meeting" viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-7v4"/></symbol>
+<symbol id="coding" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5C18 14 6 9.5 6 16"/></symbol>
+<symbol id="linkflow" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10m-4.6-17.4 9 5V13"/></symbol>
+<symbol id="mochi" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4M4 7C5 3 9 2 12 5c3-3 7-2 8 2M5 16l7 6 7-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6 3V6"/></symbol>
+<symbol id="badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="M7 14 5 22l7-3 7 3-2-8M9 9l2 2 4-4"/></symbol>
+<symbol id="lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L4 18c-1 2 0 3 2 3h12c2 0 3-1 2-3l-6-9V3M8 14q2-2 4 0t4 0"/></symbol>
+<symbol id="share-icon" viewBox="0 0 24 24"><path d="M6 11l11-5M6 13l11 5"/><circle cx="5" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></symbol>
+<symbol id="save-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+
+
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+</svg>
+<div id="ocean">
+  <div id="back" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="../" aria-label="返回 NIE 工作室"><img src="../assets/mark.svg" width="38" height="38" alt=""><svg viewBox="0 0 544 191" aria-hidden="true"><use href="#word"/></svg></a>
+    <div class="headerActions">
+      <a id="chart" href="./" aria-label="返回探索地图"><svg aria-hidden="true"><use href="#map"/></svg><span>地图</span></a>
+      <button id="route"><svg aria-hidden="true"><use href="#compass"/></svg>让 NIE 带路</button>
+      <button id="log"><svg aria-hidden="true"><use href="#book"/></svg><span id="logName">探索手记</span><span id="count"></span></button>
+      <span data-ip-slot></span>
+    </div>
+  </header>
+  <main id="main"><noscript>请开启 JavaScript 体验探索地图。<a href="../works">浏览全部案例</a></noscript></main>
+  <footer>
+    <nav aria-label="选择项目" id="path"></nav>
+    <div class="foot"><span id="trip"></span><span><a href="../">返回工作室 <svg aria-hidden="true"><use href="#external"/></svg></a></span></div>
+  </footer>
+</div>
+<dialog aria-labelledby="dtitle" id="modal">
+  <div class="top"><h2 id="dtitle"></h2><button aria-label="关闭" id="exit"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div id="body"></div>
+</dialog>
+<script src="dive.js?v=dual1"></script>
+</body>
+</html>
