@@ -4,7 +4,7 @@
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const site = new URL('../', document.currentScript.src);
   const landing = document.body.classList.contains('portfolio');
-  const logo = new URL('assets/mark.svg',site).href;
+  const logo = new URL('assets/mark.svg?v=reef5',site).href;
   const canShowLook = Boolean(document.querySelector('#look') && document.querySelector('.look-link'));
   let english = false;
   const portrait = new URL('assets/reef/avatar.svg',site).href;

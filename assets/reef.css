@@ -214,26 +214,14 @@ h1:hover .pin{transform:rotate(16deg)}
  .portfolio .hero{padding-top:calc(var(--bar) + clamp(16px,4svh,38px))}
 }
 
-/* The water switch is independent of optional films. */
+/* Keep the water behind the artwork while a film is running. */
 :is(.hero,.contact):has(video.playing,.scene-poster) .reef-water{z-index:-1}
 .hero:has(video.playing:not(.finished)) .reef-water{opacity:.8}
 .contact:has(video.playing:not(.finished)) .reef-water{visibility:hidden}
 .hero .hero-foot{left:max(7.2vw,56px)}
 .contact footer{left:max(6.4vw,39px)}
-.water-toggle{
-  display:grid;place-content:center;flex:none;width:42px;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff55;
-  color:white;background:#03263e50;transition:color .2s,border-color .2s
-}
-.water-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-.water-toggle .off,
-body[data-scene]:not([data-scene=home],[data-scene=contact]) .water-toggle,
-body[data-scene=contact]:has(.contact video.playing:not(.finished)) .water-toggle{display:none}
-.water-toggle[aria-pressed=false] .off{display:block}
-[data-mode=day] .water-toggle{color:#005274;background:#ffffff85;border-color:var(--hub-line)}
-.water-toggle:hover,[data-mode=day] .water-toggle:hover{color:var(--mint);border-color:currentColor}
 :is(.hero-foot,.contact footer){text-shadow:0 1px 4px #011e41,0 0 10px #002f4a88}
 [data-mode=day] :is(.hero-foot,.contact footer){text-shadow:none}
-@media(max-width:850px){.water-toggle{width:38px}}
 @media(max-width:370px){.right-tools{gap:5px}.right-tools>button:not(.mode-toggle){width:35px}}
 
 /* Match each video's edge to its own stage, not to a second illustration.

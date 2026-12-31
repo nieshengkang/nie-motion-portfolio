@@ -183,19 +183,19 @@ function render(id,index) {
   <meta property="og:title" content="${m.brand} · ${m.title}">
   <meta property="og:description" content="${m.description}">
   <meta property="og:image" content="https://nieshengkang.cn/assets/cases/${m.cover[0]}.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/mark.svg?v=reef5" type="image/svg+xml">
   <script src="../../assets/mode.js?v=reef4"></script>
-  <link rel="stylesheet" href="../../assets/story.css?v=reef4">
+  <link rel="stylesheet" href="../../assets/story.css?v=reef5">
   <link rel="stylesheet" href="../../assets/mode.css?v=reef4">
   <link rel="stylesheet" href="../../assets/chat.css?v=reef1">
   <script defer src="../../assets/story.js?v=3"></script>
-  <script defer src="../../assets/studio.js?v=reef1"></script>
+  <script defer src="../../assets/studio.js?v=reef5"></script>
   <script defer src="../../assets/chat.js?v=reef1"></script>
 </head>
 <body class="${id}">
   <header>
     <div class="wrap bar">
-      <a class="brand" href="../../" aria-label="NIE 首页"><img src="../../assets/mark.svg" width="34" height="34" alt="">NIE<span>.</span></a>
+      <a class="brand" href="../../" aria-label="NIE 首页"><img src="../../assets/mark.svg?v=reef5" width="34" height="34" alt="">NIE<span>.</span></a>
       <button class="mode-toggle" aria-label="切换到日间模式"></button>
       <a class="return" href="../../${id}" data-section="${id}">${icon('back')}返回作品</a>
     </div>

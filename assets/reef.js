@@ -4,9 +4,7 @@
   // Draw only the water along the edges. The artwork, text and exported frames stay separate.
   const desk = document.currentScript.hasAttribute('data-reef-workbench');
   const sections = desk ? [document.body] : [...document.querySelectorAll('#home, #contact')];
-  const switches = [...document.querySelectorAll('[data-reef-toggle]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const key = desk ? 'nie:storyboard:water' : 'nie:reef:water';
   const { sin, cos, PI, min, max } = Math;
   const tau = PI * 2;
   const clamp = n => min(1, max(0, n));
@@ -237,9 +235,6 @@
     section, visible:desk,
     layers: (desk ? ['left','right'] : ['left','right','center']).map(side => surface(section,side))
   }));
-  let override = null;
-  try { override = localStorage.getItem(key); } catch {}
-  const enabled = () => override === null ? !reduce.matches : override === 'on';
   let time = 0, last = 0, frame = 0;
   function paint() {
     for (const scene of scenes) {
@@ -258,21 +253,12 @@
   function sync() {
     cancelAnimationFrame(frame);
     last = 0;
-    const running = enabled();
-    const label = running ? '暂停水景' : '开启水景';
-    for (const btn of switches) {
-      btn.hidden = false;
-      btn.title = label;
-      btn.setAttribute('aria-label',label);
-      btn.setAttribute('aria-pressed',String(running));
-      if (desk) btn.textContent = label;
-    }
     if (document.hidden || document.querySelector('dialog[open]')) return;
     for (const scene of scenes) {
       scene.visible = desk || (scene.intersects && (scene.section.id === 'home' || !scene.section.querySelector('video.playing:not(.finished)')));
     }
     paint();
-    if (running && scenes.some(s => s.visible)) frame = requestAnimationFrame(tick);
+    if (!reduce.matches && scenes.some(s => s.visible)) frame = requestAnimationFrame(tick);
   }
   function layout() {
     for (const {section,layers} of scenes) {
@@ -282,11 +268,6 @@
     }
     paint();
   }
-  for (const btn of switches) btn.addEventListener('click',() => {
-    override = enabled() ? 'off' : 'on';
-    try { localStorage.setItem(key,override); } catch {}
-    sync();
-  });
   if (!desk) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) scenes.find(s => s.section === entry.target).intersects = entry.isIntersecting;
