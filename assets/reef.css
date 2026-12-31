@@ -33,6 +33,13 @@
 .portfolio .portrait.art>img{position:absolute;object-fit:contain;mask-image:none;object-position:50% 50%;max-width:none;filter:drop-shadow(0 12px 0 #04173845)}
 .art.portrait:has(video.playing){background:#031e39}
 .portfolio .portrait.art video{mask-image:none;object-fit:contain}
+/* Full-bleed home plates already include the space for page copy.
+   Keep the print's flex slot, and anchor the plate to the whole hero. */
+.hero .art.portrait:has(video.playing){background:none}
+.hero .art.portrait video{object-position:center;mask-image:linear-gradient(transparent,#000 6%,#000 95%,transparent)}
+@media(max-aspect-ratio:4/5),(min-width:540px) and (max-width:740px) and (min-aspect-ratio:6/5){
+ .hero .art.portrait:has(video.playing){position:static}
+}
 .hero{
   background-image:linear-gradient(95deg,#021943ad 0%,#00255652 38%,transparent 70%),url(reef/lagoon.webp);
   background-size:cover;background-position:center
@@ -64,7 +71,7 @@ h1:hover .pin{transform:rotate(16deg)}
 [data-mode=day] h1{--mint:#ff704f}
 [data-mode=day] .hero .pin{filter:drop-shadow(0 3px #ffffff);transform:rotate(-14deg)}
 [data-mode=day] .hero .spark{color:#019eac}
-[data-mode=day] .hero:has(video.playing) .intro{background:#e5fafbe8;border-radius:26px;padding:2.2vw}
+[data-mode=day] .hero:has(video.playing):after{background:linear-gradient(90deg,#e5fafbf0 32%,#e5fafbc9 41%,transparent 50%)}
 .reverse{background:radial-gradient(ellipse at 26% 48%,#0c6582,transparent 50%),var(--night)}
 .reverse:before,.stack:before{opacity:.51}
 .reverse:after{display:none}
@@ -134,7 +141,7 @@ h1:hover .pin{transform:rotate(16deg)}
  .hero .view-album{font-size:14px}
  .hero .art.portrait{position:relative;flex:1 0 auto;min-height:min(88vw,42svh);width:112%;height:auto;left:-6%;overflow:visible}
  .hero .art.portrait img{width:100%;height:100%;inset:0}
- .hero .art.portrait:has(video.playing){min-height:46svh}
+ [data-mode=day] .hero:has(video.playing):after{background:linear-gradient(#e5fafbf0 34%,#e5fafbca 41%,transparent 47%)}
  .hero-foot{bottom:8px}
  .hero:before{background-size:auto 100%;background-position:64% center}
  [data-mode=day] .hero{background-image:linear-gradient(180deg,#edfffc 12%,#edfffcdd 32%,transparent 60%),url(reef/lagoon.webp)}
@@ -174,7 +181,8 @@ h1:hover .pin{transform:rotate(16deg)}
 }
 @media(min-width:540px) and (max-width:740px) and (min-aspect-ratio:6/5){
  .portfolio .hero{display:flex;align-items:center;flex-direction:row;min-height:max(370px,100svh);padding:54px 3vw 20px 6vw;gap:2vw}
- .hero .art.portrait,.hero .art.portrait:has(video.playing){min-height:0;height:75svh;left:auto;width:48vw;flex:0 1 48vw}
+ .hero .art.portrait{min-height:0;height:75svh;left:auto;width:48vw;flex:0 1 48vw}
+ [data-mode=day] .hero:has(video.playing):after{background:linear-gradient(90deg,#e5fafbf0 32%,#e5fafbc9 43%,transparent 51%)}
  .hero-foot{display:none}
  .hero .intro{width:44%;flex:none}
  .hero h1{width:34vw}
@@ -191,3 +199,23 @@ h1:hover .pin{transform:rotate(16deg)}
  .hero .art.portrait img{width:100%;left:0}
  .portfolio .hero{padding-top:calc(var(--bar) + clamp(16px,4svh,38px))}
 }
+
+/* The water switch is independent of optional films. */
+:is(.hero,.contact):has(video.playing) .reef-water{visibility:hidden}
+.hero .hero-foot{left:max(7.2vw,56px)}
+.contact footer{left:max(6.4vw,39px)}
+.water-toggle{
+  display:grid;place-content:center;flex:none;width:42px;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff55;
+  color:white;background:#03263e50;transition:color .2s,border-color .2s
+}
+.water-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.water-toggle .off,
+body[data-scene]:not([data-scene=home],[data-scene=contact]) .water-toggle,
+.playback:not([hidden])~.water-toggle{display:none}
+.water-toggle[aria-pressed=false] .off{display:block}
+[data-mode=day] .water-toggle{color:#005274;background:#ffffff85;border-color:var(--hub-line)}
+.water-toggle:hover,[data-mode=day] .water-toggle:hover{color:var(--mint);border-color:currentColor}
+:is(.hero-foot,.contact footer){text-shadow:0 1px 4px #011e41,0 0 10px #002f4a88}
+[data-mode=day] :is(.hero-foot,.contact footer){text-shadow:none}
+@media(max-width:850px){.water-toggle{width:38px}}
+@media(max-width:370px){.right-tools{gap:5px}.right-tools>button{width:35px}}

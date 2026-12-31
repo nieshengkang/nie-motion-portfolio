@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="assets/bench.css?v=reef1">
   <link rel="stylesheet" href="assets/lab.css?v=reef1">
   <link rel="stylesheet" href="assets/journal.css?v=reef1">
-  <link rel="stylesheet" href="assets/reef.css?v=1">
+  <link rel="stylesheet" href="assets/reef.css?v=2">
   <script defer src="videos/manifest.js"></script>
   <script defer src="assets/bench.js?v=reef1"></script>
   <script defer src="assets/lab.js?v=reef1"></script>
@@ -45,6 +45,7 @@
   <script defer src="assets/studio.js?v=reef1"></script>
   <script defer src="assets/chat.js?v=reef1"></script>
   <script defer src="app.js?v=reef1"></script>
+  <script defer src="assets/reef.js?v=1"></script>
 </head>
 <body class="portfolio">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -74,6 +75,9 @@
     <div class="right-tools">
       <button hidden class="playback" aria-label="暂停视频" title="暂停视频"><span></span></button>
       <button hidden class="plate-mode" type="button" title="播放海底风景" aria-label="播放海底风景"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" rx="3" width="20" height="16"/><path d="M10 9L15 12L10 15Z"/></svg></button>
+      <button type="button" hidden class="water-toggle" data-reef-toggle aria-label="暂停水景">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14.5" r="5"/><circle cx="15" cy="6" r="3"/><circle cx="19" cy="16.5" r="1.7"/><path d="M5.8 14.3a2.3 2.3 0 0 1 2-2"/><path class="off" d="M3 3l18 18"/></svg>
+      </button>
       <button class="mode-toggle" aria-label="切换到日间模式"></button>
       <button class="menu" aria-label="打开导航" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
     </div>
