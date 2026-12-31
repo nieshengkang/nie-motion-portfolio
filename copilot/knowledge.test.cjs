@@ -42,7 +42,7 @@ test('published entries have unique IDs, paired translations and valid destinati
   }
   for (const t of targets) {
     assert.match(t.href, /^\/(?!\/)/);
-    assert.match(t.image, /^\/assets\/[^?#]+\.webp$/);
+    assert.match(t.image, /^\/assets\/(?:[^?#]+\.webp|reef\/[a-z-]+\.svg)$/);
     assert.ok(t.title && t.id);
   }
 });

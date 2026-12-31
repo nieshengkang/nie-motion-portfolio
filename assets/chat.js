@@ -5,7 +5,7 @@
   const site = new URL('../', document.currentScript.src);
   const file = location.protocol === 'file:';
   const phone = matchMedia('(max-width: 620px), (max-height: 500px) and (pointer: coarse)');
-  const key = 'nie:chat:v1';
+  const key = 'nie:chat:reef:v1';
   const projects = {linkflow:'LINKFLOW', meeting:'Meeting Copilot', mochi:'Mochi Fit Sleep', coding:'AI Coding Starter'};
   const prompts = {
     home: [
@@ -132,7 +132,7 @@
     try {
       const url = new URL(raw, 'https://nie.invalid/');
       if (url.origin !== 'https://nie.invalid') return '';
-      const valid = image ? /^\/assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:webp|png|avif|jpe?g)$/i :
+      const valid = image ? /^\/assets\/(?:(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:webp|png|avif|jpe?g)|reef\/[a-z0-9_-]+\.svg)$/i :
         /^\/(?:(?:cases\/)?(?:linkflow|meeting|mochi|coding)|about|stack|works|workbench|contact|lab|notes)?\/?$/;
       if (!valid.test(url.pathname)) return '';
       if (url.hash && (image || !/^#title-\d+$/.test(url.hash))) return '';
@@ -187,9 +187,6 @@
     const promptsForPage=(prompts[view.project] || prompts.home).slice();
     if (Object.hasOwn(detailPrompts,view.detail)) promptsForPage.unshift(detailPrompts[view.detail]);
     return promptsForPage.slice(0,3).map(pair=>tr(...pair));
-  }
-  function mood(value) {
-    chat.dataset.mood=value;
   }
   function paintStatus(){
     const state=active?.mode || mode;
@@ -249,7 +246,7 @@
     pick('.nc-place').textContent=project ? project+(view.section && lang==='zh'?' · '+view.section:'') :
       tr('NIE 的作品集','NIE’s portfolio');
     pick('.nc-intro h3').textContent=project ? tr('聊聊 ','Explore ')+project :
-      tr('欢迎来我的工作室','Welcome to NIE’s studio');
+      tr('欢迎来到海底工作室','Welcome to NIE’s undersea studio');
     paintControls();
     setFollowups();
     document.dispatchEvent(new CustomEvent('nie:language',{detail:lang}));
@@ -369,7 +366,6 @@
     warning.append(retry);
     failed.append(warning);
     notice.textContent=message;
-    mood('oops');
   }
   async function ask(raw) {
     const q=raw.trim();
@@ -393,7 +389,6 @@
     input.value='';
     resize();
     paintControls();
-    mood('think');
     scroll(true);
     if (!phone.matches) input.focus({preventScroll:true});
     let problem='';
@@ -422,11 +417,10 @@
             job.answer='';
             job.text.textContent='';
             job.text.classList.add('nc-dots');
-            mood('think');
           }
           paintStatus();
         } else if(event.type==='delta' && typeof event.text==='string'){
-          if(!job.answer){mood('talk');job.text.classList.remove('nc-dots');}
+          if(!job.answer)job.text.classList.remove('nc-dots');
           job.answer+=event.text;
           if (job.answer.length>16000)throw Error();
           job.text.textContent=job.answer;
@@ -444,7 +438,6 @@
           if (records.length>18){records.shift();list.firstElementChild?.remove();}
           persist();
           notice.textContent=tr('NIE 回答完毕。','NIE replied. ')+data.answer;
-          mood('happy');
           return true;
         }
         return false;
@@ -483,7 +476,6 @@
     toggle.setAttribute('aria-expanded','true');
     layout();
     resize();
-    if(!active)mood('wave');
     if(active || failed)scroll(true);
     else if(records.length){keepLatest=true;revealAnswer(list.lastElementChild);}
     else box.scrollTop=0;
@@ -511,7 +503,6 @@
     view=context();
     history();
     resize();
-    mood('wave');
     notice.textContent=tr('会话已清空','Chat cleared');
     box.scrollTop=0;
     latest.hidden=true;

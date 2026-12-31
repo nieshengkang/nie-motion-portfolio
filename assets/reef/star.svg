@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-51 -51 102 102" role="img" aria-label="珊瑚海星">
+<defs>
+<linearGradient id="lemon" x2=".25" y2="1"><stop stop-color="#fff264"/><stop offset=".42" stop-color="#ffec37"/><stop offset="1" stop-color="#ffda21"/></linearGradient>
+<linearGradient id="honey" x2=".4" y2="1"><stop stop-color="#ffdd21"/><stop offset="1" stop-color="#ffac0b"/></linearGradient>
+<linearGradient id="sky" x2=".4" y2="1"><stop stop-color="#218cee"/><stop offset="1" stop-color="#75eeff"/></linearGradient>
+<linearGradient id="reef" x2=".85" y2="1"><stop stop-color="#46f3da"/><stop offset=".9" stop-color="#139dc1"/></linearGradient>
+<linearGradient id="rose" x2=".33" y2="1"><stop stop-color="#ff7161"/><stop offset="1" stop-color="#ee3438"/></linearGradient>
+<radialGradient id="peach"><stop stop-color="#fa8068"/><stop offset="1" stop-color="#ffab4b" stop-opacity="0"/></radialGradient>
+<pattern id="stitch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path stroke="#71330e" stroke-width="2" opacity=".18" d="M0 0V9M0 0H9"/></pattern>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle fill="#bf6309" opacity=".23" cx="3" cy="3" r="1.4"/></pattern>
+</defs><g stroke="#102035" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(12)" ><path d="M-11 -14Q-6 -46 2 -47T14 -14Q48 -18 46 -10T22 10Q37 43 28 43T-1 26Q-30 50 -33 40T-23 7Q-55 -10 -45 -15T-11 -14Z" fill="#ff775d" stroke-width="4"/><path d="M-6 -20L0 -36M27 -8H35M-13 25L-21 32" fill="none" stroke="#ffcb8b" stroke-width="5"/><circle cx="6" cy="10" r="3" fill="#e44441" stroke="none"/><circle cx="-7" cy="15" r="2" fill="#e44441" stroke="none"/><circle cx="18" cy="20" r="2.7" fill="#e44441" stroke="none"/></g></g>
+</svg>

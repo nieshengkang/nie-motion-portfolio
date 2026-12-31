@@ -18,7 +18,7 @@ h1,h2,h3,h4,p,ul{margin:0;padding:0}
 .sr,.symbols,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip:focus{position:fixed;z-index:80;top:16px;left:16px;background:var(--night);padding:10px 16px}
 .icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
-.topbar,.right-tools,.brand,#nav,.cta,.actions,.switch-pose,.scroll,.poses,.hero-foot,.project-no,.look-link,.project-nav,footer,footer a,.toolsets,.shots{display:flex;align-items:center}
+.topbar,.right-tools,.brand,#nav,.cta,.actions,.scroll,.hero-foot,.project-no,.look-link,.project-nav,footer,footer a,.toolsets,.shots{display:flex;align-items:center}
 .topbar{position:fixed;inset:0 0 auto;height:var(--bar);padding-inline:var(--gutter);z-index:20;justify-content:space-between;transition:background-color .35s,backdrop-filter .35s,height .35s}
 .topbar.down{background:#0b0b14ba;backdrop-filter:blur(18px);height:min(var(--bar),72px)}
 .brand{gap:11px}
@@ -27,7 +27,7 @@ h1,h2,h3,h4,p,ul{margin:0;padding:0}
 .brand svg{width:clamp(55px,4.35vw,82px);aspect-ratio:544/191}
 #nav{gap:clamp(22px,3vw,64px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 #nav a{font-size:clamp(14px,1.01vw,19px);letter-spacing:.045em;color:#e1e0e7;position:relative;padding:12px 2px;text-shadow:0 1px 6px #13141c99;transition:color .22s}
-#nav a[aria-current],#nav a:hover,.scroll:hover,.switch-pose:hover,.look-link:hover,footer a:hover{color:var(--mint)}
+#nav a[aria-current],#nav a:hover,.scroll:hover:hover,.look-link:hover,footer a:hover{color:var(--mint)}
 #nav a:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;bottom:3px;left:calc(50% - 2px);background:var(--mint);transform:scale(0);transition:transform .25s var(--ease)}
 #nav a[aria-current]:after{transform:scale(1)}
 .right-tools{gap:16px}
@@ -42,10 +42,10 @@ h1,h2,h3,h4,p,ul{margin:0;padding:0}
 .chapter{position:relative;isolation:isolate;display:flex;align-items:center;min-height:max(660px,100svh);overflow:clip;background:var(--night)}
 .art{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
 .art img,.art video,.art picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,68% 30%)}
-.art video{opacity:0;transition:opacity .45s ease}
+.art video{opacity:0}
 .art video.playing{opacity:1}
 /* Keep the poster while buffering, then hide it behind the masked video edges. */
-.art:has(>video.playing)>img{opacity:0;transition:opacity 0s .45s}
+.art:has(>video.playing)>img{visibility:hidden}
 .chapter:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(to bottom,var(--night),transparent 16%,transparent 78%,var(--night))}
 .hero{--focus:68% 12%;min-height:max(580px,100svh);background:#0b0b15}
 .hero:after{background:linear-gradient(180deg,#08091469 0%,transparent 20%,transparent 72%,#08081044 88%,var(--night)),linear-gradient(90deg,#0b0b143b,transparent 49%)}
@@ -67,32 +67,17 @@ h1:hover .pin{transform:rotate(-10deg) translateY(-4px)}
 .cta:hover{background:#c5ffdf;transform:translateY(-3px);box-shadow:0 6px 30px #95ffc21a}
 .cta:hover .diagonal{transform:translate(2px,2px) rotate(45deg)}
 .cta:active{transform:translateY(0)}
-.switch-pose{font-size:clamp(14px,1.05vw,20px);gap:.8em;color:#e0e0e8;min-height:45px}
-kbd{display:grid;place-items:center;border:1px solid #ffffff6b;box-shadow:0 3px #77778266;background:#ffffff0a;border-radius:7px;height:1.85em;width:1.9em;font:700 1.03em Space,sans-serif;transition:.2s}
-.switch-pose:hover kbd{border-color:currentColor;box-shadow:0 3px #a8f6cd55}
-.switch-pose:active kbd,.switch-pose.press kbd{box-shadow:none;transform:translateY(3px);color:#090d12;background:var(--mint)}
 .hero-foot,footer{position:absolute;inset:auto var(--gutter) clamp(24px,4.1svh,60px);justify-content:space-between;color:#e4e4ee}
 .scroll{color:#c2c2cd;gap:13px;letter-spacing:.1em;font-size:clamp(13px,.96vw,18px);min-height:44px}
 .scroll svg{width:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
 .scroll svg path{animation:wheel 2.4s ease 2}
 @keyframes wheel{35%{transform:translateY(6px);opacity:0}55%{transform:translateY(-2px);opacity:0}}
-.poses{gap:14px;font-weight:600;font-size:clamp(14px,1vw,18px);font-variant-numeric:tabular-nums;text-shadow:1px 1px 5px #080911}
-#pose-track{display:flex}
-#pose-track button{width:clamp(37px,2.9vw,60px);height:44px;display:grid;align-items:center;padding:3px}
-#pose-track button:before{content:"";background:#ffffff5e;height:3px;transition:background-color .25s;border-radius:6px}
-#pose-track button:hover:before{background:white}
-#pose-track button[aria-pressed=true]:before{background:var(--mint)}
-#pose-total{color:#d2d1dfb3}
-.hero .art picture.enter{animation:cut-in .6s var(--ease) both}
-@keyframes cut-in{from{opacity:0;transform:scale(1.03)}}
 @media(prefers-reduced-motion:no-preference){
  .intro{animation:appear .85s var(--ease) both}
  .pin{animation:stamp .6s .28s var(--ease) backwards}
- .hero .art{animation:focus-in 1.3s var(--ease) both}
 }
 @keyframes appear{from{opacity:0;transform:translateY(22px)}}
 @keyframes stamp{from{opacity:0;transform:rotate(-20deg) scale(1.6)}}
-@keyframes focus-in{from{transform:scale(1.035);opacity:.45}}
 /* Studio, work and contact */
 .reverse{--focus:30% 42%;min-height:max(660px,96svh)}
 .reverse .copy{margin-left:59%;padding-right:var(--gutter)}
@@ -133,7 +118,7 @@ h4{font-size:clamp(19px,1.65vw,32px);font-weight:600;color:var(--highlight)}
 .project-nav span{font-size:.85em;margin-right:.65em;font-weight:500}
 @media(min-aspect-ratio:5/4) and (min-width:960px) and (min-height:740px) and (prefers-reduced-motion:no-preference){
  .project{position:sticky;top:0}
- .project .art,.project .copy{opacity:var(--hold,1)}
+ .project .copy{opacity:var(--hold,1)}
 }
 .stack{display:block;min-height:0;text-align:center;padding:calc(var(--bar) + 24px) 0 max(56px,8vh);--mint-glow:#a8f6cd42;background:#0d0d12}
 .stack:after{background:linear-gradient(var(--night),transparent 18%,transparent 75%,var(--night))}
@@ -164,7 +149,7 @@ footer .icon{transform:rotate(-90deg)}
 body:has(dialog[open]){overflow:hidden}
 #look{margin:auto;border:1px solid #ffffff24;background:#12121c;border-radius:22px;width:min(90vw,960px);padding:0;box-shadow:0 25px 80px #0008;color:var(--white)}
 dialog::backdrop{background:#06050bd9;backdrop-filter:blur(12px)}
-dialog[open]{animation:appear .35s var(--ease)}
+.hub dialog[open]{animation:appear .35s var(--ease)}
 .source[data-case]:hover .icon{transform:translateX(4px)}
 .sheet{display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative}
 .exit{position:absolute;right:16px;top:16px;z-index:3}
@@ -228,7 +213,6 @@ dialog[open]{animation:appear .35s var(--ease)}
  #nav a:after{left:auto;right:6px;top:50%}
  .actions{gap:18px}
  .cta{font-size:15px;gap:16px;padding-inline:22px}
- .switch-pose{gap:9px;font-size:13px}
  .photo img{max-height:58svh}
 }
 @media(max-aspect-ratio:4/5),(max-width:740px){
@@ -244,13 +228,9 @@ dialog[open]{animation:appear .35s var(--ease)}
  .intro .actions{margin-top:18px}
  .cta{height:46px}
  .intro .cta{font-size:14px;padding-inline:20px;height:43px}
- .switch-pose{color:#fff;text-shadow:0 1px 5px #050612}
- kbd{background:#1c1c27c9}
  .hero-foot{inset-inline:var(--edge);bottom:max(16px,env(safe-area-inset-bottom))}
  .scroll{font-size:12px;gap:9px}
  .scroll svg{width:14px}
- .poses{gap:7px;font-size:13px}
- #pose-track button{width:36px}
  .reverse,.project{display:block;min-height:0;padding-top:var(--bar)}
  .reverse .art,.project .art{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.22;mask-image:linear-gradient(transparent,black 15%,black 72%,transparent);z-index:0}
  .project .art{--focus:99% 45%}
@@ -315,7 +295,6 @@ dialog[open]{animation:appear .35s var(--ease)}
 }
 @media(max-width:360px){
  .intro .actions{gap:14px}
- .switch-pose{font-size:12px;gap:7px}
  .bio{font-size:13px}
  .toolsets button{padding:9px 15px}
  .project .actions{gap:14px}

@@ -178,13 +178,13 @@ function render(id,index) {
   <meta property="og:description" content="${m.description}">
   <meta property="og:image" content="https://nieshengkang.cn/assets/cases/${m.cover[0]}.webp">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
-  <script src="../../assets/mode.js?v=5"></script>
-  <link rel="stylesheet" href="../../assets/story.css?v=5">
-  <link rel="stylesheet" href="../../assets/mode.css?v=5">
-  <link rel="stylesheet" href="../../assets/chat.css?v=6">
+  <script src="../../assets/mode.js?v=reef1"></script>
+  <link rel="stylesheet" href="../../assets/story.css?v=reef1">
+  <link rel="stylesheet" href="../../assets/mode.css?v=reef1">
+  <link rel="stylesheet" href="../../assets/chat.css?v=reef1">
   <script defer src="../../assets/story.js?v=3"></script>
-  <script defer src="../../assets/studio.js?v=6"></script>
-  <script defer src="../../assets/chat.js?v=6"></script>
+  <script defer src="../../assets/studio.js?v=reef1"></script>
+  <script defer src="../../assets/chat.js?v=reef1"></script>
 </head>
 <body class="${id}">
   <header>
@@ -223,7 +223,7 @@ function render(id,index) {
     </div>
     <a class="more" href="../${next}/" data-next>
       <div class="wrap"><div><span>下一个作品</span><strong>${meta[next].brand} ${icon('right')}</strong></div>
-        <img src="../../assets/${next}.webp" alt="" loading="lazy"></div>
+        <img src="../../assets/reef/${next}.webp" alt="" loading="lazy"></div>
     </a>
   </main>
   <footer class="wrap"><a href="../../${id}" data-section="${id}">${icon('back')}返回作品</a><button id="top">回到顶部 ${icon('up')}</button></footer>

@@ -14,8 +14,8 @@ const { once } = require('node:events');
 const root = fs.realpathSync(__dirname);
 const host = '127.0.0.1';
 const videoDir = path.join(root, 'videos');
-const clipNames = ['01', '01-1', '01-2', '01m', '02', '03', '04', '04x', '05', '06', '07', '08']
-  .map(id => 'nie-' + id + '.mp4');
+const clipNames = ['01', '01m', '02', '03', '04x', '05', '06', '07', '08']
+  .map(id => 'reef-' + id + '.mp4');
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg',
@@ -63,7 +63,7 @@ function publicPath(url) {
   if (key === '/' || /^\/(about|works|stack|workbench|lab|notes|contact|linkflow|meeting|coding|mochi)\/?$/.test(key)) return 'index.html';
   if (/^\/cases\/(linkflow|meeting|coding|mochi)\/(index\.html)?$/.test(key))
     return key.slice(1).replace(/\/$/, '/index.html').split('/').join(path.sep);
-  if (/^\/assets\/(story|mode|studio|chat|bench|lab|journal)\.(css|js)$/.test(key)) return key.slice(1);
+  if (/^\/assets\/(story|mode|studio|chat|reef|bench|lab|journal)\.(css|js)$/.test(key)) return key.slice(1);
   if (key === '/admin/') return 'admin/index.html';
   if (/^\/admin\/(admin\.(js|css)|index\.html)$/.test(key)) return key.slice(1);
   if (['/index.html', '/style.css', '/app.js'].includes(key)) return key.slice(1);
@@ -93,6 +93,30 @@ async function serve(req, res) {
     upstream.on('error', () => res.headersSent ? res.destroy() : finish(502));
     res.on('close', () => upstream.destroy());
     return req.pipe(upstream);
+  }
+  // Local-only guide preview. No API key, database, admin session or external calls.
+  if (req.url.startsWith('/nie-api/')) {
+    if(req.url==='/nie-api/info' && req.method==='GET'){
+      res.writeHead(200,{'Content-Type':'application/json'});
+      return res.end(JSON.stringify({online:false, welcome:'我是 NIE 的作品导览助手。想从哪个项目开始？', maxChars:500}));
+    }
+    if (req.url.startsWith('/nie-api/admin/')) return finish(401);
+    if(req.method!=='POST' || req.headers.origin!=='http://'+req.headers.host) return finish(403);
+    if(req.url==='/nie-api/click')return finish(204);
+    if(req.url!=='/nie-api/chat')return finish(404);
+    const chunks=[];
+    let size=0;
+    for await(const buf of req){size+=buf.length;if(size>49152)return finish(413);chunks.push(buf);}
+    let body;
+    try {body=JSON.parse(Buffer.concat(chunks).toString());}catch{return finish(400);}
+    if(typeof body?.question!=='string'||!body.question.trim()||body.question.length>500)return finish(400);
+    const {answer,cards,suggestions}=require('./copilot/knowledge.cjs').retrieve({
+      question:body.question,lang:body.lang,page:typeof body.page==='string'?body.page:'/',context:body.context
+    });
+    res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8'});
+    for(const event of [{type:'start',mode:'local'},{type:'delta',text:answer},{type:'done',mode:'local',cards,suggestions}])
+      res.write('data: '+JSON.stringify(event)+'\n\n');
+    return res.end();
   }
   if (req.url === '/admin') return finish(301, { Location: '/admin/' });
   if (!head && req.method !== 'GET') return finish(405, { Allow: 'GET, HEAD' });

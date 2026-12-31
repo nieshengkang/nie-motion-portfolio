@@ -133,7 +133,7 @@ function intent(text, scope, page) {
   if (/三维回放|3d replay/.test(text) && /技术|实现|powers|built|render/.test(text)) return 'linkflow-stack';
   if (/什么技术|技术栈|技术选型|怎么实现/.test(text) && /三维|three\.?js|3d|blender/.test(text)) return 'linkflow-stack';
   if (scope === 'meeting' && /费用|多少钱|怎么算钱|收费|定价|价格|price|pricing|cost/.test(text)) return 'meeting-costs';
-  if (/(?:作品站|站点|网站|首页).{0,8}(视频|加载|动画|滚动|动效)|autoplay|reduced motion/.test(text)) return 'site-media';
+  if (/(?:作品站|站点|网站|首页).{0,8}(视频|加载|动画|滚动|动效)|海绵宝宝|spongebob|角色相册|autoplay|reduced motion/.test(text)) return 'site-media';
   if (/^(?:打开|查看|带我去)?工作台[。？!]*$|开发工作台|workbench/.test(text)) return 'workbench';
   if (/资源收藏|开发资源|学习资料|resources/.test(text)) return 'resources';
   if (/开发笔记|文章列表|博客|developer notes|development notes/.test(text)) return 'notes';

@@ -14,12 +14,13 @@
   const shortcuts = all('.project-nav a');
   const album = $('#look');
   const hero = $('.hero .art');
-  const switcher = $('.switch-pose');
+  const plate = $('.plate-mode');
+  const selectedClips = new Set();
   const playback = $('.playback');
   const films = new Set(window.NIE_CLIPS || []);
-  const clip = id => 'nie-' + id + '.mp4';
+  const clip = id => 'reef-' + id + '.mp4';
   const playOnce = new Set(['01', '01m', '04x', '07'].map(clip));
-  let activeArt, activePlayer, paused = reduced.matches, poseIndex = 0;
+  let activeArt, activePlayer, paused = reduced.matches;
   let queued = false;
 
   function toggleMenu(open) {
@@ -36,78 +37,36 @@
   });
   narrow.addEventListener('change', () => toggleMenu(false));
 
-  // The hero poses share the same illustration layout, with separate phone photography.
-  const poses = () => portrait.matches ? [['close-v','递出键帽'],['full-v','全身']]
-    : [['close','递出键帽'],['middle','拿起键帽'],['full','全身']];
-  const digits = n => String(n).padStart(2,'0');
-  function drawPoses() {
-    const track = $('#pose-track');
-    track.replaceChildren();
-    $('#pose-total').textContent = digits(poses().length);
-    poses().forEach(([, label], i) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-label', label);
-      button.setAttribute('aria-pressed', String(i === poseIndex));
-      button.onclick = () => setPose(i);
-      track.append(button);
-    });
-  }
-
-  let request = 0;
-  async function setPose(i, force = false) {
-    if (poseIndex === i && !force) return;
-    const id = ++request;
-    poseIndex = i;
-    $('#pose-count').textContent = digits(i + 1);
-    all('#pose-track button').forEach((b,k) => b.setAttribute('aria-pressed', String(i === k)));
-    const image = new Image();
-    image.alt = '';
-    image.src = 'assets/' + poses()[i][0] + '.webp';
-    try { await image.decode(); } catch { return; }
-    if (id !== request) return;
-    const frame = document.createElement('picture');
-    frame.append(image);
-    for (const stale of all('picture.retire', hero)) stale.remove();
-    const previous = $('picture', hero);
-    previous?.classList.add('retire');
-    frame.classList.add('enter');
-    hero.prepend(frame);
-    if (previous) {
-      hero.insertBefore(previous,frame);
-      setTimeout(() => previous.remove(), reduced.matches ? 0 : 650);
-    }
-  }
-  function cyclePose() {
-    switcher.classList.add('press');
-    setTimeout(() => switcher.classList.remove('press'),170);
-    setPose((poseIndex + 1) % poses().length);
-  }
-  switcher.addEventListener('click', cyclePose);
+  const showAlbum=()=>{album.showModal();playCurrent();};
+  $('.look-link').onclick = $('.view-album').onclick = showAlbum;
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && header.classList.contains('open')) {
+    if(e.key==='Escape' && header.classList.contains('open')){
       toggleMenu(false);
       menu.focus();
     }
-    if (e.key.toLowerCase() === 'n' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
-        !album.open && !header.classList.contains('open') && !switcher.hidden && activeArt === hero) {
-      cyclePose();
-    }
+    if(e.key.toLowerCase()==='n' && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey &&
+       activeArt===hero && !header.classList.contains('open') && !document.querySelector('dialog[open]') &&
+       !e.target.closest('input,textarea,select,[contenteditable]'))showAlbum();
   });
-  drawPoses();
 
-  // Load only the scene in view. A broken or unsupported clip leaves the original still visible.
-  function playlist(art) {
-    if (!art) return [];
-    let id = art.dataset.film;
-    if (id === '01') {
-      if (portrait.matches) return films.has(clip('01m')) ? [clip('01m')] : [];
-      if (films.has(clip('01'))) return [clip('01')];
-      return ['01-1','01-2'].map(clip).filter(name => films.has(name));
-    }
-    if (id === '04x' && !films.has(clip(id))) id = '04';
-    return films.has(clip(id)) ? [clip(id)] : [];
+  // Illustrated sections stay on their print until the visitor chooses a separate scenic clip.
+  function sourceFor(art) {
+    if (!art) return '';
+    const id = art===hero && portrait.matches ? '01m' : art.dataset.film;
+    return films.has(clip(id)) ? clip(id) : '';
   }
+  function playlist(art) {
+    const source=sourceFor(art);
+    if (!source || (art.classList.contains('portrait') && !selectedClips.has(source))) return [];
+    return [source];
+  }
+  plate.onclick=()=>{
+    const source=sourceFor(activeArt);
+    if(!source)return;
+    if(activePlayer)selectedClips.delete(source);
+    else {selectedClips.add(source); paused=false;}
+    selectMedia(activeArt,true);
+  };
   function updateControls() {
     const movie = !!activePlayer;
     const finished = !!activePlayer?.finished;
@@ -115,9 +74,10 @@
     playback.classList.toggle('paused', paused || finished);
     playback.title = finished ? '重播视频' : paused ? '播放视频' : '暂停视频';
     playback.setAttribute('aria-label',playback.title);
-    const showPoses = activeArt !== hero || !movie;
-    switcher.hidden = !showPoses;
-    $('.poses').hidden = !showPoses;
+    plate.hidden=!(activeArt?.classList.contains('portrait') && sourceFor(activeArt));
+    plate.title=movie?'返回角色插画':'播放海底风景';
+    plate.setAttribute('aria-label',plate.title);
+    plate.setAttribute('aria-pressed',String(movie));
   }
   function stopMovie() {
     const old = activePlayer;
@@ -210,9 +170,6 @@
     playCurrent();
   });
   portrait.addEventListener('change', () => {
-    poseIndex = 0;
-    drawPoses();
-    setPose(0,true);
     selectMedia(activeArt,true);
   });
   document.addEventListener('visibilitychange',playCurrent);
@@ -324,7 +281,6 @@
       window.scrollTo({top:projectTop(i),behavior:'instant'});
   }));
 
-  $('.look-link').onclick = () => { album.showModal(); playCurrent(); };
   $('.exit', album).onclick = () => album.close();
   album.onclick = e => { if (e.target === album) album.close(); };
   album.addEventListener('close',playCurrent);
@@ -334,8 +290,14 @@
   all('.shots button').forEach(b => b.onclick = () => {
     selectButton(b);
     const img = $('.photo img');
-    img.alt = 'NIE ' + b.textContent;
-    img.src = 'assets/' + b.dataset.shot + '.webp';
+    img.alt = '海绵宝宝 · ' + b.textContent;
+    img.src = 'assets/reef/' + b.dataset.shot + '.svg';
+    $('.details p').textContent = {
+      welcome:'这颗蓝绿色的 N 键帽是工作室的门牌。选一张插画，看看海绵宝宝在海底的一天。',
+      studio:'耳机、热饮和一台贴着 N 的电脑。这里是海底工作室的第一张工位照。',
+      tools:'戴上圆框眼镜，两手各留一个位置，刚好能放下技术栈里常用的一对工具。',
+      sailor:'合上电脑，戴好水手帽。这一页留给收工后的海风。'
+    }[b.dataset.shot];
   });
 
   const icons = {

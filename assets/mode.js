@@ -3,14 +3,13 @@
   const root = document.documentElement;
   const theme = document.querySelector('meta[name=theme-color]');
   const key = 'nie:mode';
-  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   let current = 'night';
   try { if (localStorage.getItem(key) === 'day') current = 'day'; } catch {}
   root.dataset.mode = current;
   function paint() {
     const day = current === 'day';
     root.dataset.mode = current;
-    if (theme) theme.content = day ? '#f1f7f4' : '#0b0b14';
+    if (theme) theme.content = day ? '#f0fcfc' : '#062438';
     document.querySelectorAll('.mode-toggle').forEach(el => {
       el.setAttribute('aria-label',el.title = day ? '切换到夜间模式' : '切换到日间模式');
     });
@@ -32,16 +31,7 @@
       el.addEventListener('click',() => {
         current = current === 'day' ? 'night' : 'day';
         try { localStorage.setItem(key,current); } catch {}
-        if (reduced.matches || !document.startViewTransition) return paint();
-        const box = el.getBoundingClientRect();
-        const x=box.left+box.width/2, y=box.top+box.height/2;
-        const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-        const change = document.startViewTransition(paint);
-        change.ready.then(()=>{
-          root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{
-            duration:560,easing:'cubic-bezier(.2,.72,.26,1)',pseudoElement:'::view-transition-new(root)'
-          });
-        }).catch(()=>{ /* A newer theme toggle superseded the reveal. */ });
+        paint();
       });
     });
     paint();

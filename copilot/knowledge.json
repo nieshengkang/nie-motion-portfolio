@@ -4,25 +4,25 @@
       "id": "home",
       "title": "NIE · 首页",
       "href": "/",
-      "image": "/assets/close.webp"
+      "image": "/assets/reef/share.webp"
     },
     {
       "id": "about",
       "title": "关于 NIE",
       "href": "/about",
-      "image": "/assets/face.webp"
+      "image": "/assets/reef/avatar.svg"
     },
     {
       "id": "works",
       "title": "精选作品",
       "href": "/works",
-      "image": "/assets/linkflow.webp"
+      "image": "/assets/reef/linkflow.webp"
     },
     {
       "id": "stack",
       "title": "技术栈",
       "href": "/stack",
-      "image": "/assets/tools.webp"
+      "image": "/assets/reef/tools.svg"
     },
     {
       "id": "workbench",
@@ -34,7 +34,7 @@
       "id": "lab",
       "title": "AI 实验室",
       "href": "/lab",
-      "image": "/assets/coding.webp"
+      "image": "/assets/reef/coding.webp"
     },
     {
       "id": "notes",
@@ -263,8 +263,8 @@
     {
       "id": "about",
       "title": "NIE 是谁",
-      "body": "NIE 是这个作品站的独立开发者。作品围绕日常遇到的具体问题展开，从追踪一箱货，到核对会上说过的需求。薄荷绿针织帽、像素笑脸和 N 键帽是数字形象的识别点，在“关于我”里能切换四个视角。\n\nNIE is the independent developer behind this portfolio. Projects start with practical questions, from tracking a shipment to verifying a meeting decision. The digital character wears a mint beanie, a pixel smile and an N keycap. Open About for four views.",
-      "keywords": "nie,作者,站长,关于我,个人介绍,自我介绍,个人简介,数字形象,虚拟形象,男生,薄荷故障,头像,角色,人设,who is nie,about you,creator,avatar,mascot,author,关于nie,开发方向,about the author,who made this site,what kind of software",
+      "body": "NIE 是本站的独立开发者。他从日常问题出发做项目，比如追踪仓库里的货箱，或核对上次会议的决定。海底工作室这一版用海绵宝宝作向导，点首页的「角色相册」可以看四张插画。\n\nNIE is the independent developer behind this portfolio. His work starts with everyday questions, from tracing shipments to checking meeting decisions. SpongeBob is the illustrated guide for this undersea edition. The album on the homepage contains four prints.",
+      "keywords": "nie,作者,站长,关于我,个人介绍,自我介绍,个人简介,数字形象,虚拟形象,海绵宝宝,海底工作室,spongebob,头像,角色,人设,who is nie,about you,creator,avatar,mascot,author,关于nie,开发方向,about the author,who made this site,what kind of software",
       "target": "about",
       "active": true,
       "builtin": true
@@ -280,9 +280,9 @@
     },
     {
       "id": "site-media",
-      "title": "作品站的角色动效",
-      "body": "首页先显示静帧，进入当前章节才加载角色短片。切换章节会暂停并释放上一段视频，减少同时播放的开销。用顶部按钮暂停或重播。若浏览器限制自动播放，静帧仍能显示。案例里的物流录屏需要手动点播。\n\nThe home page shows a still first and loads a clip when its section becomes active. The previous clip is paused and released. The top control pauses or replays video. A still remains if autoplay is blocked. The logistics recordings in the case study start on demand.",
-      "keywords": "动态网站,动效,动画,角色视频,加载,自动播放,重播,视频,首帧,暂停,滚动,卡顿,静帧,减少动态,换个姿势,首页,animation,video,playback,autoplay,scroll,reduced motion,performance,home,视频动效",
+      "title": "作品站的插画与场景",
+      "body": "海绵宝宝以静态插画出现在首页、关于我、技术栈和收尾页。相册里可手动选择四幅画。首页和插画页有独立海底短片时，点击顶栏影片按钮观看。进入项目章节后才加载对应的场景短片，切换章节时释放上一段。物流案例里的操作录屏要手动点播。\n\nSpongeBob appears in four still illustrations. Choose a print in the album. Where a separate ocean clip is available, use the film button to view it. Project clips load when their section is active and are released on exit. Logistics walkthroughs play on demand.",
+      "keywords": "动态网站,动效,动画,角色视频,加载,自动播放,重播,视频,首帧,暂停,滚动,卡顿,静帧,减少动态,角色相册,首页,animation,video,playback,autoplay,scroll,reduced motion,performance,home,视频动效",
       "target": "home",
       "active": true,
       "builtin": true
