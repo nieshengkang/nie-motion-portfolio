@@ -110,6 +110,9 @@ h1:hover .pin{transform:rotate(16deg)}
 .stack:after{display:none}
 .stack .hands{width:min(92vw,113svh,1450px);aspect-ratio:2.2}
 .hands .art.portrait img{width:71%;left:14.5%;top:3%;height:93%}
+/* 06 uses the same 71% span in a 16:9 frame. Crop only the vertical padding. */
+.hands .art.portrait:has(video.playing){background:none;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.hands .art.portrait video{object-fit:cover;object-position:center;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
 .tech.left,.tech.right{bottom:48%;width:24%;font-size:clamp(14px,1.57vw,32px)}
 .tech.left{left:5%;bottom:53%}
 .tech.right{right:5%;bottom:58%}
@@ -148,6 +151,17 @@ h1:hover .pin{transform:rotate(16deg)}
  [data-mode=day] .hero .scroll{color:white}
  .reverse .art.portrait{position:relative;height:min(81vw,53svh)}
  .reverse .art.portrait img{inset:0;width:100%;height:100%}
+ /* In the separate mobile slot, center the left-hand artwork of 02 and 07. */
+ .reverse .art.portrait:has(video.playing){background:none;overflow:visible;mask-image:none}
+ .reverse .art.portrait video{
+   inset:50% auto auto 50%;width:auto;height:130%;aspect-ratio:16/9;transform:translate(-28.5%,-50%);
+   mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent 97%);
+   mask-composite:intersect
+ }
+ .contact .art.portrait video{
+   height:124%;transform:translate(-28.5%,-48%);
+   mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 11%,#000 81%,transparent 96%)
+ }
  .reverse .copy{margin:26px var(--edge) 0;padding-bottom:64px}
  .reverse:before{background-size:auto 70%;background-position:56% top}
  .reverse{background:radial-gradient(ellipse at 50% 25%,var(--sea),var(--night) 65%)}
